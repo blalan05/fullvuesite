@@ -64,6 +64,12 @@ const FALLBACK_MODULES = [
 		required: false
 	},
 	{
+		key: 'forecasting',
+		label: 'Forecasting',
+		description: 'Job and portfolio timelines, scenarios, baselines, and slip tracking.',
+		required: false
+	},
+	{
 		key: 'hr',
 		label: 'Human Resources',
 		description: 'Employee records, reviews, and documents.',
