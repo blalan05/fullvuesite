@@ -70,6 +70,12 @@ const FALLBACK_MODULES = [
 		required: false
 	},
 	{
+		key: 'hiring',
+		label: 'Hiring',
+		description: 'Job openings, candidates, interviews, offers with e-sign, and hire-to-employee.',
+		required: false
+	},
+	{
 		key: 'hr',
 		label: 'Human Resources',
 		description: 'Employee records, reviews, and documents.',
