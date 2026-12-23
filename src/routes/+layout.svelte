@@ -87,6 +87,7 @@
     hr: 'Human Resources',
     invoicing: 'Invoicing',
     planner: 'Planner',
+    forecasting: 'Forecasting',
     products: 'Products',
     purchasing: 'Purchasing',
     rentals: 'Rentals',

@@ -20,6 +20,7 @@
     rentalsMod: boolean;
     tetherMod: boolean;
     plannerMod: boolean;
+    forecastingMod: boolean;
     accountingMod: boolean;
   };
 
@@ -42,6 +43,7 @@
     rentalsMod: false,
     tetherMod: false,
     plannerMod: false,
+    forecastingMod: false,
     accountingMod: false,
   });
   let periodMod = writable(true);
@@ -121,6 +123,10 @@
     }
     if ($mods.plannerMod) {
       moduleCost.push(50);
+      rateIncrease.push(0.04);
+    }
+    if ($mods.forecastingMod) {
+      moduleCost.push(150);
       rateIncrease.push(0.04);
     }
     if ($mods.accountingMod) {
@@ -504,6 +510,21 @@
         <td class="priceCol">+$50/yr</td>
         <td class="descCol"
           >Personal calendar layered on jobs, quotes, and todos</td
+        >
+      </tr>
+      <tr>
+        <td class="checkbox-wrapper">
+          <input
+            type="checkbox"
+            id="forecastingMod"
+            bind:checked={$selModules.forecastingMod}
+          />
+          <label for="forecastingMod" class="check-box"> </label></td
+        >
+        <td class="nameCol">Forecasting</td>
+        <td class="priceCol">+$150/yr</td>
+        <td class="descCol"
+          >Job timelines with dependencies, what-if scenarios, and baselines</td
         >
       </tr>
       <tr class="module-group">

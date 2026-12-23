@@ -135,6 +135,7 @@
           <a href="#products" onclick={onJumpClick}>Products</a>
           <a href="#tether" onclick={onJumpClick}>Tether</a>
           <a href="#planner" onclick={onJumpClick}>Planner</a>
+          <a href="#forecasting" onclick={onJumpClick}>Forecasting</a>
           <a href="#email" onclick={onJumpClick}>Email</a>
           <a href="#sms" onclick={onJumpClick}>SMS</a>
         </div>
@@ -559,6 +560,26 @@
       </ul>
       <div class="learn_more_container">
         <a href="/modules/planner" class="fv-btn fv-btn--primary">Learn more</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="module_container" id="forecasting">
+  <h2><a href="/modules/forecasting">Forecasting</a></h2>
+  <p class="problem"><strong>Pain:</strong> Due dates live in heads and spreadsheets, so a slip on one job surprises everyone downstream.</p>
+  <p class="solution">
+    <strong>Outcome:</strong> One timeline for every job, with dependencies that re-project finish dates as work moves—plus scenarios and baselines to test a change before you commit to it.
+  </p>
+  <div class="col_container">
+    <div class="module_summary">
+      <ul>
+        <li>Portfolio Gantt and a timeline tab on every job</li>
+        <li>Dependencies, lag, and fixed dates drive projected finish and slack</li>
+        <li>Clone a scenario, compare it to a baseline, promote it to live</li>
+      </ul>
+      <div class="learn_more_container">
+        <a href="/modules/forecasting" class="fv-btn fv-btn--primary">Learn more</a>
       </div>
     </div>
   </div>
