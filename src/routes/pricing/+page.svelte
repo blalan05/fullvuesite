@@ -12,6 +12,7 @@
     todosMod: boolean;
     sdsMod: boolean;
     hrMod: boolean;
+    hiringMod: boolean;
     productMod: boolean;
     supportMod: boolean;
     huddleMod: boolean;
@@ -35,6 +36,7 @@
     todosMod: false,
     sdsMod: false,
     hrMod: false,
+    hiringMod: false,
     productMod: false,
     supportMod: false,
     huddleMod: false,
@@ -92,6 +94,10 @@
     if ($mods.hrMod) {
       moduleCost.push(200);
       rateIncrease.push(0.1);
+    }
+    if ($mods.hiringMod) {
+      moduleCost.push(150);
+      rateIncrease.push(0.05);
     }
     if ($mods.productMod) {
       moduleCost.push(200);
@@ -385,6 +391,21 @@
         <td class="priceCol">+$200/yr</td>
         <td class="descCol"
           >Benefits, employee HR data, reviews, and HR reports</td
+        >
+      </tr>
+      <tr>
+        <td class="checkbox-wrapper">
+          <input
+            type="checkbox"
+            id="hiringMod"
+            bind:checked={$selModules.hiringMod}
+          />
+          <label for="hiringMod" class="check-box"> </label></td
+        >
+        <td class="nameCol">Hiring</td>
+        <td class="priceCol">+$150/yr</td>
+        <td class="descCol"
+          >Job openings, candidates, interviews, offers with e-sign, and hire-to-employee</td
         >
       </tr>
       <tr>

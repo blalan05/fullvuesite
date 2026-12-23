@@ -123,6 +123,7 @@
         <span class="jump-label">People</span>
         <div class="jump-links">
           <a href="#hr" onclick={onJumpClick}>Human Resources</a>
+          <a href="#hiring" onclick={onJumpClick}>Hiring</a>
           <a href="#attendance" onclick={onJumpClick}>Attendance</a>
         </div>
       </div>
@@ -389,6 +390,26 @@
       </ul>
       <div class="learn_more_container">
         <a href="/modules/hr" class="fv-btn fv-btn--primary">Learn more</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="module_container" id="hiring">
+  <h2><a href="/modules/hiring">Hiring</a></h2>
+  <p class="problem"><strong>Pain:</strong> Applicants live in inboxes and spreadsheets, and every new hire gets re-typed into payroll and HR by hand.</p>
+  <p class="solution">
+    <strong>Outcome:</strong> One pipeline from opening to offer—then one click turns the candidate into an employee with their documents and onboarding to-dos.
+  </p>
+  <div class="col_container">
+    <div class="module_summary">
+      <ul>
+        <li>Pipeline board with drag-and-drop stages for every opening</li>
+        <li>Interviews with scorecards, and offer letters signed by link</li>
+        <li>One-click hire, with W-4, I-9, and handbook forms sent by link</li>
+      </ul>
+      <div class="learn_more_container">
+        <a href="/modules/hiring" class="fv-btn fv-btn--primary">Learn more</a>
       </div>
     </div>
   </div>

@@ -85,6 +85,7 @@
     counter: 'Counter',
     email: 'Email',
     hr: 'Human Resources',
+    hiring: 'Hiring',
     invoicing: 'Invoicing',
     planner: 'Planner',
     forecasting: 'Forecasting',
