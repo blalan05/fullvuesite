@@ -123,6 +123,7 @@
         <span class="jump-label">People</span>
         <div class="jump-links">
           <a href="#hr" onclick={onJumpClick}>Human Resources</a>
+          <a href="#hiring" onclick={onJumpClick}>Hiring</a>
           <a href="#attendance" onclick={onJumpClick}>Attendance</a>
         </div>
       </div>
@@ -135,6 +136,7 @@
           <a href="#products" onclick={onJumpClick}>Products</a>
           <a href="#tether" onclick={onJumpClick}>Tether</a>
           <a href="#planner" onclick={onJumpClick}>Planner</a>
+          <a href="#forecasting" onclick={onJumpClick}>Forecasting</a>
           <a href="#email" onclick={onJumpClick}>Email</a>
           <a href="#sms" onclick={onJumpClick}>SMS</a>
         </div>
@@ -393,6 +395,26 @@
   </div>
 </section>
 
+<section class="module_container" id="hiring">
+  <h2><a href="/modules/hiring">Hiring</a></h2>
+  <p class="problem"><strong>Pain:</strong> Applicants live in inboxes and spreadsheets, and every new hire gets re-typed into payroll and HR by hand.</p>
+  <p class="solution">
+    <strong>Outcome:</strong> One pipeline from opening to offer—then one click turns the candidate into an employee with their documents and onboarding to-dos.
+  </p>
+  <div class="col_container">
+    <div class="module_summary">
+      <ul>
+        <li>Pipeline board with drag-and-drop stages for every opening</li>
+        <li>Interviews with scorecards, and offer letters signed by link</li>
+        <li>One-click hire, with W-4, I-9, and handbook forms sent by link</li>
+      </ul>
+      <div class="learn_more_container">
+        <a href="/modules/hiring" class="fv-btn fv-btn--primary">Learn more</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="module_container" id="products">
   <h2><a href="/modules/products">Products</a></h2>
   <p class="problem"><strong>Pain:</strong> Serial numbers, BOM hints, and repair history live on paper.</p>
@@ -559,6 +581,26 @@
       </ul>
       <div class="learn_more_container">
         <a href="/modules/planner" class="fv-btn fv-btn--primary">Learn more</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="module_container" id="forecasting">
+  <h2><a href="/modules/forecasting">Forecasting</a></h2>
+  <p class="problem"><strong>Pain:</strong> Due dates live in heads and spreadsheets, so a slip on one job surprises everyone downstream.</p>
+  <p class="solution">
+    <strong>Outcome:</strong> One timeline for every job, with dependencies that re-project finish dates as work moves—plus scenarios and baselines to test a change before you commit to it.
+  </p>
+  <div class="col_container">
+    <div class="module_summary">
+      <ul>
+        <li>Portfolio Gantt and a timeline tab on every job</li>
+        <li>Dependencies, lag, and fixed dates drive projected finish and slack</li>
+        <li>Clone a scenario, compare it to a baseline, promote it to live</li>
+      </ul>
+      <div class="learn_more_container">
+        <a href="/modules/forecasting" class="fv-btn fv-btn--primary">Learn more</a>
       </div>
     </div>
   </div>

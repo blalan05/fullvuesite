@@ -12,6 +12,7 @@
     todosMod: boolean;
     sdsMod: boolean;
     hrMod: boolean;
+    hiringMod: boolean;
     productMod: boolean;
     supportMod: boolean;
     huddleMod: boolean;
@@ -20,6 +21,7 @@
     rentalsMod: boolean;
     tetherMod: boolean;
     plannerMod: boolean;
+    forecastingMod: boolean;
     accountingMod: boolean;
   };
 
@@ -34,6 +36,7 @@
     todosMod: false,
     sdsMod: false,
     hrMod: false,
+    hiringMod: false,
     productMod: false,
     supportMod: false,
     huddleMod: false,
@@ -42,6 +45,7 @@
     rentalsMod: false,
     tetherMod: false,
     plannerMod: false,
+    forecastingMod: false,
     accountingMod: false,
   });
   let periodMod = writable(true);
@@ -91,6 +95,10 @@
       moduleCost.push(200);
       rateIncrease.push(0.1);
     }
+    if ($mods.hiringMod) {
+      moduleCost.push(150);
+      rateIncrease.push(0.05);
+    }
     if ($mods.productMod) {
       moduleCost.push(200);
       rateIncrease.push(0.04);
@@ -121,6 +129,10 @@
     }
     if ($mods.plannerMod) {
       moduleCost.push(50);
+      rateIncrease.push(0.04);
+    }
+    if ($mods.forecastingMod) {
+      moduleCost.push(150);
       rateIncrease.push(0.04);
     }
     if ($mods.accountingMod) {
@@ -385,6 +397,21 @@
         <td class="checkbox-wrapper">
           <input
             type="checkbox"
+            id="hiringMod"
+            bind:checked={$selModules.hiringMod}
+          />
+          <label for="hiringMod" class="check-box"> </label></td
+        >
+        <td class="nameCol">Hiring</td>
+        <td class="priceCol">+$150/yr</td>
+        <td class="descCol"
+          >Job openings, candidates, interviews, offers with e-sign, and hire-to-employee</td
+        >
+      </tr>
+      <tr>
+        <td class="checkbox-wrapper">
+          <input
+            type="checkbox"
             id="attendanceMod"
             bind:checked={$selModules.attendanceMod}
           />
@@ -504,6 +531,21 @@
         <td class="priceCol">+$50/yr</td>
         <td class="descCol"
           >Personal calendar layered on jobs, quotes, and todos</td
+        >
+      </tr>
+      <tr>
+        <td class="checkbox-wrapper">
+          <input
+            type="checkbox"
+            id="forecastingMod"
+            bind:checked={$selModules.forecastingMod}
+          />
+          <label for="forecastingMod" class="check-box"> </label></td
+        >
+        <td class="nameCol">Forecasting</td>
+        <td class="priceCol">+$150/yr</td>
+        <td class="descCol"
+          >Job timelines with dependencies, what-if scenarios, and baselines</td
         >
       </tr>
       <tr class="module-group">
