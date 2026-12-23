@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { browser } from '$app/environment';
-	import type { SiteTheme } from '$lib/theme.svelte';
+	import { browser } from '$app/env';
+	import type { SiteTheme } from '#lib/theme.svelte.ts';
 
 	interface Props {
 		/** Folder under /shots, e.g. landing, jobs, ai */

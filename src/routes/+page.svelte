@@ -1,10 +1,10 @@
 <script>
   import { page } from '$app/state';
-  import AppLauncher from '$lib/app-launcher.svelte';
-  import ShotCarousel from '$lib/shot-carousel.svelte';
-  import ThemeShot from '$lib/theme-shot.svelte';
+  import AppLauncher from '#lib/app-launcher.svelte';
+  import ShotCarousel from '#lib/shot-carousel.svelte';
+  import ThemeShot from '#lib/theme-shot.svelte';
 
-  import logo from '$lib/logo.png';
+  import logo from '#lib/logo.png';
 
   const demoVideos = [
     { id: 'S18ptA8cySc', title: 'Jobs and core workflows' },

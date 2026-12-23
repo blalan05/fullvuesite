@@ -1,5 +1,5 @@
 <script>
-  import ThemeShot from '$lib/theme-shot.svelte';
+  import ThemeShot from '#lib/theme-shot.svelte';
 </script>
 
 <section class="module_container">
@@ -115,15 +115,15 @@
         }
       }
       .module.production-meeting .module_background {
-        background: url('$lib/production_meeting.webp');
+        background: url('#lib/production_meeting.webp');
         background-size: cover;
       }
       .module.hr .module_background {
-        background: url('$lib/hr.webp');
+        background: url('#lib/hr.webp');
         background-size: cover;
       }
       .module.core .module_background {
-        background: url('$lib/core-jobs.webp');
+        background: url('#lib/core-jobs.webp');
         background-size: cover;
       }
     }

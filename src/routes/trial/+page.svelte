@@ -1,6 +1,6 @@
 <script>
 	import { onMount } from 'svelte';
-	import { LEGAL } from '$lib/legal.js';
+	import { LEGAL } from '#lib/legal.js';
 
 	// The same six bands the control plane validates. Deliberately denser at the
 	// small end — two bands at or below ten people. Optional: a blank answer is

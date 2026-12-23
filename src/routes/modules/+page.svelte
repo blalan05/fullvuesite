@@ -1,6 +1,6 @@
 <script>
-  import { browser } from '$app/environment';
-  import ThemeShot from '$lib/theme-shot.svelte';
+  import { browser } from '$app/env';
+  import ThemeShot from '#lib/theme-shot.svelte';
 
   let browseOpen = $state(false);
 
@@ -23,6 +23,7 @@
   $effect(() => {
     if (!browser) return;
 
+    /** @param {KeyboardEvent} e */
     const onKey = (e) => {
       if (e.key === 'Escape' && browseOpen) closeBrowse();
     };
@@ -943,22 +944,22 @@
       }
 
       &.purchasing {
-        background: url('$lib/purchasing.webp');
+        background: url('#lib/purchasing.webp');
         background-size: cover;
       }
 
       &.hr {
-        background: url('$lib/hr.webp');
+        background: url('#lib/hr.webp');
         background-size: cover;
       }
 
       &.payroll {
-        background: url('$lib/payroll.webp');
+        background: url('#lib/payroll.webp');
         background-size: cover;
       }
 
       &.production-meeting {
-        background: url('$lib/production_meeting.webp');
+        background: url('#lib/production_meeting.webp');
         background-size: cover;
       }
 

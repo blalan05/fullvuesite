@@ -1,6 +1,6 @@
-import tenantsData from '$lib/tenants.json';
-import { findTenant } from '$lib/app-launcher';
-import { env } from '$env/dynamic/private';
+import tenantsData from '#lib/tenants.json';
+import { findTenant } from '#lib/app-launcher.ts';
+import { FOUNDTECH_DASH_URL, FOUNDTECH_DASH_API_KEY } from '$app/env/private';
 
 // Freshly provisioned trials never appear in the static tenants.json, so when
 // the static list misses we ask the control plane (same env vars as the trial
@@ -11,12 +11,12 @@ const SLUG_RE = /^[a-z0-9][a-z0-9-]{0,62}$/;
 
 /** @param {string} slug @returns {Promise<string | null>} the canonical slug, or null */
 async function resolveViaControlPlane(slug) {
-	if (!env.FOUNDTECH_DASH_URL || !env.FOUNDTECH_DASH_API_KEY) return null;
+	if (!FOUNDTECH_DASH_URL || !FOUNDTECH_DASH_API_KEY) return null;
 	try {
 		const upstream = await fetch(
-			`${env.FOUNDTECH_DASH_URL}/api/public/apps/fullvue/tenants/${encodeURIComponent(slug)}`,
+			`${FOUNDTECH_DASH_URL}/api/public/apps/fullvue/tenants/${encodeURIComponent(slug)}`,
 			{
-				headers: { 'X-API-Key': env.FOUNDTECH_DASH_API_KEY },
+				headers: { 'X-API-Key': FOUNDTECH_DASH_API_KEY },
 				signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS)
 			}
 		);

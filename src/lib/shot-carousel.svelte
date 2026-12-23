@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { browser } from '$app/environment';
-	import ThemeShot from '$lib/theme-shot.svelte';
+	import { browser } from '$app/env';
+	import ThemeShot from '#lib/theme-shot.svelte';
 
 	interface Shot {
 		slug: string;

@@ -1,5 +1,5 @@
-import { env } from '$env/dynamic/private';
-import { LEGAL } from '$lib/legal.js';
+import { FOUNDTECH_DASH_URL, FOUNDTECH_DASH_API_KEY } from '$app/env/private';
+import { LEGAL } from '#lib/legal.js';
 
 // Server-to-server proxy to the FoundTech control plane: creates a 14-day
 // trial tenant (random two-word slug, auto-placed on a trial node) with the
@@ -77,7 +77,7 @@ export async function POST({ request, getClientAddress }) {
 	}
 	if (throttled(ip)) return json(429, { ok: false, reason: 'throttled' });
 
-	if (!env.FOUNDTECH_DASH_URL || !env.FOUNDTECH_DASH_API_KEY) {
+	if (!FOUNDTECH_DASH_URL || !FOUNDTECH_DASH_API_KEY) {
 		// Every signup dies here until the two env vars are set — say so where an
 		// operator can see it, because the visitor only gets a generic error.
 		console.error('[start-trial] FOUNDTECH_DASH_URL / FOUNDTECH_DASH_API_KEY not set — refusing signup');
@@ -117,7 +117,7 @@ export async function POST({ request, getClientAddress }) {
 		return json(400, { ok: false, reason: 'bad-request' });
 	}
 	// Clickwrap gate: no signup without affirmative acceptance. The versions are
-	// stamped server-side from $lib/legal.js (deployed atomically with the
+	// stamped server-side from #lib/legal.js (deployed atomically with the
 	// documents), so the record always reflects what was live — the client only
 	// says "the box was ticked".
 	if (body?.termsAccepted !== true) {
@@ -133,11 +133,11 @@ export async function POST({ request, getClientAddress }) {
 
 	let upstream;
 	try {
-		upstream = await fetch(`${env.FOUNDTECH_DASH_URL}/api/public/signups`, {
+		upstream = await fetch(`${FOUNDTECH_DASH_URL}/api/public/signups`, {
 			method: 'POST',
 			headers: {
 				'Content-Type': 'application/json',
-				'X-API-Key': env.FOUNDTECH_DASH_API_KEY
+				'X-API-Key': FOUNDTECH_DASH_API_KEY
 			},
 			body: JSON.stringify({
 				appSlug: 'fullvue',

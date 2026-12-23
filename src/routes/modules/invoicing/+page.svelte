@@ -94,11 +94,11 @@
         }
       }
       .module.purchasing .module_background {
-        background: url('$lib/purchasing.webp');
+        background: url('#lib/purchasing.webp');
         background-size: cover;
       }
       .module.production_meeting .module_background {
-        background: url('$lib/production_meeting.webp');
+        background: url('#lib/production_meeting.webp');
         background-size: cover;
       }
     }

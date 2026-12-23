@@ -8,7 +8,7 @@ function hasLauncherQuery(url) {
 	}
 }
 
-/** @type {import('@sveltejs/kit').Handle} */
+/** @type {import('@sveltejs/kit/hooks').Handle} */
 export async function handle({ event, resolve }) {
 	const host = event.request.headers.get('host') ?? '';
 	const hostname = host.split(':')[0];

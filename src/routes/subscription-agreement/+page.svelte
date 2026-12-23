@@ -1,5 +1,5 @@
 <script>
-  import { LEGAL } from '$lib/legal.js';
+  import { LEGAL } from '#lib/legal.js';
 </script>
 
 <article>

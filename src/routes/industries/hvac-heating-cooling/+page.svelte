@@ -1,5 +1,5 @@
 <script lang="ts">
-  import IndustryLanding from '$lib/industry-landing.svelte';
+  import IndustryLanding from '#lib/industry-landing.svelte';
 </script>
 
 <IndustryLanding

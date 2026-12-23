@@ -22,7 +22,7 @@
     .video_container {
       width: 100%;
       aspect-ratio: 16 / 9;
-      background: url('$lib/hr.webp');
+      background: url('#lib/hr.webp');
       background-size: cover;
     }
   }

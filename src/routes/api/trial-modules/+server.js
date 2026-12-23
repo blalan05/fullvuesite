@@ -1,4 +1,4 @@
-import { env } from '$env/dynamic/private';
+import { FOUNDTECH_DASH_URL, FOUNDTECH_DASH_API_KEY } from '$app/env/private';
 
 // Module catalog for the /trial picker. Proxies the FoundTech control plane so
 // the API key stays server-side. The catalog changes about never, so successful
@@ -201,12 +201,12 @@ export async function GET() {
 	/** @type {TrialModule[]} */
 	let modules = [];
 
-	if (env.FOUNDTECH_DASH_URL && env.FOUNDTECH_DASH_API_KEY) {
+	if (FOUNDTECH_DASH_URL && FOUNDTECH_DASH_API_KEY) {
 		try {
 			const upstream = await fetch(
-				`${env.FOUNDTECH_DASH_URL}/api/public/apps/fullvue/modules`,
+				`${FOUNDTECH_DASH_URL}/api/public/apps/fullvue/modules`,
 				{
-					headers: { 'X-API-Key': env.FOUNDTECH_DASH_API_KEY },
+					headers: { 'X-API-Key': FOUNDTECH_DASH_API_KEY },
 					signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS)
 				}
 			);

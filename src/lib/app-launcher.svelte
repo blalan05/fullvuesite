@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { onMount, tick } from 'svelte';
-	import { browser } from '$app/environment';
-	import { afterNavigate, replaceState } from '$app/navigation';
+	import { browser } from '$app/env';
+	import { afterNavigate, goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import logo from '$lib/logo.png';
+	import logo from '#lib/logo.png';
 	import {
 		clearTenant,
 		getLastTenantHost,
@@ -15,7 +15,7 @@
 		rememberTenant,
 		resolveTenant,
 		TENANT_DOMAIN
-	} from '$lib/app-launcher';
+	} from '#lib/app-launcher.ts';
 
 	type View = 'loading' | 'redirecting' | 'form';
 
@@ -42,7 +42,7 @@
 			return;
 		}
 
-		const url = new URL(page.url);
+		const url = new URL(page.url.href);
 		if (!url.searchParams.has('signedOut')) {
 			stripSignedOutQueued = false;
 			return;
@@ -52,7 +52,7 @@
 		url.searchParams.set('pick', '1');
 
 		try {
-			replaceState(url, {});
+			goto(url, { shallow: true, replace: true });
 			stripSignedOutQueued = false;
 		} catch {
 			// Router not ready yet; onMount/afterNavigate will retry.
@@ -66,12 +66,12 @@
 		signedOutNotice = false;
 		view = 'form';
 
-		const url = new URL(page.url);
+		const url = new URL(page.url.href);
 		url.searchParams.set('pick', '1');
 		url.searchParams.delete('signedOut');
 
 		try {
-			replaceState(url, {});
+			goto(url, { shallow: true, replace: true });
 		} catch {
 			// User-initiated; router should be ready, but avoid crashing if not.
 		}
@@ -184,7 +184,9 @@
 		};
 	});
 
-	afterNavigate(() => {
+	afterNavigate(({ shallow, type }) => {
+		if (shallow && type === 'goto') return;
+
 		stripSignedOutFromUrl();
 	});
 </script>

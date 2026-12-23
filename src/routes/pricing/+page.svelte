@@ -1,6 +1,6 @@
 <script lang="ts">
   import { writable } from "svelte/store";
-  import { watch } from "$lib/watch";
+  import { watch } from "#lib/watch.ts";
 
   type SelectedModules = {
     coreMod: boolean;

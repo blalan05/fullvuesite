@@ -1,8 +1,8 @@
 <script lang="ts">
-  import Analytics from '$lib/analytics.svelte';
-  import ThemeToggle from '$lib/theme-toggle.svelte';
-  import { theme } from '$lib/theme.svelte';
-  import { browser } from '$app/environment';
+  import Analytics from '#lib/analytics.svelte';
+  import ThemeToggle from '#lib/theme-toggle.svelte';
+  import { theme } from '#lib/theme.svelte.ts';
+  import { browser } from '$app/env';
   import { page } from '$app/state';
   import type { Snippet } from 'svelte';
 
