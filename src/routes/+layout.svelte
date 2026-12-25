@@ -384,14 +384,24 @@
           }
         }
 
+        /* Out of flow: a closed menu must not push the page down or cover it.
+           Hidden as well as moved, so the keyboard skips links nobody can see. */
         .menu-items {
+          position: absolute;
+          top: 0;
+          left: 0;
+          max-height: 100dvh;
+          overflow-y: auto;
           padding: 4.5rem 0 1.25rem;
           background: var(--fv-accent, #416a98);
           width: 100%;
           transform: translateX(-105%);
+          visibility: hidden;
           display: flex;
           flex-direction: column;
-          transition: transform 0.35s ease-out;
+          transition:
+            transform 0.35s ease-out,
+            visibility 0.35s;
           text-align: center;
           z-index: 99;
 
@@ -422,6 +432,7 @@
 
         &.nav-open .menu-items {
           transform: translateX(0);
+          visibility: visible;
         }
 
         &.nav-open .hamburger-lines .line1 {
