@@ -57,7 +57,7 @@ export function tenantOriginUrl(host: string): string {
 	return `https://${parsed}/`;
 }
 
-/** Accept only a host like bosstables.fullvue.io. */
+/** Accept only a host like your-company.fullvue.io. */
 export function parseLastTenantHost(value: string | null | undefined): string | null {
 	if (!value) {
 		return null;

@@ -124,8 +124,7 @@ export const SHOTS = [
 	{ slug: 'planner', path: '/planner' },
 	{ slug: 'tether', path: '/tether/c/2' },
 	{
-		// The window that opens over any screen. The full page at /assistant shows a
-		// credit price that is out of date, so it is not the one to photograph.
+		// The window that opens over any screen, because that is how people use it.
 		slug: 'assistant',
 		path: '/invoicing',
 		steps: async (page, { wait }) => {

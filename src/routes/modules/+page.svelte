@@ -26,7 +26,7 @@
 
 <HubPage
 	h1="Pick the modules you will use. Skip the rest."
-	lead={`Core runs your jobs, customers, and stock. Everything else is optional and works from the same records. Prices are per year for the whole company, up to ${BASE_EMPLOYEES} employees.`}
+	lead={`Core holds your jobs, customers, and parts. Everything else is optional and works from the same records. Prices are per year for the whole company, up to ${BASE_EMPLOYEES} employees.`}
 	{groups}
 	faq={data.faq}
 	location="modules"

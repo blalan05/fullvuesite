@@ -6,9 +6,9 @@ export default {
 	crumb: 'Core',
 	metaTitle: 'Job Management Software for Small Shops | FullVue Core',
 	metaDescription:
-		'FullVue Core holds your customers, jobs, tasks, materials, stock and staff permissions. It is the base every other module builds on, from $1,500 a year.',
+		'FullVue Core holds your customers, jobs, tasks, materials, parts and staff permissions. It is the base every other module builds on, from $1,500 a year.',
 	h1: 'Job management software for small shops and crews',
-	lead: 'Core is where every FullVue company starts. It holds your customers, your jobs, the time and parts that go into them, your inventory, and who is allowed to see what. Add other modules when you need them.',
+	lead: 'Core is where every FullVue company starts. It holds your customers, your jobs, the time and parts that go into them, your parts list, and who is allowed to see what. Add other modules when you need them.',
 	heroShot: { slug: 'jobs', alt: 'The FullVue jobs list with status, due date, and customer' },
 	sections: [
 		{
@@ -39,7 +39,7 @@ export default {
 		{
 			heading: 'Also in Core',
 			bullets: [
-				'[Inventory](/features/inventory) across warehouses and trucks, with serial numbers and lots.',
+				'An [inventory](/features/inventory) of parts by warehouse and truck, with serial numbers and lots. Counting and moving stock takes [Purchasing](/modules/purchasing).',
 				'Seven ready-made roles, permissions for each person, and “View as” to check what someone sees.',
 				'One search box for jobs, customers, parts, invoices, and more.',
 				'123 reports. You see the ones your modules and permissions allow.',
@@ -52,7 +52,7 @@ export default {
 	limits: [
 		'Quotes, invoices, and the crew schedule are separate modules: [Sales](/modules/sales), [Invoicing](/modules/invoicing), and [Field](/modules/field).',
 		'Jobs do not repeat by themselves. If most of your work is the same stop every week, FullVue is not the best fit.',
-		'Old jobs, quotes, and paid invoices cannot be imported. Customers, vendors, parts, and stock counts can, and open invoices can if you have [Accounting](/modules/accounting).',
+		'Old jobs, quotes, and paid invoices cannot be imported. Customers, vendors, and parts can. So can stock counts with [Purchasing](/modules/purchasing), and open invoices with [Accounting](/modules/accounting).',
 		'You can filter and save report views, but not design your own report.',
 		'There is no two-step sign-in or single sign-on yet.'
 	],

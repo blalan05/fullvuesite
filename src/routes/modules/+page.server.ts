@@ -23,7 +23,7 @@ const starts: { title: string; why: string; keys: ModuleKey[] }[] = [
 const faq: Faq[] = [
 	{
 		q: 'Which modules do I need to start?',
-		a: 'Core is always included: jobs, customers, vendors, stock, and employees. Most companies add Sales for quotes and Invoicing for bills. Core has no quoting or invoicing of its own.'
+		a: 'Core is always included: jobs, customers, vendors, parts, and employees. Most companies add Sales for quotes and Invoicing for bills. Core has no quoting or invoicing of its own.'
 	},
 	{
 		q: 'Can I add or drop modules later?',

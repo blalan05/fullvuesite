@@ -102,7 +102,7 @@ export default {
 		'You load your own customers, vendors, parts, and employees from spreadsheets. If you want us to do it, we quote that first. Old jobs, quotes, and paid invoices cannot be moved.'
 	],
 	modules: [
-		{ key: 'core', why: 'Jobs, customers, vendors, stock, and permissions.' },
+		{ key: 'core', why: 'Jobs, customers, vendors, parts, and permissions.' },
 		{ key: 'sales', why: 'Quotes your customers can sign online.' },
 		{ key: 'invoicing', why: 'Bills built from the work that was done.' },
 		{ key: 'purchasing', why: 'Orders, receiving, and vendor bills.' }

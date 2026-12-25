@@ -31,8 +31,8 @@ export default {
 					['Customer portal', 'Yes, with a login you give them', 'Yes, by emailed link'],
 					['Phone apps', 'Runs in the browser. No iPhone app', 'iPhone and Android, English and Spanish'],
 					['Working with no signal', '[Crews can log work](/features/offline-field-app)', 'View only'],
-					['Online booking', 'Customers [ask for a day and a window](/features/online-booking)', 'Customers book, including from Google'],
-					['Stock on hand, by truck', '[Yes, in Core](/features/inventory)', 'Through QuickBooks or a partner app'],
+					['Online booking', 'Customers [ask for a day](/features/online-booking), and a two-hour window with Attendance', 'Customers book, including from Google'],
+					['Stock on hand, by truck', '[Yes, with Purchasing](/features/inventory)', 'Through QuickBooks or a partner app'],
 					['Purchase orders', '[Any trade](/modules/purchasing), with receiving and bills', 'HVAC, plumbing, and electrical packages'],
 					['Job costing', '[Yes](/features/job-costing)', 'Yes'],
 					['Customer equipment records', '[Yes](/modules/products)', 'Yes'],
@@ -86,7 +86,7 @@ export default {
 		'It has been around since 2013 and has many more reviews than we do.'
 	],
 	related: [
-		{ href: '/features/inventory', label: 'Inventory', why: 'Stock by truck, in Core.' },
+		{ href: '/features/inventory', label: 'Inventory', why: 'Stock by truck and by warehouse.' },
 		{ href: '/features/card-payments', label: 'Card payments', why: 'How customers pay you online.' },
 		{ href: '/industries/hvac-heating-cooling', label: 'HVAC', why: 'What an HVAC shop would use.' },
 		{ href: '/industries/plumbing', label: 'Plumbing', why: 'What a plumbing shop would use.' },

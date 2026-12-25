@@ -106,7 +106,7 @@ export const MODULE_GROUPS: ModuleGroup[] = [
 				'Core',
 				1500,
 				0.03,
-				'Jobs, customers, vendors, inventory, employees, permissions, and settings. Always included.',
+				'Jobs, customers, vendors, parts, employees, permissions, and settings. Always included.',
 				'jobs'
 			),
 			sold('field', 'Field', 200, 0.05, 'Crew schedule, daily field records, mileage, and on-site closeout.'),

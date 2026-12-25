@@ -45,9 +45,14 @@ It is not for companies whose work is mostly repeat visits on a route. FullVue h
 
 **Prices**
 - The price is for the company and depends on how many employees it has, not on logins. 10 or fewer pay the same. Above that it goes up in steps of 5, to 50. Above 50 people ask us.
-- Email, SMS, 3D Printing, Signage and Fittings have no list price yet. The site says "Ask us" and leaves them out of the total. AI is paid for with credits.
+- Email, SMS, 3D Printing, Signage and Fittings have no list price. The site says "Ask us" and leaves them out of the total. AI is paid for with credits.
 - Paying every month costs 12.5% more over a year.
 - When a page names a price for a set of modules, count every module the page's story needs. Machine hours need Assets. A register needs Counter and Invoicing. The comparison pages work their prices out from the price list, so do not type them in.
+
+**Stock and booking**
+- Parts, locations, serial numbers and lots are in Core. Counting stock, moving it and receiving it take Purchasing.
+- Customers who ask for a visit pick a day. The two-hour window needs Attendance.
+- Rentals needs Assets, and Hiring needs Human Resources. `needs` in `catalog.ts` adds them to the price and the trial.
 
 **The trial**
 - 14 days, no card, and it never becomes a paid plan by itself. After that it is read-only, and it is kept for 30 days.
@@ -65,7 +70,7 @@ It is not for companies whose work is mostly repeat visits on a route. FullVue h
 **AI**
 - Ask FullVue answers from the company's own records and shows only what that person may see.
 - It can fill in a form for you. A person must read it and press the button before anything is saved. The admin has to switch that on. It is off at first.
-- One credit is one cent. 1,000 a month are included. A question costs 5 credits plus the lookups it needs. The label "1 credit per question" on the full Ask FullVue page is out of date.
+- One credit is one cent. 1,000 a month are included. A question costs 5 credits plus the lookups it needs.
 - Do not say that it stops when the credits run out.
 
 **Payments**
@@ -91,4 +96,12 @@ Every product picture comes from the sample company on a developer's own compute
 
 The price calculator keeps its picks in the address, such as `/pricing?modules=core,sales&team=15&pay=monthly`, so a price can be sent to someone as a link. `/trial?modules=…` opens the form with exactly that set, and `/trial?with=…` adds to the usual one.
 
-`generate_lead` is the event to mark as a key event. In Google Analytics, keep "Page changes based on browser history events" off (Data streams, Enhanced measurement, Page views). The site sends its own page views, so that setting would count them twice.
+`generate_lead` is the event to mark as a key event.
+
+Three Google Analytics settings must be off. The site cannot turn them off by itself.
+
+- **Page changes based on browser history events** (Data streams, Enhanced measurement, Page views). The site sends its own page views, so this counts them twice. It also sends the whole address, with whatever is in it.
+- **Form interactions** (Data streams, Enhanced measurement). The site reports its own forms.
+- **Automatically collect user-provided data** (Data collection, User-provided data). It lets Google pick up the email people type into a form and send it on in scrambled form. The privacy policy does not mention that.
+
+The site tells Google not to store advertising cookies, because the privacy policy says there are none. Change both together or neither.

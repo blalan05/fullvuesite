@@ -75,7 +75,7 @@
 	const sets = [
 		{
 			name: 'Core',
-			what: 'Jobs, customers, vendors, stock, and employees. Every plan starts here.',
+			what: 'Jobs, customers, vendors, parts, and employees. Every plan starts here.',
 			keys: ['core' as const]
 		},
 		{

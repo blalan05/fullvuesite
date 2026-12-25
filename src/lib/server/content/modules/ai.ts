@@ -42,7 +42,7 @@ export default {
 		{
 			heading: 'What it costs',
 			body: [
-				'The module has no list price yet, so [ask us](/contact). Using it takes credits. One credit is one cent, and 1,000 credits a month are included. If an answer fails, you do not pay for the question, only for what it had already looked up.'
+				'The module has no list price, so [ask us](/contact). Using it takes credits. One credit is one cent, and 1,000 credits a month are included. If an answer fails, you do not pay for the question, only for what it had already looked up.'
 			],
 			table: {
 				caption: 'Typical costs',

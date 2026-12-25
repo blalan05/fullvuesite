@@ -58,7 +58,7 @@ export default {
 		},
 		{
 			q: 'What does it cost?',
-			a: 'There is no list price yet. [Ask us](/contact) and we will quote it with your other modules.'
+			a: 'There is no list price. [Ask us](/contact) and we will quote it with your other modules.'
 		}
 	]
 } satisfies ModuleContent;

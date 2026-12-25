@@ -19,7 +19,7 @@ export default {
 		{
 			heading: 'The right part on the right truck',
 			body: [
-				'See which truck has the control board and move it. Track a part by serial number and you can see where it came from, which truck it is on, and which customer has it. To order parts on the job, add [Purchasing](/modules/purchasing).'
+				'Open the control board and see which truck has one. Track a part by serial number and you can see where it came from, which truck it is on, and which customer has it. With [Purchasing](/modules/purchasing) you can move stock between trucks and order parts for the job.'
 			]
 		},
 		{
@@ -47,7 +47,8 @@ export default {
 		{ key: 'core', why: 'Jobs, customers, and parts on each truck.' },
 		{ key: 'field', why: 'Schedule, time, photos, and signatures.' },
 		{ key: 'invoicing', why: 'Bill on the spot, with a payment link.' },
-		{ key: 'products', why: 'Each customer’s appliances.' }
+		{ key: 'products', why: 'Each customer’s appliances.' },
+		{ key: 'purchasing', why: 'Move parts between trucks, and order the ones you lack.' }
 	],
 	related: [
 		{ href: '/features/inventory', label: 'Inventory', why: 'Parts by truck and by warehouse.' },
@@ -67,7 +68,7 @@ export default {
 		},
 		{
 			q: 'Can customers book their own appointment?',
-			a: 'They can ask for a day and a window. Your office confirms the time.'
+			a: 'They can ask for a day, and a two-hour window if you have Attendance. Your office confirms the time.'
 		}
 	]
 } satisfies PageContent;

@@ -63,7 +63,7 @@ export default {
 		},
 		{
 			q: 'Can customers book a visit?',
-			a: 'They can [ask for a day and a two-hour window](/features/online-booking). Your office confirms the real time.'
+			a: 'They can [ask for a day](/features/online-booking), and with [Attendance](/modules/attendance) a two-hour window too. Your office confirms the real time.'
 		},
 		{
 			q: 'Does it plan routes?',

@@ -27,8 +27,8 @@
 		if (!mod) return '';
 		if (!mod.price) {
 			return mod.key === 'ai'
-				? 'No list price yet. [Ask us](/contact) and we will quote it. Using it takes credits, and 1,000 a month are included.'
-				: 'No list price yet. [Ask us](/contact) and we will quote it.';
+				? 'No list price. [Ask us](/contact) and we will quote it. Using it takes credits, and 1,000 a month are included.'
+				: 'No list price. [Ask us](/contact) and we will quote it.';
 		}
 		if (mod.price.perYear === 0) return 'Free with Core.';
 		const amount = `**${dollars(mod.price.perYear)} a year** for up to ${BASE_EMPLOYEES} employees`;
