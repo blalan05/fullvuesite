@@ -1,0 +1,73 @@
+import type { PageContent } from '#lib/content.ts';
+
+export default {
+	slug: 'appliance-repair',
+	crumb: 'Appliance repair',
+	metaTitle: 'Appliance Repair Software With Parts Stock | FullVue',
+	metaDescription:
+		'Keep each customer’s appliances by serial number, see which parts are on which truck, separate warranty work from paid work, and spot repeat callbacks.',
+	h1: 'Appliance repair software that remembers the machine',
+	lead: 'The second trip is where the money goes. Look up the model and serial number before you leave, check which truck has the part, and see whether this washer has already had two visits this year.',
+	heroShot: { slug: 'products', alt: 'The FullVue products list with customers and serial numbers' },
+	sections: [
+		{
+			heading: 'Every appliance, by serial number',
+			body: [
+				'Keep a [record](/modules/products) for each machine: brand, model, serial number, and where it is. Every visit you make adds to its history, so a new technician knows what the last one tried.'
+			]
+		},
+		{
+			heading: 'The right part on the right truck',
+			body: [
+				'See which truck has the control board, move it, or order one on the job. Vendor returns and swaps stay on the serial number when you track it.'
+			]
+		},
+		{
+			heading: 'Warranty, paid, and callbacks',
+			bullets: [
+				'Give warranty jobs their own category, so you can see them apart from paid work.',
+				'The **Callbacks and Warranty** report lists return trips and what caused them.',
+				'A [support ticket](/modules/support) shows the labor and parts spent on one stubborn machine.'
+			]
+		},
+		{
+			heading: 'Fill the day',
+			body: [
+				'Customers can [ask for a visit online](/features/online-booking), with a day and a two-hour window. You confirm the time and put it on the schedule.'
+			]
+		}
+	],
+	limits: [
+		'It does not file warranty claims with manufacturers or home warranty companies.',
+		'It does not look up models, diagrams, or parts prices.',
+		'It does not plan the route for the day.',
+		'It does not track warranty dates by itself.'
+	],
+	modules: [
+		{ key: 'core', why: 'Jobs, customers, and parts on each truck.' },
+		{ key: 'field', why: 'Schedule, time, photos, and signatures.' },
+		{ key: 'invoicing', why: 'Bill on the spot, with a payment link.' },
+		{ key: 'products', why: 'Each customer’s appliances.' }
+	],
+	related: [
+		{ href: '/features/inventory', label: 'Inventory', why: 'Parts by truck and by shelf.' },
+		{ href: '/modules/field', label: 'Field', why: 'The schedule and the day’s record.' },
+		{ href: '/modules/counter', label: 'Counter', why: 'If you sell parts to walk-ins.' },
+		{ href: '/industries/computer-repair', label: 'Computer repair', why: 'The same work, on a bench.' },
+		{ href: '/industries/garage-door', label: 'Garage doors', why: 'Another trade that lives on truck stock.' }
+	],
+	faq: [
+		{
+			q: 'Can I see past repairs on a machine?',
+			a: 'Yes. Open the appliance and its Jobs tab lists every visit.'
+		},
+		{
+			q: 'Does it file warranty claims?',
+			a: 'No. You can keep warranty work in its own category and see what it costs you.'
+		},
+		{
+			q: 'Can customers book their own appointment?',
+			a: 'They can ask for a day and a window. Your office confirms the time.'
+		}
+	]
+} satisfies PageContent;

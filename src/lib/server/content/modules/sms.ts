@@ -1,0 +1,69 @@
+import type { ModuleContent } from '#lib/content.ts';
+
+export default {
+	key: 'sms',
+	slug: 'sms',
+	crumb: 'SMS',
+	metaTitle: 'Text Messaging for Contractors | FullVue SMS',
+	metaDescription:
+		'Text customers about their jobs, record who has agreed to be texted, and send review requests when the work is done. Contact us for texting prices.',
+	h1: 'Text your customers from the job, and get the answer on the job',
+	lead: 'People answer texts faster than calls. Send an update from the job, and the reply lands on that job where the crew can see it. FullVue asks for permission first and keeps track of who said yes.',
+	heroShot: { slug: 'field-sms', alt: 'Customer messages on a FullVue job, sent as texts' },
+	sections: [
+		{
+			heading: 'One tap from the road',
+			body: [
+				'Technicians get buttons with ready-made messages, such as “on the way.” The office sets the wording. The same tap can start their travel time.'
+			]
+		},
+		{
+			heading: 'Replies go to the right people',
+			body: [
+				'A customer’s reply lands on their active job, and the people on that job are told. Texts and emails sit in one thread.'
+			]
+		},
+		{
+			heading: 'Permission, handled',
+			body: [
+				'The first text asks if it is okay. Your message waits until they reply YES. STOP ends it, and nobody on your staff can override that. If they opted out, the message goes by email instead.'
+			]
+		},
+		{
+			heading: 'Ask for a review while they are happy',
+			body: [
+				'After the job is finished, FullVue can send your Google review link by text or email. You choose the delay, and it will not ask the same customer over and over.'
+			]
+		}
+	],
+	limits: [
+		'It needs a texting number, which we set up for you. One number for each company, in the US.',
+		'The text that asks for permission names FullVue, not your company.',
+		'It does not send bulk or marketing texts, pictures, or automatic appointment reminders.',
+		'A text from someone with no open job is not saved, unless you use the after-hours assistant, which also needs the AI module.'
+	],
+	related: [
+		{ href: '/modules/field', label: 'Field', why: 'Where the one-tap messages live.' },
+		{ href: '/modules/support', label: 'Customer Support', why: 'For problems after the job.' },
+		{ href: '/features/online-booking', label: 'Online requests', why: 'Another way for customers to reach you.' },
+		{ href: '/modules/email', label: 'Email', why: 'Keep email with the job too.' }
+	],
+	faq: [
+		{
+			q: 'Can customers text back?',
+			a: 'Yes. The reply shows on their job and the crew is told.'
+		},
+		{
+			q: 'Do I have to manage permission to text?',
+			a: 'No. FullVue asks first, waits for a yes, and honors STOP.'
+		},
+		{
+			q: 'Can I send a promotion to everyone?',
+			a: 'No. It is for messages about jobs.'
+		},
+		{
+			q: 'What does it cost?',
+			a: 'There is no list price yet. [Ask us](/contact) and we will quote it with your other modules.'
+		}
+	]
+} satisfies ModuleContent;

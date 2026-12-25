@@ -107,13 +107,13 @@ export const MODULE_GROUPS: ModuleGroup[] = [
 				'Jobs, customers, vendors, inventory, employees, permissions, and settings. Always included.',
 				'jobs'
 			),
-			sold('field', 'Field', 200, 0.05, 'Road sheets, field schedules, mileage, and on-site closeout.'),
+			sold('field', 'Field', 200, 0.05, 'Crew schedule, daily field records, mileage, and on-site closeout.'),
 			sold(
 				'forecasting',
 				'Forecasting',
 				150,
 				0.04,
-				'Job timelines with dependencies, what-if scenarios, and baselines.'
+				'A timeline of linked jobs that shows what will be late, with what-if plans.'
 			),
 			sold(
 				'huddle',
@@ -143,9 +143,9 @@ export const MODULE_GROUPS: ModuleGroup[] = [
 				'Counter',
 				400,
 				0.05,
-				'Point of sale: register, promotions, memberships, loyalty, and stored value.'
+				'A register for walk-in sales, with promotions, loyalty points, and gift cards.'
 			),
-			sold('products', 'Products', 200, 0.04, 'A catalog for serialized or configured items you sell.')
+			sold('products', 'Products', 200, 0.04, 'A record of every unit you have sold: serial number, owner, and history.')
 		]
 	},
 	{
@@ -213,23 +213,23 @@ export const MODULE_GROUPS: ModuleGroup[] = [
 				'To-Dos',
 				0,
 				0,
-				'Shared task lists with statuses, notes, and attachments.',
+				'Shared to-do lists with owners, due dates, checklists, and notes.',
 				'to-dos'
 			),
 			sold('planner', 'Planner', 50, 0.04, 'A personal calendar with reminders, next to your jobs.'),
-			sold('tether', 'Tether', 150, 0.04, 'Team messaging: channels, direct messages, and voice notes.'),
+			sold('tether', 'Tether', 150, 0.04, 'Team chat: groups, direct messages, and voice notes, linked to jobs.'),
 			byQuote(
 				'email',
 				'Email',
 				'Ask us',
-				'Connect Google, Microsoft, or IMAP mailboxes and work the inbox in FullVue.'
+				'Send from your own mailbox, and keep each thread with its job or quote.'
 			),
-			byQuote('sms', 'SMS', 'Ask us', 'Job texts with customer consent, and review invites.'),
+			byQuote('sms', 'SMS', 'Ask us', 'Text customers from the job, with consent handled, and ask for reviews.'),
 			byQuote(
 				'ai',
 				'AI',
-				'Metered credits',
-				'Ask FullVue: answers from your own data, within your permissions.'
+				'Paid by credits',
+				'Ask FullVue about money, stock, and orders, and scan vendor bills.'
 			)
 		]
 	},

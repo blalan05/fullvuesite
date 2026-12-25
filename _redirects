@@ -19,3 +19,23 @@ https://app.fullvue.io/subscription-agreement/* https://app.fullvue.io/ 302!
 https://app.fullvue.io/termsofuse/* https://app.fullvue.io/ 302!
 https://app.fullvue.io/thank-you/* https://app.fullvue.io/ 302!
 https://app.fullvue.io/trial/* https://app.fullvue.io/ 302!
+
+# Old module addresses.
+/ai /modules/ai 301
+/modules/payroll /modules/attendance 301
+/modules/equipment /modules/assets 301
+/modules/it-database /modules/assets 301
+
+# Trades that share a page. Each target has a section for the old page's trade.
+# Keep these for at least a year.
+/industries/carpentry /industries/remodeling 301
+/industries/painting /industries/remodeling 301
+/industries/roofing /industries/remodeling 301
+/industries/handyman /industries/remodeling 301
+/industries/chimney-maintenance /industries/fireplace 301
+/industries/lawn-care /industries/landscaping 301
+/industries/plowing /industries/landscaping 301
+/industries/crane-and-rigging /modules/rentals 301
+/industries/home-cleaning /industries 301
+/industries/window-cleaning /industries 301
+/industries/pest-control /industries 301

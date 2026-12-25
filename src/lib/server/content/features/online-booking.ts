@@ -1,0 +1,66 @@
+import type { PageContent } from '#lib/content.ts';
+
+export default {
+	slug: 'online-booking',
+	crumb: 'Online requests',
+	metaTitle: 'Online Service Request Form for Contractors | FullVue',
+	metaDescription:
+		'Give customers a page to ask for a visit, a day and a two-hour window. Your office confirms the time and turns the request into a job without retyping.',
+	h1: 'Let customers ask for a visit online, while you keep the schedule',
+	lead: 'A page with your logo where anyone can say what they need and which day suits them. You confirm the real time. It is part of Core, so it costs nothing extra.',
+	sections: [
+		{
+			heading: 'What the customer does',
+			steps: [
+				'Opens your page from a button on your website, a text, or an email. No login.',
+				'Fills in their name, contact details, and what they need.',
+				'Picks a day and a two-hour window. Windows come from your company hours, and busy ones cannot be picked.',
+				'Gets a request number.'
+			]
+		},
+		{
+			heading: 'What your office does',
+			body: [
+				'Requests land in one list. Assign one, add private notes, and turn it into a job, a quote, or a ticket. The form opens already filled in, so you check it and save.'
+			]
+		},
+		{
+			heading: 'You set the rules',
+			body: [
+				'Choose how much notice you need, how far ahead people can ask, and which kinds of work to list.'
+			]
+		}
+	],
+	limits: [
+		'**It is a request, not a booking.** Nothing goes on your schedule until someone puts it there.',
+		'**It does not alert you.** Nobody gets an email or a text when a request comes in, so check the list during the day.',
+		'It is off until you turn it on, and you need to enter your company hours first.',
+		'You link to it from your website. It cannot be placed inside another page.',
+		'It does not take photos, prices, or deposits.'
+	],
+	modules: [{ key: 'core', why: 'The request page, the list of requests, and the jobs they turn into.' }],
+	related: [
+		{ href: '/modules/field', label: 'Field', why: 'Put the confirmed visit on the schedule.' },
+		{ href: '/modules/sms', label: 'SMS', why: 'Text the customer the real time.' },
+		{ href: '/industries/appliance-repair', label: 'Appliance repair', why: 'A steady stream of short visits.' },
+		{ href: '/industries/plumbing', label: 'Plumbing', why: 'For the calls that can wait until tomorrow.' }
+	],
+	faq: [
+		{
+			q: 'Can customers put themselves on my calendar?',
+			a: 'No. They ask for a day and a window, and you confirm it.'
+		},
+		{
+			q: 'Can I put it on my website?',
+			a: 'Yes, as a link or a button that opens the page.'
+		},
+		{
+			q: 'Will I get an email when someone asks for a visit?',
+			a: 'Not today. Someone has to look at the list of requests.'
+		},
+		{
+			q: 'Does it cost extra?',
+			a: 'No. It is part of Core.'
+		}
+	]
+} satisfies PageContent;
