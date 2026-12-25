@@ -450,7 +450,7 @@
   "customer-quote": {
     "desktop": {
       "dark": {
-        "src": "images/customer-quote/[sanitized].png",
+        "src": "images/customer-quote/customer-quote-desktop-dark.png",
         "out": "static/shots/customer-quote/desktop-dark.webp",
         "size": [
           1920,
@@ -458,7 +458,7 @@
         ]
       },
       "light": {
-        "src": "images/customer-quote/[sanitized].png",
+        "src": "images/customer-quote/customer-quote-desktop-light.png",
         "out": "static/shots/customer-quote/desktop-light.webp",
         "size": [
           1920,
@@ -468,7 +468,7 @@
     },
     "phone": {
       "dark": {
-        "src": "images/customer-quote/[sanitized].png",
+        "src": "images/customer-quote/customer-quote-phone-dark.png",
         "out": "static/shots/customer-quote/phone-dark.webp",
         "size": [
           720,
@@ -476,7 +476,7 @@
         ]
       },
       "light": {
-        "src": "images/customer-quote/[sanitized].png",
+        "src": "images/customer-quote/customer-quote-phone-light.png",
         "out": "static/shots/customer-quote/phone-light.webp",
         "size": [
           720,
@@ -486,7 +486,7 @@
     },
     "tablet": {
       "dark": {
-        "src": "images/customer-quote/[sanitized].png",
+        "src": "images/customer-quote/customer-quote-tablet-dark.png",
         "out": "static/shots/customer-quote/tablet-dark.webp",
         "size": [
           1200,
@@ -494,7 +494,7 @@
         ]
       },
       "light": {
-        "src": "images/customer-quote/[sanitized].png",
+        "src": "images/customer-quote/customer-quote-tablet-light.png",
         "out": "static/shots/customer-quote/tablet-light.webp",
         "size": [
           1200,
@@ -1142,7 +1142,7 @@
   "qbo": {
     "desktop": {
       "dark": {
-        "src": "images/qbo/[sanitized].png",
+        "src": "images/qbo/qbo-desktop-dark.png",
         "out": "static/shots/qbo/desktop-dark.webp",
         "size": [
           1082,
@@ -1150,7 +1150,7 @@
         ]
       },
       "light": {
-        "src": "images/qbo/[sanitized].png",
+        "src": "images/qbo/qbo-desktop-light.png",
         "out": "static/shots/qbo/desktop-light.webp",
         "size": [
           1920,
