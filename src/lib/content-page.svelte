@@ -84,7 +84,11 @@
 						<table>
 							<caption>{section.table.caption}</caption>
 							<thead>
-								<tr>{#each section.table.head as cell}<th scope="col">{cell}</th>{/each}</tr>
+								<tr>
+									{#each section.table.head as cell}
+										{#if cell}<th scope="col">{cell}</th>{:else}<td></td>{/if}
+									{/each}
+								</tr>
 							</thead>
 							<tbody>
 								{#each section.table.rows as [first = '', ...rest]}

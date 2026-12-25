@@ -1,38 +1,26 @@
-# create-svelte
+# fullvue.io
 
-Everything you need to build a Svelte project, powered by [`create-svelte`](https://github.com/sveltejs/kit/tree/main/packages/create-svelte).
-
-## Creating a project
-
-If you're seeing this, you've probably already done this step. Congrats!
+The marketing site for FullVue: what it does, what it costs, the free trial, and the company finder at `app.fullvue.io`. SvelteKit, hosted on Netlify.
 
 ```bash
-# create a new project in the current directory
-npm create svelte@latest
-
-# create a new project in my-app
-npm create svelte@latest my-app
+npm install
+npm run dev       # work on it
+npm test          # prices, page titles, trial form rules
+npm run lint      # types and accessibility; any warning fails
+npm run build     # also fails on a broken link or a missing picture
+npm run preview   # look at the build
 ```
 
-## Developing
+Before you change words, read [fullvue-io-marketing-agent.md](fullvue-io-marketing-agent.md). It says where each fact lives.
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+## How it is put together
 
-```bash
-npm run dev
+- Pages are built ahead of time and served as files. Only `/` is made on request, because `app.fullvue.io` shows the company finder at the same address.
+- `src/lib/server/content/` holds the words of the module, trade, feature and comparison pages. `src/lib/content-page.svelte` draws them all.
+- `src/routes/api/` has the three calls to the FoundTech Console: start a trial, list the modules it offers, and look up a company. Copy `.env.example` to `.env` to run them.
+- `_redirects` sends old addresses to new ones and keeps `app.fullvue.io` to the company finder. A new top-level address needs a line there.
+- `static/sw.js` is the offline page for the app host only.
 
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
+## Pictures of the product
 
-## Building
-
-To create a production version of your app:
-
-```bash
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://kit.svelte.dev/docs/adapters) for your target environment.
+See the notes at the top of `scripts/capture-shots.mjs`. They need a FullVue on your own computer with only the sample company in it.
