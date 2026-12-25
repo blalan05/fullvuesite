@@ -7,27 +7,40 @@
  * seeders change.
  */
 
-/** Presses the first thing on the page that says exactly this. */
+/** Presses the first thing on the page that says exactly this, once it is there. */
 const press = (page, text) =>
-	page.evaluate((label) => {
-		const found = [...document.querySelectorAll('button, a, .v-tab, .v-chip, td')].find(
-			(el) => el.textContent.trim() === label
-		);
-		if (!found) throw new Error(`Nothing on the page says "${label}"`);
-		found.click();
-	}, text);
+	page.waitForFunction(
+		(label) => {
+			const found = [...document.querySelectorAll('button, a, .v-tab, .v-chip, td')].find(
+				(el) => el.textContent.trim() === label
+			);
+			found?.click();
+			return Boolean(found);
+		},
+		{ timeout: 20_000, polling: 200 },
+		text
+	);
 
 /** Types into the field with this label. */
 const fill = async (page, label, text) => {
-	const field = await page.evaluateHandle(
+	const field = await page.waitForFunction(
 		(name) =>
 			[...document.querySelectorAll('.v-field')]
 				.map((el) => [el.textContent, el.querySelector('input, textarea')])
 				.find(([words, input]) => `${words} ${input?.placeholder}`.includes(name))?.[1],
+		{ timeout: 20_000, polling: 200 },
 		label
 	);
 	await field.asElement().click();
 	await page.keyboard.type(text);
+};
+
+/** Shows more of a long screen. It comes out at the same size as the others. */
+const WIDER = { width: 1536, height: 960, deviceScaleFactor: 1.25 };
+
+const toTheEnd = async (page, { wait }) => {
+	await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+	await wait(400);
 };
 
 const department = (label) => async (page, { wait }) => {
@@ -42,15 +55,19 @@ export const SHOTS = [
 	{ slug: 'job', path: '/view/17/tasks', steps: department('Manuf') },
 	{ slug: 'job-materials', path: '/view/17/materials', steps: department('Manuf') },
 	{ slug: 'inventory', path: '/inventory' },
-	{ slug: 'customer', path: '/partner/10' },
+	{ slug: 'customer', path: '/partner/10', steps: toTheEnd },
 	{ slug: 'search', path: '/search?q=trailer' },
 	{ slug: 'reports', path: '/reports' },
 	{
+		// The week before the one it opens on, so the days have hours in them.
 		slug: 'scheduling',
 		path: '/jobs/schedule',
+		viewport: WIDER,
 		steps: async (page, { wait }) => {
 			await page.evaluate(() => localStorage.setItem('fullvue.jobSchedule.colorMode', 'status'));
 			await page.reload({ waitUntil: 'networkidle2' });
+			await wait(900);
+			await page.click('.vuecal__arrow--prev');
 			await wait(900);
 		}
 	},
@@ -81,8 +98,8 @@ export const SHOTS = [
 			return `/sales/quotes/sign/7?token=${token}`;
 		}
 	},
-	{ slug: 'invoicing', path: '/invoicing' },
-	{ slug: 'invoice', path: '/invoicing/view/7' },
+	{ slug: 'invoicing', path: '/invoicing', steps: (page) => press(page, 'Unpaid Only') },
+	{ slug: 'invoice', path: '/invoicing/view/7', viewport: WIDER },
 	{
 		slug: 'counter',
 		path: '/sales/pos',

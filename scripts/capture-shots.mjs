@@ -23,7 +23,7 @@ const PASSWORD = process.env.SHOTS_PASSWORD;
 const CHROME = process.env.CHROME_PATH ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const OUT = '.shots';
 /** Browsers at work at the same time. */
-const LANES = 4;
+const LANES = Number(process.env.SHOTS_LANES ?? 3);
 
 /** `desktop` comes out at 1920x1200 and `phone` at 780x1560. */
 const VIEWPORTS = {
@@ -65,6 +65,18 @@ const setTheme = (page, theme) =>
 		user.Preferences = { ...user.Preferences, darkMode: dark };
 	}, theme === 'dark');
 
+/** Waits until the words on the screen stop changing, so no list is caught half loaded. */
+async function settled(page) {
+	let last = '';
+	let quiet = 0;
+	for (let i = 0; i < 60 && quiet < 5; i++) {
+		await wait(400);
+		const now = await page.evaluate(() => document.body.innerText).catch(() => '');
+		quiet = now && now === last ? quiet + 1 : 0;
+		last = now;
+	}
+}
+
 /** Asks the app's server for something, signed in, such as a customer's sign link. */
 const post = (page, route, data) =>
 	page.evaluate(
@@ -80,9 +92,17 @@ async function take(signedIn, shot, browser) {
 	const guest = shot.visitor ? await browser.createBrowserContext() : null;
 	const page = guest ? await guest.newPage() : signedIn;
 	await page.setViewport({ ...VIEWPORTS[device], ...shot.viewport });
+	// The sample company's times are written for a server that runs in UTC. In any
+	// other zone its mornings show as nights and its fiscal year starts a day early.
+	await page.emulateTimezone('UTC');
 	await page.goto(BASE + path, { waitUntil: 'networkidle2', timeout: 45_000 });
-	await wait(shot.settle ?? 900);
-	if (shot.steps) await shot.steps(page, { wait });
+	if (!guest) await page.waitForFunction(() => document.querySelector('#app')?.__vue_app__);
+	await settled(page);
+	await wait(shot.settle ?? 0);
+	if (shot.steps) {
+		await shot.steps(page, { wait });
+		await settled(page);
+	}
 	// Nothing half-open, focused or blinking in a picture.
 	await page.evaluate(() => document.activeElement?.blur());
 	const { width, height } = page.viewport();
