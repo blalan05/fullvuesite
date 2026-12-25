@@ -155,7 +155,7 @@
 		{#if current}
 			<figure class="slide">
 				<div class="slide-media" class:is-clickable={imageClickable}>
-					<ThemeShot slug={current.slug} alt={current.alt} loading="lazy" />
+					<ThemeShot slug={current.slug} alt={current.alt} />
 				</div>
 				<figcaption>
 					<span class="caption">{current.caption}</span>
@@ -225,7 +225,7 @@
 				>
 					‹
 				</button>
-				<ThemeShot slug={current.slug} alt={current.alt} loading="eager" class="lightbox-img" />
+				<ThemeShot slug={current.slug} alt={current.alt} class="lightbox-img" />
 				<button type="button" class="nav next" onclick={() => go(1)} aria-label="Next screenshot">
 					›
 				</button>

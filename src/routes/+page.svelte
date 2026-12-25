@@ -81,7 +81,8 @@
             slug="landing"
             device="desktop"
             alt="FullVue home dashboard on desktop"
-            loading="eager"
+            priority
+            sizes="(min-width: 900px) 460px, 80vw"
             class="hero-shot"
           />
         </div>
@@ -90,7 +91,6 @@
             slug="jobs"
             device="phone"
             alt="FullVue jobs list on a phone"
-            loading="eager"
             class="hero-shot"
           />
         </div>

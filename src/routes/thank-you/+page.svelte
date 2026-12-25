@@ -1,10 +1,17 @@
 <script>
-  import { onMount } from 'svelte';
+  import { afterNavigate } from '$app/navigation';
+  import { CONTACT_SENT_KEY, startAnalytics, track } from '#lib/analytics.ts';
 
-  onMount(() => {
-    if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
-      window.gtag('event', 'generate_lead', { form: 'contact' });
+  // Counted once per message: a reload or a bookmark of this page is not a lead.
+  afterNavigate(() => {
+    try {
+      if (sessionStorage.getItem(CONTACT_SENT_KEY) !== '1') return;
+      sessionStorage.removeItem(CONTACT_SENT_KEY);
+    } catch {
+      return;
     }
+    startAnalytics();
+    track('generate_lead', { form: 'contact' });
   });
 </script>
 

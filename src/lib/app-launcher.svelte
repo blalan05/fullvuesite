@@ -171,6 +171,16 @@
 	});
 
 	onMount(() => {
+		document.body.classList.add('app-launcher');
+		const host = location.hostname;
+		const canInstall =
+			host.startsWith('app.') || host === 'localhost' || host.endsWith('.localhost');
+		if (canInstall && 'serviceWorker' in navigator && navigator.onLine !== false) {
+			navigator.serviceWorker.register('/sw.js').catch(() => {
+				// Installing the app is a bonus; the launcher works without it.
+			});
+		}
+
 		const syncOnline = () => {
 			offline = navigator.onLine === false;
 		};
@@ -181,6 +191,7 @@
 		return () => {
 			window.removeEventListener('online', syncOnline);
 			window.removeEventListener('offline', syncOnline);
+			document.body.classList.remove('app-launcher');
 		};
 	});
 
@@ -190,6 +201,18 @@
 		stripSignedOutFromUrl();
 	});
 </script>
+
+<svelte:head>
+	<title>FullVue</title>
+	<meta name="description" content="Enter your company subdomain to open FullVue." />
+	<meta name="robots" content="noindex" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+	<meta name="theme-color" content="#417505" />
+	<meta name="mobile-web-app-capable" content="yes" />
+	<link rel="manifest" href="/manifest.webmanifest" />
+	<link rel="icon" href="/icons/icon-192x192.png" />
+	<link rel="apple-touch-icon" href="/icons/icon-192x192.png" />
+</svelte:head>
 
 <div class="launcher">
 	<header class="launcher-header">
@@ -264,6 +287,11 @@
 </div>
 
 <style lang="scss">
+	:global(body.app-launcher) {
+		background: #f8e71c;
+		color: #1a1f14;
+	}
+
 	.launcher {
 		min-height: 100vh;
 		min-height: 100dvh;

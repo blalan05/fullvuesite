@@ -30,7 +30,6 @@ export async function handle({ event, resolve }) {
 			pathname === '/api/resolve-tenant' ||
 			pathname === '/manifest.webmanifest' ||
 			pathname === '/sw.js' ||
-			pathname === '/root.css' ||
 			pathname === '/favicon.ico';
 
 		if (!launcherAsset) {
@@ -40,7 +39,10 @@ export async function handle({ event, resolve }) {
 
 	// Security headers must be set here: Netlify's _headers file applies only to
 	// static assets, not SSR function responses.
-	const response = await resolve(event);
+	const response = await resolve(event, {
+		// The two text fonts are needed on every page, so ask for them up front.
+		preload: ({ type }) => type === 'font' || type === 'js' || type === 'css'
+	});
 	response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
 	response.headers.set('X-Frame-Options', 'SAMEORIGIN');
 	response.headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');

@@ -1,5 +1,6 @@
 <script>
 	import { onMount } from 'svelte';
+	import { track } from '#lib/analytics.ts';
 	import { LEGAL } from '#lib/legal.js';
 
 	// The same six bands the control plane validates. Deliberately denser at the
@@ -136,9 +137,7 @@
 				} catch {
 					// Storage blocked — the card still renders for this visit.
 				}
-				if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
-					window.gtag('event', 'generate_lead', { form: 'trial' });
-				}
+				track('generate_lead', { form: 'trial' });
 			} else if (response.status === 409) {
 				errorMessage =
 					'That email already has a FullVue workspace. Contact us and we’ll get you back into it.';
