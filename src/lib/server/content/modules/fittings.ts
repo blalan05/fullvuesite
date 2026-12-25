@@ -9,6 +9,7 @@ export default {
 		'Sketch a PEX, copper, drain or gas run, get cut lengths and the fittings it needs, check water pressure at the fixtures, and send the parts to a quote.',
 	h1: 'Sketch the pipe run, get the cut lengths and the parts list',
 	lead: 'A drawing board for small plumbing and gas runs. Place the fixtures, join the pipe, and read off the cut length of each piece. When it looks right, put the parts list on a quote.',
+	heroShot: { slug: 'fittings', alt: 'A water line layout with fixtures, a parts list, and warnings about pipe size' },
 	sections: [
 		{
 			heading: 'Draw it the way you would on a scrap of cardboard',

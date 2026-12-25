@@ -9,7 +9,7 @@ export default {
 		'Keep a record of what you sold or installed: the model, serial number, customer, site and sale date, with its support tickets one click away for service.',
 	h1: 'A record of every unit your customers own',
 	lead: 'A customer calls about the machine you sold three years ago. Look up the serial number and see when it was sold, how it was built, what has changed, and every job done on it since. This is not a price list: parts and prices live in [inventory](/features/inventory).',
-	heroShot: { slug: 'products', alt: 'The FullVue products list with serial numbers, customers, and sold dates' },
+	heroShot: { slug: 'products', alt: 'A FullVue product record with its serial number, customer, and sold date' },
 	sections: [
 		{
 			heading: 'Look up any unit',

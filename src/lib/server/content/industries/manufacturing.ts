@@ -8,7 +8,7 @@ export default {
 		'For small companies that build, sell and support their own product: parts lists, stock builds, purchasing, serial numbers and support in one system.',
 	h1: 'Software for small manufacturers who also answer the phone',
 	lead: 'You design it, build it, ship it, and get the call when something breaks. FullVue follows a unit from the parts on the shelf to the customer who owns it, and the jobs you do on it afterward.',
-	heroShot: { slug: 'products', alt: 'The FullVue products list with serial numbers and customers' },
+	heroShot: { slug: 'products', alt: 'A FullVue product record with its serial number, customer, and sold date' },
 	sections: [
 		{
 			heading: 'Build for stock, or build to order',

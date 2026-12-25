@@ -9,6 +9,7 @@ export default {
 		'Queue prints across Klipper, OctoPrint, Prusa and Bambu printers, track spools by the gram, and see what each part cost with failed prints counted in.',
 	h1: '3D print farm software that knows what each part cost',
 	lead: 'For shops that sell or use 3D printed parts. Queue plates from a job, see what every printer is doing, count filament by the gram, and get the real cost of each good part. Filament printers only, and always as part of your jobs, stock, and invoices.',
+	heroShot: { slug: 'print-queue', alt: 'The FullVue 3D print queue with jobs, printers, and time estimates' },
 	sections: [
 		{
 			heading: 'Plan the plates from the job',
@@ -40,6 +41,7 @@ export default {
 		},
 		{
 			heading: 'See what a good part really costs',
+			shot: { slug: 'print-cost', alt: 'The cost per printed part report, with filament, machine time, and failed prints' },
 			body: [
 				'Give each printer an hourly rate. FullVue adds filament and machine time to the [job’s cost](/features/job-costing), next to labor and materials.'
 			],

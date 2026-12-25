@@ -8,6 +8,7 @@ export default {
 		'Email an invoice with a link your customer can pay by card, no login needed. The payment lands on the invoice, and in your books, without retyping it.',
 	h1: 'Get paid by card from a link on the invoice',
 	lead: 'Email the invoice. The customer taps the link, pays by card, and the payment lands on the invoice by itself. It is part of [Invoicing](/modules/invoicing), and it runs on FoundTech Payments.',
+	heroShot: { slug: 'invoice', alt: 'A FullVue invoice with a payment link button and a payment recorded' },
 	sections: [
 		{
 			heading: 'How it works',

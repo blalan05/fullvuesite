@@ -8,7 +8,7 @@ export default {
 		'Keep each customer’s appliances by serial number, see which parts are on which truck, separate warranty work from paid work, and spot repeat callbacks.',
 	h1: 'Appliance repair software that remembers the machine',
 	lead: 'The second trip is where the money goes. Look up the model and serial number before you leave, check which truck has the part, and see whether this washer has already had two visits this year.',
-	heroShot: { slug: 'products', alt: 'The FullVue products list with customers and serial numbers' },
+	heroShot: { slug: 'products', alt: 'A FullVue product record with its serial number, customer, and sold date' },
 	sections: [
 		{
 			heading: 'Every appliance, by serial number',

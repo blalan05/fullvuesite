@@ -13,7 +13,7 @@ export default {
 	sections: [
 		{
 			heading: 'Every job in one place',
-			shot: { slug: 'job', alt: 'A FullVue job with its tasks, time, and materials' },
+			shot: { slug: 'job', alt: 'A FullVue job with its tasks, hours, and notes' },
 			bullets: [
 				'Start from a template that brings its departments, tasks, and materials with it.',
 				'Start and stop time on a task, or type the hours in.',
@@ -30,7 +30,7 @@ export default {
 		},
 		{
 			heading: 'Customers and vendors',
-			shot: { slug: 'customer', alt: 'A FullVue customer record with contacts, jobs, and invoices' },
+			shot: { slug: 'customer', alt: 'A FullVue customer record with contact details and active jobs' },
 			body: [
 				'One record holds a company’s contacts, locations, jobs, quotes, invoices, and files. Load your list from a CSV file, with ready-made column maps for QuickBooks Online and Google Contacts.',
 				'FullVue points out likely duplicates. You decide whether to merge them, and you can undo it for 30 days. Vendors can sign a W-9 from a link.'

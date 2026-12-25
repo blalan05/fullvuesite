@@ -8,7 +8,7 @@ export default {
 		'The business side of a cabinet shop: quotes, sheet goods and hardware, shop hours, install dates, and what each kitchen cost. Works with any design tool.',
 	h1: 'Cabinet shop software for everything after the drawing',
 	lead: 'You already have a design program. What it does not tell you is whether the last kitchen made money. FullVue handles the quote, the sheet goods, the shop hours, the finish, and the install.',
-	heroShot: { slug: 'job', alt: 'A FullVue job with departments, tasks, and materials' },
+	heroShot: { slug: 'job', alt: 'A FullVue job split into sales, manufacturing, and welding, with tasks and notes' },
 	sections: [
 		{
 			heading: 'A kitchen, department by department',

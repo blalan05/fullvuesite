@@ -8,6 +8,7 @@ export default {
 		'FullVue and RepairShopr side by side for computer and electronics repair shops: parts, purchasing, counter sales, price, and where RepairShopr still wins.',
 	h1: 'FullVue and RepairShopr: which one fits your repair shop?',
 	lead: 'RepairShopr was built for the repair bench, and it does that job well: check-in, tickets, parts, and a register, for less money than we charge. FullVue makes sense when repair is only part of what you do, and you also build, install, quote projects, or want the books inside.',
+	heroShot: { slug: 'counter', alt: 'The FullVue register with items on a ticket and payment options' },
 	sections: [
 		{
 			heading: 'Side by side',

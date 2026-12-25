@@ -9,7 +9,7 @@ export default {
 		'Channels, direct messages and notes for your staff, inside the system where the jobs are. Keep shop talk out of group texts, in a history you can search.',
 	h1: 'Team chat that knows what a job is',
 	lead: 'Get shop talk out of group texts. Message one person or a group, send photos and voice notes, and turn a message into a job, a quote, or a to-do without retyping it.',
-	heroShot: { slug: 'tether', alt: 'A FullVue team chat with messages about a job' },
+	heroShot: { slug: 'tether', alt: 'A FullVue team chat about a customer’s quote' },
 	sections: [
 		{
 			heading: 'Say it once',

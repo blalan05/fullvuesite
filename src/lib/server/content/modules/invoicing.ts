@@ -13,7 +13,7 @@ export default {
 	sections: [
 		{
 			heading: 'Build it from the job',
-			shot: { slug: 'invoice', alt: 'A FullVue invoice built from labor and materials on a job' },
+			shot: { slug: 'invoice', alt: 'A FullVue invoice with labor and materials lines and a part payment' },
 			body: [
 				'Pick the labor, materials, mileage, extras, and packages to bill, or let a template write the lines for you. Hide a line from the customer, or mark it tax exempt. The same package cannot be billed twice.'
 			]

@@ -9,7 +9,7 @@ export default {
 		'Text customers about their jobs, record who has agreed to be texted, and send review requests when the work is done. Contact us for texting prices.',
 	h1: 'Text your customers from the job, and get the answer on the job',
 	lead: 'People answer texts faster than calls. Send an update from the job, and the reply lands on that job where the crew can see it. FullVue asks for permission first and keeps track of who said yes.',
-	heroShot: { slug: 'field-sms', alt: 'Customer messages on a FullVue job, sent as texts' },
+	heroShot: { slug: 'field-messages', alt: 'FullVue settings for the messages a crew can send customers from a job' },
 	sections: [
 		{
 			heading: 'One tap from the road',

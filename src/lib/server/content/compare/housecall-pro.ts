@@ -8,6 +8,7 @@ export default {
 		'FullVue and Housecall Pro side by side for contractors who carry stock: prices by team size, purchase orders, truck inventory, and what they do better.',
 	h1: 'FullVue and Housecall Pro: which one fits your shop?',
 	lead: 'Housecall Pro is built around homeowners: booking, reviews, phone apps, and calls. FullVue is built around stock, purchasing, and what a job cost. Housecall Pro added purchase orders in 2026 for HVAC, plumbing, and electrical companies, so the difference is smaller than it was.',
+	heroShot: { slug: 'jobs', alt: 'The FullVue jobs list with status, due date, and customer' },
 	sections: [
 		{
 			heading: 'Side by side',

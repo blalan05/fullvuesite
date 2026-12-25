@@ -27,7 +27,7 @@ export default {
 		},
 		{
 			heading: 'Walk-around inspections',
-			shot: { slug: 'fleet-inspection', alt: 'A vehicle inspection checklist in FullVue', device: 'phone' },
+			shot: { slug: 'fleet-inspection', alt: 'The FullVue vehicle inspection form on a phone', device: 'phone' },
 			body: [
 				'A driver picks the truck, enters the odometer, and marks each line pass, fail, or not applicable. The record stays with the vehicle. An odometer reading lower than the last one is refused, so a typo cannot wind it back.'
 			]

@@ -8,6 +8,7 @@ export default {
 		'FullVue and Jobber side by side: price by team size, stock on trucks, purchase orders and counter sales, plus the jobs that Jobber still does better.',
 	h1: 'FullVue and Jobber: which one fits your work?',
 	lead: 'Jobber is easier to start with, has phone apps, and suits repeat visits to homes. FullVue goes further into stock, purchasing, a parts counter, and the books. If you sell time, look at Jobber first. If you sell time and parts, read on.',
+	heroShot: { slug: 'scheduling', alt: 'The FullVue job schedule for the week, colored by status' },
 	sections: [
 		{
 			heading: 'Side by side',

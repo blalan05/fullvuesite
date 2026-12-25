@@ -19,7 +19,7 @@ export default {
 		},
 		{
 			heading: 'One record for the whole day',
-			shot: { slug: 'field', alt: 'A FullVue field record on a phone', device: 'phone' },
+			shot: { slug: 'field', alt: 'A job open on a phone, with its tasks and the hours on each', device: 'phone' },
 			bullets: [
 				'Start and end times for each person, for each step: travel, work, clean up.',
 				'Materials, off the technician’s own truck.',

@@ -22,7 +22,7 @@ export const SHOT_SIZES: Record<ShotDevice, ShotSize> = {
 		smaller: [640, 1120],
 		sizes: '(min-width: 1120px) 1072px, 92vw'
 	},
-	phone: { width: 720, height: 1279, smaller: [360], sizes: '260px' }
+	phone: { width: 780, height: 1560, smaller: [390], sizes: '260px' }
 };
 
 export function shotSrcset(slug: string, device: ShotDevice, theme: 'light' | 'dark'): string {

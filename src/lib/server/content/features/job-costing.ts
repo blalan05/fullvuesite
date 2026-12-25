@@ -8,6 +8,7 @@ export default {
 		'See what each job really cost: labor, materials, machine hours, mileage, subs and extras, set against the estimate and the invoice while it is still open.',
 	h1: 'Job costing that is there while the job is still open',
 	lead: 'Most shops find out a job lost money after it is billed. FullVue adds up time, parts, machine hours, mileage, subcontractors, and extras as they are logged, and puts the total beside what you quoted.',
+	heroShot: { slug: 'job-materials', alt: 'The materials on a FullVue job, with quantities and sizes' },
 	sections: [
 		{
 			heading: 'What goes into the cost of a job',

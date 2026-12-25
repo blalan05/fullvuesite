@@ -8,6 +8,7 @@ export default {
 		'Log time, materials, photos, notes, mileage and closeouts with no signal. FullVue saves them on the phone and sends them when you are back in range.',
 	h1: 'A field service app that keeps working with no signal',
 	lead: 'Basements, back roads, and steel buildings eat phone signal. FullVue saves the crew’s work on the phone and sends it when the phone is back in range. It runs in the browser on any phone, and it comes with Core.',
+	heroShot: { slug: 'field', alt: 'A FullVue job open on a phone, with its tasks and hours', device: 'phone' },
 	sections: [
 		{
 			heading: 'What a crew can do with no signal',

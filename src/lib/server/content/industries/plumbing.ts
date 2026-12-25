@@ -8,7 +8,7 @@ export default {
 		'Know what is on each truck, buy to the job, sketch the pipe run for cut lengths and a parts list, and bill the time and materials that were really used.',
 	h1: 'Plumbing software for shops that live out of their trucks',
 	lead: 'The parts that leave the van and never reach the bill are your profit. FullVue counts stock on every truck, puts what was used on the job, and keeps working in the basement where there is no signal.',
-	heroShot: { slug: 'field', alt: 'A FullVue field record for a day’s work', caption: 'One record for the day: people, time, parts, and miles.' },
+	heroShot: { slug: 'field', alt: 'A FullVue job open on a phone, with its tasks and hours', device: 'phone', caption: 'The job on a phone: tasks, hours, and notes.' },
 	sections: [
 		{
 			heading: 'Stock on every truck',

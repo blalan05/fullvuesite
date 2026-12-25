@@ -8,6 +8,7 @@ export default {
 		'See what is on every truck and shelf, move stock between them, set a level for each, and use parts on a job so the cost and the bill both pick them up.',
 	h1: 'Inventory for contractors: every truck and every shelf',
 	lead: 'Know what parts you have, which warehouse or truck they are in, and which job used them. When a part goes on a job it comes off stock, lands in the job’s cost, and is ready to bill. Inventory is part of Core, so it costs nothing extra.',
+	heroShot: { slug: 'inventory', alt: 'The FullVue inventory list with quantity, cost, and price' },
 	sections: [
 		{
 			heading: 'Stock on each truck, not one big number',

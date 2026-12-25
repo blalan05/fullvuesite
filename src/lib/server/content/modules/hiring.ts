@@ -9,6 +9,7 @@ export default {
 		'Track openings, candidates, interviews and offers on one board. Candidates sign the offer by link, then become an employee with onboarding to-dos.',
 	h1: 'Applicant tracking for a shop that hires a few times a year',
 	lead: 'Keep every applicant on one board, from the first resume to the signed offer. Then turn the one you pick into an employee without typing them in again.',
+	heroShot: { slug: 'hiring', alt: 'The FullVue hiring board with candidates in columns by stage' },
 	sections: [
 		{
 			heading: 'One board per opening',

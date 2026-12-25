@@ -9,6 +9,7 @@ export default {
 		'Show a menu board on any TV with prices and sold-out items straight from your stock list, plus promotions, announcements and today’s jobs for the shop.',
 	h1: 'Digital menu boards and shop TVs that follow your live data',
 	lead: 'Turn a TV with a web browser into a price board, a promo loop, a job board, or a live sales board. It reads the prices, stock, and jobs already in FullVue, so nobody retypes a sign. This is for the TVs on your wall, not software for sign makers.',
+	heroShot: { slug: 'signage-board', alt: 'A price board for a parts counter, with one item marked sold out' },
 	sections: [
 		{
 			heading: 'A price board that keeps itself right',
@@ -36,6 +37,7 @@ export default {
 		},
 		{
 			heading: 'Set it up in a few minutes',
+			shot: { slug: 'signage', alt: 'The FullVue playlist editor with slides and a preview of the screen' },
 			steps: [
 				'Open a page in the TV’s browser. It shows a six-letter code.',
 				'Type the code into FullVue. The TV never signs in and has no password on it.',

@@ -8,7 +8,7 @@ export default {
 		'Track crews, subcontractors, materials and costs on every remodeling, carpentry, painting or roofing job, and see estimate against actual while it is open.',
 	h1: 'Software for remodeling and trade contractors',
 	lead: 'For contractors who run their own crews and hire subs for the rest: remodelers, carpenters, painters, roofers, and handyman companies. One job holds the quote, the people, the material, and the bills.',
-	heroShot: { slug: 'job', alt: 'A FullVue job with tasks, time, and materials' },
+	heroShot: { slug: 'job', alt: 'A FullVue job with tasks, hours, and a text sent to the customer' },
 	sections: [
 		{
 			heading: 'Your crews and your subs on one job',

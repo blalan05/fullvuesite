@@ -8,6 +8,7 @@ export default {
 		'Give customers a page to ask for a visit, a day and a two-hour window. Your office confirms the time and turns the request into a job without retyping.',
 	h1: 'Let customers ask for a visit online, while you keep the schedule',
 	lead: 'A page with your logo where anyone can say what they need and which day suits them. You confirm the real time. It is part of Core, so it costs nothing extra.',
+	heroShot: { slug: 'booking', alt: 'The page a customer fills in to request a visit, with details and preferred date' },
 	sections: [
 		{
 			heading: 'What the customer does',
