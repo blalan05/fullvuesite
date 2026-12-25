@@ -52,7 +52,9 @@
 
 	// The page is built ahead of time, so the address is only known in the browser.
 	afterNavigate(({ shallow }) => {
-		if (shallow) return;
+		// Our own address changes below. Coming Back to one also counts as shallow,
+		// but then this page has just opened and has nothing picked yet.
+		if (shallow && ready) return;
 		const query = new URLSearchParams(location.search);
 		const wanted = modulesInQuery(location.search);
 		const listed = wanted.filter((key) => moduleByKey(key).price && key !== 'core');

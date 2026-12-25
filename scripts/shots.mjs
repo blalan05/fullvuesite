@@ -124,9 +124,17 @@ export const SHOTS = [
 	{ slug: 'planner', path: '/planner' },
 	{ slug: 'tether', path: '/tether/c/2' },
 	{
+		// The window that opens over any screen. The full page at /assistant shows a
+		// credit price that is out of date, so it is not the one to photograph.
 		slug: 'assistant',
-		path: '/assistant',
-		steps: (page) => fill(page, 'Ask about', 'Which invoices are more than 30 days late?')
+		path: '/invoicing',
+		steps: async (page, { wait }) => {
+			await page.keyboard.down('Control');
+			await page.keyboard.press('.');
+			await page.keyboard.up('Control');
+			await wait(900);
+			await fill(page, 'Ask', 'Which invoices are more than 30 days late?');
+		}
 	},
 	{ slug: 'field-records', path: '/fieldrecords' },
 	{ slug: 'field-messages', path: '/settings/roadgeneral' },

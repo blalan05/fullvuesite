@@ -17,11 +17,15 @@
 
 	onMount(() => theme.start());
 
-	afterNavigate(({ shallow }) => {
+	let lastPath = '';
+
+	afterNavigate(() => {
+		const path = page.url.pathname;
 		// The price calculator keeps its picks in the address. That is not a page view.
-		if (shallow || page.data.isAppLauncher) return;
+		if (page.data.isAppLauncher || path === lastPath) return;
+		lastPath = path;
 		startAnalytics();
-		trackPageView(page.url.pathname);
+		trackPageView(path);
 	});
 </script>
 

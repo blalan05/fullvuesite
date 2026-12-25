@@ -9,7 +9,7 @@ export default {
 		'Ask in plain words who owes you, what is low in stock or what you owe, and get an answer from your own records. It can read a vendor bill from a photo.',
 	h1: 'Ask your business a question in plain words',
 	lead: 'Who owes me money? What is low? Which purchase orders are still open? Ask FullVue looks it up in your own records, shows where the answer came from, and never shows anyone more than their login allows.',
-	heroShot: { slug: 'assistant', alt: 'The Ask FullVue page with a question typed in' },
+	heroShot: { slug: 'assistant', alt: 'The Ask FullVue window open over the invoice list, with a question typed in' },
 	sections: [
 		{
 			heading: 'What you can ask about',
