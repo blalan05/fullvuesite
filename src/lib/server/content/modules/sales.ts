@@ -14,10 +14,10 @@ export default {
 		{
 			heading: 'Build the quote from what it will cost',
 			bullets: [
-				'Hours by task, materials from stock or typed in, equipment by the hour, mileage, extras, packages, and subcontractors.',
+				'Hours by task, materials from stock or typed in, extras, packages, and subcontractors. Mileage lines need [Field](/modules/field), and equipment by the hour needs [Assets](/modules/assets).',
 				'See your cost and your price as you type, or set your own price.',
 				'Compare subcontractor bids side by side.',
-				'Start from a template so the next one takes half the time.'
+				'Start from a template so you do not build the next one from scratch.'
 			]
 		},
 		{
@@ -30,7 +30,7 @@ export default {
 			heading: 'Signed on a phone, no login',
 			shot: { slug: 'customer-quote', alt: 'The page a customer sees to review and sign a FullVue quote' },
 			body: [
-				'The customer opens your link, reads the quote under your logo, and signs. FullVue keeps the time and a fingerprint of the document, and locks the quote. If they go quiet, it can follow up by email after 3, 7, and 14 days.'
+				'The customer opens your link, reads the quote under your logo, and signs. FullVue records the time, locks the quote, and can show if the document was changed later. If they go quiet, it can follow up by email after 3, 7, and 14 days.'
 			]
 		},
 		{
@@ -42,12 +42,12 @@ export default {
 		{
 			heading: 'Learn what wins',
 			body: [
-				'Every opportunity keeps its calls, visits, emails, and where the lead came from. Reports show close rate, reasons you lost, and which sources bring work.'
+				'An opportunity is a job you might win. Each one keeps its calls, visits, emails, and where the lead came from. Reports show close rate, reasons you lost, and which sources bring work.'
 			]
 		}
 	],
 	limits: [
-		'A signature can start a job by itself if you switch that on, but that job is a shell. To bring over the tasks and materials, a person creates the job from the quote.',
+		'A signature can start a job by itself if you switch that on, but that job starts out empty. To bring over the tasks and materials, a person creates the job from the quote.',
 		'There are no good, better, best options for the customer to pick from.',
 		'There is no change order document, and no sales tax line on a quote.',
 		'Follow-up emails are off until you turn them on.'

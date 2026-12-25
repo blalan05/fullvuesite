@@ -43,7 +43,7 @@ export default {
 		{
 			heading: 'Meet the install date',
 			body: [
-				'Put the shop work, the countertop, and the install on one [timeline](/modules/forecasting). When the counters slip, you see it before you book the crew.'
+				'Put the shop work, the countertop, and the install on one [timeline](/modules/forecasting). When the counters slip, change their date and see the install move before you book the crew.'
 			]
 		}
 	],

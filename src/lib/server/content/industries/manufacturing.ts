@@ -34,9 +34,9 @@ export default {
 		{
 			heading: 'Keep the floor moving',
 			bullets: [
-				'Order parts against the build, and see what is short with **Job Purchase Gaps**.',
-				'A [production meeting](/modules/production-meeting) whose agenda is your open jobs by department.',
-				'A [timeline](/modules/forecasting) that shows which builds will miss their date when a delivery is late.'
+				'Request parts for the build, and see which ones are not ordered or not in yet with **Job Purchase Gaps**.',
+				'Add [Production Meetings](/modules/production-meeting) and the agenda builds itself from your open jobs by department.',
+				'Add [Forecasting](/modules/forecasting) and, when you move a late delivery, you see which builds miss their date.'
 			]
 		},
 		{
@@ -69,11 +69,11 @@ export default {
 	faq: [
 		{
 			q: 'Is this an MRP system?',
-			a: 'No. It knows what a unit is made of and what you have, and it shows what a job is short of. It does not plan purchases for you.'
+			a: 'No. It knows what a unit is made of, what you have, and which requested parts have not arrived. It does not plan purchases for you.'
 		},
 		{
 			q: 'Can I trace a bad part to the units it went into?',
-			a: 'If you track that part by serial number, yes: you can see what each one was used in. For lots, stock history shows which jobs drew from them, but there is no recall report.'
+			a: 'If you track that part by serial number, yes: you can see what each one was used in. For lots, you can open a serial-numbered unit and see which lots it was built from. There is no list that starts from a lot and shows every job that used it.'
 		},
 		{
 			q: 'Do my customers see their units?',

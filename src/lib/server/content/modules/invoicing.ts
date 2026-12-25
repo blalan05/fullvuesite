@@ -21,7 +21,7 @@ export default {
 		{
 			heading: 'Bill in stages',
 			body: [
-				'Bill a deposit, a percentage, or the balance from the payment schedule on the [quote](/modules/sales). Each invoice shows what was billed before.'
+				'With the [Sales](/modules/sales) module, bill a deposit, a percentage, or the balance from the payment schedule on the quote. The last invoice takes off what was billed before.'
 			]
 		},
 		{

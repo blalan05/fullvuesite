@@ -8,7 +8,7 @@ export default {
 	metaDescription:
 		'Ring up walk-in sales from the same stock and customers your jobs use. Includes promotions, loyalty points, gift cards, returns and a daily close-out.',
 	h1: 'Point of sale for shops with a parts counter and a job list',
-	lead: 'Sell to the person at the counter from the same parts, prices, and customers your jobs use. Every sale comes off stock and lands in your invoices and your books. You take the card on your own terminal and record the payment here.',
+	lead: 'Sell to the person at the counter from the same parts, prices, and customers your jobs use. Every sale comes off stock and makes its own invoice. You take the card on your own terminal and record the payment here.',
 	heroShot: { slug: 'counter', alt: 'The FullVue register with items on a ticket and payment options' },
 	sections: [
 		{
@@ -47,7 +47,9 @@ export default {
 	limits: [
 		'**It does not charge cards.** Run the card on your own terminal and record the payment. For invoices, customers can [pay by card online](/features/card-payments).',
 		'Your barcode scanner works if it types like a keyboard. The code has to match the part number or the maker’s part number in FullVue.',
-		'Receipts print as the invoice, through your computer. A receipt-printer layout is not finished.',
+		'**You also need the [Invoicing](/modules/invoicing) module** to print or email a receipt and to open a sale as an invoice. Receipts print as the invoice, through your computer. A receipt-printer layout is not finished.',
+		'Each sale is new. The register cannot open a job that is already under way and ring it up.',
+		'A return makes a credit, but FullVue does not record the cash you hand back. Note refunds when you count the drawer.',
 		'It needs an internet connection. There is no offline selling.',
 		'You cannot sell memberships yet.'
 	],

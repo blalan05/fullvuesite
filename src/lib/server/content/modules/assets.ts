@@ -6,7 +6,7 @@ export default {
 	crumb: 'Assets',
 	metaTitle: 'Equipment and Fleet Tracking for Contractors | FullVue',
 	metaDescription:
-		'Track trucks, tools, machines and devices in one register. Run vehicle inspections, set service by date or mileage, and charge machine hours to jobs.',
+		'Track trucks, tools, machines and devices in one list. Run vehicle inspections, set service by date or mileage, and charge machine hours to jobs.',
 	h1: 'Track the trucks, tools, and machines your company owns',
 	lead: 'One list of everything you own: who has it, what it cost, when its papers run out, and when it is due for service. Put machine hours on a job, and the job’s cost picks them up.',
 	heroShot: { slug: 'assets', alt: 'The FullVue asset list with trucks, machines, and tools' },
@@ -42,6 +42,7 @@ export default {
 	limits: [
 		'Expiring papers and overdue service show on the screen. FullVue does not email or text you about them.',
 		'The service check runs when someone opens the asset list, and needs a maintenance job template first.',
+		'Drivers open the inspection form from Field Records, so inspections need the [Field](/modules/field) module too.',
 		'There is no GPS, and no barcode labels for tools.',
 		'Every vehicle uses the same inspection checklist, and a failed line does not open a repair job by itself.',
 		'It is for what your company owns. Customers’ machines belong in [Products](/modules/products).'

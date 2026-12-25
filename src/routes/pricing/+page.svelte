@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { afterNavigate, goto } from '$app/navigation';
 	import { track } from '#lib/analytics.ts';
 	import Breadcrumb from '#lib/breadcrumb.svelte';
 	import {
@@ -11,11 +11,13 @@
 		type ModuleKey
 	} from '#lib/catalog.ts';
 	import FaqList from '#lib/faq-list.svelte';
+	import { carried } from '#lib/carried.svelte.ts';
 	import { modulesInQuery } from '#lib/picks.ts';
 	import {
 		annualPrice,
 		BASE_EMPLOYEES,
 		dollars,
+		dollarsAndCents,
 		employeeBand,
 		FIELD_SERVICE_BUNDLE,
 		FULL_SUITE_BUNDLE,
@@ -44,10 +46,21 @@
 	let employees: number | null = $state(BASE_EMPLOYEES);
 	let billing: 'annual' | 'monthly' = $state('annual');
 
+	/** Asked for in the address but not on the price list. They go along to the trial. */
+	let unpriced: ModuleKey[] = $state([]);
+	let ready = $state(false);
+
 	// The page is built ahead of time, so the address is only known in the browser.
-	onMount(() => {
-		const wanted = modulesInQuery(location.search).filter((key) => moduleByKey(key).price);
-		if (wanted.length) picked = ['core', ...wanted.filter((key) => key !== 'core')];
+	afterNavigate(({ shallow }) => {
+		if (shallow) return;
+		const query = new URLSearchParams(location.search);
+		const wanted = modulesInQuery(location.search);
+		const listed = wanted.filter((key) => moduleByKey(key).price && key !== 'core');
+		picked = ['core', ...listed];
+		unpriced = wanted.filter((key) => !moduleByKey(key).price);
+		employees = Number(query.get('team')) || BASE_EMPLOYEES;
+		billing = query.get('pay') === 'monthly' ? 'monthly' : 'annual';
+		ready = true;
 	});
 
 	const team = $derived(employees && employees >= 1 ? Math.ceil(employees) : null);
@@ -64,11 +77,42 @@
 		keys.length === picked.length && keys.every((key) => picked.includes(key));
 
 
-	/** What this module adds at the chosen team size. */
+	/** What this module adds, at the chosen team size and way of paying. */
 	const priceNow = (mod: CatalogModule) => {
 		if (mod.price?.perYear === 0) return 'Free';
-		return `${mod.key === 'core' ? '' : '+'}${dollars(annualPrice([mod.key], band))}`;
+		if (tooBig) return 'Ask us';
+		const annual = annualPrice([mod.key], band);
+		const price =
+			billing === 'annual'
+				? `${dollars(annual)}/yr`
+				: `${dollarsAndCents(perMonthBilledMonthly(annual))}/mo`;
+		return mod.key === 'core' ? price : `+${price}`;
 	};
+
+	const trialSet = $derived([...picked, ...unpriced].join(','));
+	const isDefault = $derived(picked.length === 1 && !unpriced.length);
+
+	// Keep the picks in the address, so Back brings them back and the link can be shared.
+	$effect(() => {
+		if (!ready) return;
+		const query = [
+			...(isDefault ? [] : [`modules=${trialSet}`]),
+			...(team === null || team === BASE_EMPLOYEES ? [] : [`team=${team}`]),
+			...(billing === 'annual' ? [] : ['pay=monthly'])
+		].join('&');
+		const others = [...new URLSearchParams(location.search)]
+			.filter(([name]) => !['modules', 'team', 'pay'].includes(name))
+			.map((pair) => pair.map(encodeURIComponent).join('='));
+		const next = [...others, query].filter(Boolean).join('&');
+		if (next === location.search.slice(1)) return;
+		void goto(`/pricing${next && `?${next}`}`, { shallow: true, replace: true });
+	});
+
+	// The trial button in the header takes the same set along.
+	$effect(() => {
+		carried.modules = isDefault ? '' : trialSet;
+		return () => (carried.modules = '');
+	});
 
 	function pickBundle(bundle: Bundle) {
 		picked = [...bundle.keys];
@@ -79,7 +123,7 @@
 <article class="page">
 	<header>
 		<Breadcrumb />
-		<h1>Pay for the modules you use, at the size you are</h1>
+		<h1>Pay for the modules you use and the size of your team</h1>
 		<p class="lead">
 			Core is {dollars(annualPrice(['core']))} a year for a company of up to {BASE_EMPLOYEES}. Add only
 			what you need. The price is for the whole company, and everyone can have a login.
@@ -118,7 +162,9 @@
 						aria-describedby="employees-hint"
 					/>
 					<p id="employees-hint" class="hint">
-						{#if priced !== null && priced > BASE_EMPLOYEES}
+						{#if tooBig}
+							We quote teams above {MAX_EMPLOYEES}.
+						{:else if priced !== null && priced > BASE_EMPLOYEES}
 							Priced as a team of {band}. It goes up in fives.
 						{:else}
 							{BASE_EMPLOYEES} or fewer pay the same.
@@ -141,7 +187,7 @@
 							</label>
 						{/each}
 					</div>
-					<p class="hint">Every month costs 12.5% more over a year.</p>
+					<p class="hint">Paying every month costs 12.5% more.</p>
 				</fieldset>
 			</div>
 
@@ -184,7 +230,9 @@
 				{:else if priced === null}
 					<p class="detail">Enter the number of employees to see a price.</p>
 				{:else}
-					<p class="figure"><strong>{dollars(month)}</strong> a month</p>
+					<p class="figure">
+						<strong>{billing === 'annual' ? dollars(month) : dollarsAndCents(month)}</strong> a month
+					</p>
 					<p class="detail">
 						{#if billing === 'annual'}
 							Paid once a year: {dollars(year)}
@@ -192,17 +240,22 @@
 							Paid monthly: {dollars(month * 12)} over a year
 						{/if}
 					</p>
-					<p class="detail">
+					<p class="detail count">
 						{picked.length}
 						{picked.length === 1 ? 'module' : 'modules'}, team of {band === BASE_EMPLOYEES
 							? `up to ${band}`
 							: band}
 					</p>
+					{#if unpriced.length}
+						<p class="detail count">
+							Not in this price: {unpriced.map((key) => moduleByKey(key).name).join(', ')}.
+						</p>
+					{/if}
 				{/if}
 			</div>
 			<a
 				class="fv-btn fv-btn--primary fv-btn--lg"
-				href={`/trial?modules=${picked.join(',')}`}
+				href={`/trial?modules=${trialSet}`}
 				onclick={() => track('cta_click', { cta: 'trial', location: 'pricing-total' })}
 			>
 				Try this set free
@@ -221,7 +274,11 @@
 						<a href={modulePath(mod)}>{mod.name}</a>
 						<span>{mod.summary}</span>
 					</div>
-					<span class="cost">{mod.priceNote}</span>
+					<span class="cost">
+						{#if mod.key === 'ai'}{mod.priceNote}{:else}<a href="/contact"
+								>Ask us<span class="fv-sr-only"> for a price for {mod.name}</span></a
+							>{/if}
+					</span>
 				</li>
 			{/each}
 		</ul>
@@ -232,9 +289,9 @@
 		<ul>
 			<li>Your own workspace at your own address, kept apart from other companies.</li>
 			<li>A login for everyone, with control over who sees prices and costs.</li>
-			<li>Updates, with no version to install.</li>
+			<li>Updates, with nothing to install.</li>
 			<li>Answers by email from the people who build it.</li>
-			<li>A button that downloads all of your data, whenever you want it.</li>
+			<li>A button that lets an admin download your main records and uploaded files.</li>
 		</ul>
 		<p>
 			Weighing us against something else? See <a href="/compare">the comparisons</a>, or
@@ -484,7 +541,7 @@
 
 	@media (max-width: 979px) {
 		.total h2,
-		.total .detail:last-child,
+		.total .count,
 		.fine {
 			display: none;
 		}

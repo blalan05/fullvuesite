@@ -8,7 +8,7 @@ export default {
 	metaDescription:
 		'Raise purchase requests, send POs, receive parts and enter the vendor bill, all tied to the job that needs them. See what is late or not yet billed.',
 	h1: 'Purchase order software that knows which job the parts are for',
-	lead: 'Someone asks for a part, you order it, it arrives, the bill comes, and you pay it. FullVue keeps all five steps on one purchase order, tied to the job, so nobody has to dig through email to find out where the parts are.',
+	lead: 'Someone asks for a part, you order it, it arrives, the bill comes, and you pay it. FullVue keeps the request, the order, the delivery, and the bill on one purchase order, tied to the job, so nobody has to dig through email to find out where the parts are.',
 	heroShot: { slug: 'purchase-order', alt: 'A FullVue purchase order with its lines, received and billed icons, and totals' },
 	sections: [
 		{
@@ -18,13 +18,13 @@ export default {
 				'**Order.** Open requests sit beside the purchase order you are writing. One click adds each one. Email the vendor a PDF.',
 				'**Receive.** Take full or partial deliveries into the warehouse or onto a truck, with lot or serial numbers where you track them.',
 				'**Bill.** Enter the vendor’s bill against the order. Icons on each line show what is received and what is billed.',
-				'**Pay.** Pick the bills to pay, print or send the payment your usual way, and record it.'
+				'**Pay.** Put the bills on a pay list, pay them your usual way, and record it.'
 			]
 		},
 		{
 			heading: 'Know what is late before the crew does',
 			bullets: [
-				'**Job Purchase Gaps:** material an open job needs that is not ordered, or not all here.',
+				'**Job Purchase Gaps:** parts people have requested for open jobs that are not ordered yet, or not all here.',
 				'**PO Lead Time and On-Time:** how long each vendor takes, how often they hit the date, and what is late today.',
 				'**Purchase orders awaiting receipt,** on your home page.'
 			],

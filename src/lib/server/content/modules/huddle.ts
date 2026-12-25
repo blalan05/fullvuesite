@@ -8,7 +8,7 @@ export default {
 	metaDescription:
 		'Pick a date and FullVue writes the agenda from open jobs, to-dos and time off. Take notes on each line, with last meeting’s notes right beside them.',
 	h1: 'A production meeting that writes its own agenda',
-	lead: 'Pick the date and who is coming. FullVue lists every open job by department, what is coming up, what is ready to close out, and who is off. You talk, and the notes stay on the job.',
+	lead: 'Pick the date and who is coming. FullVue lists your open jobs by department, what is coming up, what is ready to close out, and who is off. You talk, and the notes stay with the meeting, beside each job.',
 	heroShot: { slug: 'huddle', alt: 'A FullVue production meeting agenda with jobs listed by department' },
 	sections: [
 		{
@@ -16,7 +16,7 @@ export default {
 			bullets: [
 				'A section for each department, in the order work moves through your shop.',
 				'Upcoming jobs, and jobs that are ready to close out.',
-				'A section for each person with open to-dos or time off.'
+				'A section for each person with to-dos or time off, if you use To-Dos and Attendance.'
 			]
 		},
 		{
@@ -28,13 +28,14 @@ export default {
 		{
 			heading: 'Everyone knows',
 			body: [
-				'People you invite are told. A note on someone’s section tells that person. Attendance is one click.'
+				'People you invite are told. A note on someone’s section tells that person. Pick who came from the list of people you invited.'
 			]
 		}
 	],
 	limits: [
 		'You cannot add, remove, or reorder agenda lines. You can add a note to any of them.',
 		'Only jobs made from a job template appear, and you need departments set up.',
+		'The list is made when you create the meeting. Jobs opened after that wait for the next one.',
 		'It does not create action items. Add a [to-do](/modules/to-dos) and it will be on the next agenda.',
 		'Meetings do not repeat by themselves. You create each one, which takes a date and a list of names.'
 	],
@@ -55,7 +56,7 @@ export default {
 		},
 		{
 			q: 'Is it useful without To-Dos and Attendance?',
-			a: 'Yes. You still get every job by department.'
+			a: 'Yes. You still get your jobs by department.'
 		}
 	]
 } satisfies ModuleContent;

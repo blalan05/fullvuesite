@@ -7,7 +7,7 @@ export default {
 	metaDescription:
 		'Log time, materials, photos, notes, mileage and closeouts with no signal. FullVue saves them on the phone and sends them when you are back in range.',
 	h1: 'A field service app that keeps working with no signal',
-	lead: 'Basements, back roads, and steel buildings eat phone signal. FullVue saves the crew’s work on the phone and sends it when the phone is back in range. It runs in the browser on any phone, and it comes with Core.',
+	lead: 'Basements, back roads, and steel buildings eat phone signal. FullVue saves the crew’s work on the phone and sends it when the phone is back in range. It runs in the browser on any phone, and saving without a signal comes with Core.',
 	heroShot: { slug: 'field', alt: 'A FullVue job open on a phone, with its tasks and hours', device: 'phone' },
 	sections: [
 		{
@@ -16,18 +16,18 @@ export default {
 				'**On the job:** time, tasks, materials, mileage, extras, equipment, notes, and photos.',
 				'**Closing out:** mark the visit complete, take close-out photos, and get the customer’s signature.',
 				'**Time clock:** clock in and out, with the time they tapped it, and ask for time off.',
-				'**Selling:** site surveys with photos, and quotes.',
-				'**Vehicles:** an inspection that was opened while there was signal.'
+				'**Selling:** site surveys with photos, and quotes, if you have Sales.',
+				'**Vehicles:** an inspection that was opened while there was signal, if you have Assets.'
 			]
 		},
 		{
 			heading: 'The day’s work is already on the phone',
 			body: [
-				'When someone signs in or gets signal back, the phone downloads their visits and jobs from yesterday through the next seven days. Losing signal does not sign them out.'
+				'With Field, when someone signs in or gets signal back, the phone downloads their visits and jobs from yesterday through the next seven days. Losing signal does not sign them out.'
 			]
 		},
 		{
-			heading: 'Nothing is lost, and nothing is entered twice',
+			heading: 'See what is waiting, and type nothing twice',
 			body: [
 				'A small tag at the top of the screen says how many changes are waiting. Tap it to see each one, and to send them again if something failed.',
 				'If the office changed the same record in the meantime, FullVue shows both versions and asks which to keep.'
@@ -38,6 +38,7 @@ export default {
 		'There is no iPhone app. iPhone users open FullVue in Safari and can add it to the home screen, where it opens full screen.',
 		'On an iPhone, waiting changes go out when FullVue is opened with signal. On Android they can also go out in the background.',
 		'Open FullVue once with signal first, so the phone has the app and the week’s work.',
+		'Until it sends, the work is only on that phone. If the phone is lost first, so is that work.',
 		'Up to 100 photos can wait at a time.',
 		'Invoices, payments, purchasing, stock counts, the counter register, and reports need a connection.'
 	],

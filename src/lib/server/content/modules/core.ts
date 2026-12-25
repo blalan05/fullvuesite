@@ -45,7 +45,7 @@ export default {
 				'123 reports. You see the ones your modules and permissions allow.',
 				'A home page each person sets up, with 42 widgets to choose from.',
 				'An [online request page](/features/online-booking), and a portal where customers see their jobs and quotes.',
-				'“Take your data”: one ZIP of spreadsheets and files, any time you want it.'
+				'“Take your data”: one ZIP of spreadsheets and uploaded files, any time you want it.'
 			]
 		}
 	],
@@ -76,7 +76,7 @@ export default {
 		},
 		{
 			q: 'Can I get my data out?',
-			a: 'Yes. An administrator can download one ZIP of spreadsheets and files at any time while you subscribe, and for 30 days after.'
+			a: 'Yes. An administrator can download one ZIP of spreadsheets and uploaded files at any time while you subscribe. If you leave, ask within 30 days and we will send you a copy. A few lists, such as hiring records and stock serial numbers, are not in it yet.'
 		},
 		{
 			q: 'Is there a phone app?',

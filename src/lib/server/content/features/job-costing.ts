@@ -29,7 +29,7 @@ export default {
 		{
 			heading: 'The quote and the job, side by side',
 			body: [
-				'When a job starts from a [quote](/modules/sales), one screen puts what you quoted next to what happened, line by line. You can open the labor by department, by person, and by single time entry to see where it went.'
+				'When a job starts from a [quote](/modules/sales), one screen puts the quoted labor, materials, mileage, and extras next to what is on the job, line by line. Subcontractors and machine hours are on the cost sheet, but not in this comparison. You can open the labor by department, by person, and by single time entry to see where it went.'
 			]
 		},
 		{
@@ -62,14 +62,17 @@ export default {
 	],
 	limits: [
 		'Set your own average labor cost first. The cost sheet uses one company-wide figure, and it starts at $50 an hour. People with permission can switch to each person’s real pay rate.',
-		'Clocking in does not cost a job. People log time on the job’s tasks. If you use [Attendance](/modules/attendance), FullVue compares the two so you can see the gap.',
+		'A job made from a quote starts with the quoted materials, mileage, machine hours, and extras already in its cost. Change them to what you really used. Only labor starts at zero.',
+		'The percent on the cost sheet is markup on cost, so the example above would read about 30% there, not 23%. The **Estimate vs Actual** report shows margin on what you invoiced.',
+		'Clocking in does not add hours to a job. People also log time on the job’s tasks. If you use [Attendance](/modules/attendance), FullVue compares the two so you can see the gap.',
 		'A timer that is still running is not in the cost until it is stopped.',
 		'There is no separate overhead line. Build overhead into your average labor cost if you want it counted.'
 	],
 	modules: [
 		{ key: 'core', why: 'Jobs, time on tasks, materials, extras, and the cost sheet.' },
 		{ key: 'sales', why: 'Quotes, so there is something to compare the job with.' },
-		{ key: 'field', why: 'Mileage and the crew’s daily record.' }
+		{ key: 'field', why: 'Mileage and the crew’s daily record.' },
+		{ key: 'assets', why: 'An hourly rate for each machine.' }
 	],
 	related: [
 		{ href: '/modules/jobs', label: 'Core: jobs and customers', why: 'What is in the module everything else builds on.' },
@@ -84,7 +87,7 @@ export default {
 		},
 		{
 			q: 'Does the time clock feed job costs?',
-			a: 'No, and that is on purpose. A clock punch says someone was at work. Time on a task says which job paid for it. FullVue keeps both and compares them.'
+			a: 'No, and that is on purpose. A clock punch says someone was at work. Time on a task says which job the hours were for. FullVue keeps both and compares them.'
 		},
 		{
 			q: 'Can my crew see what the job makes?',

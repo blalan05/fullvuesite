@@ -27,6 +27,14 @@ export const perMonthBilledAnnually = (annual: number): number => annual / 12;
 export const perMonthBilledMonthly = (annual: number): number =>
 	(annual * (1 + MONTHLY_SURCHARGE)) / 12;
 
+/** "$242": what a set costs each month for a team, paid once a year. */
+export const yearlyPlan = (keys: Iterable<ModuleKey>, team: number): string =>
+	dollars(perMonthBilledAnnually(annualPrice(keys, employeeBand(team))));
+
+/** "$272": the same set, paid every month. */
+export const monthlyPlan = (keys: Iterable<ModuleKey>, team: number): string =>
+	dollars(perMonthBilledMonthly(annualPrice(keys, employeeBand(team))));
+
 export interface Bundle {
 	name: string;
 	keys: ModuleKey[];
@@ -50,3 +58,8 @@ const wholeDollars = new Intl.NumberFormat('en-US', {
 });
 
 export const dollars = (amount: number): string => wholeDollars.format(amount);
+
+const exactDollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+
+/** "$271.88": what a monthly bill really says. */
+export const dollarsAndCents = (amount: number): string => exactDollars.format(amount);

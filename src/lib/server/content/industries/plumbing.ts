@@ -19,7 +19,7 @@ export default {
 		{
 			heading: 'Sketch the run, get the parts',
 			body: [
-				'With [Fittings](/modules/fittings), draw a PEX, copper, drain, or gas run on a tablet and read off the cut lengths. It flags a missing vent or a pipe that looks too small, and puts the fittings and pipe on your quote.'
+				'With [Fittings](/modules/fittings), draw a PEX, copper, drain, or gas run on a tablet and read off the cut lengths. It flags a missing vent or a pipe that looks too small, and puts the fittings and pipe on your quote for you to price. Fittings is not in the total below. We quote it when you ask.'
 			]
 		},
 		{
@@ -62,7 +62,7 @@ export default {
 	faq: [
 		{
 			q: 'Can my plumbers see what is on another truck?',
-			a: 'Yes, if you allow it. The part finder shows which location has it.'
+			a: 'Yes, if you allow it. Open the part and it lists how many are on each truck and in the shop.'
 		},
 		{
 			q: 'Does it have a flat-rate book?',

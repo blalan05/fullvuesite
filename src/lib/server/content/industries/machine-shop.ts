@@ -26,8 +26,8 @@ export default {
 			body: ['Three leaks that show up again and again, and what to look at for each.'],
 			bullets: [
 				'**You find out after it ships.** The [cost sheet](/features/job-costing) works while the job is open, so a run that is going long shows up on day two.',
-				'**Machine time is free on paper.** Give the laser or the mill an hourly rate in [Assets](/modules/assets), and its hours count in the job’s cost.',
-				'**Hours at work are not hours on jobs.** With [Attendance](/modules/attendance), one report puts punched hours beside job hours and shows the gap for each person.'
+				'**Machine time gets left out.** Give the laser or the mill an hourly rate in [Assets](/modules/assets), and its hours count in the job’s cost.',
+				'**Hours at work are not hours on jobs.** With [Attendance](/modules/attendance), pick a person and one report puts their punched hours beside their job hours.'
 			]
 		},
 		{
@@ -65,6 +65,7 @@ export default {
 		{ key: 'sales', why: 'Quotes built from labor, material, and machine hours.' },
 		{ key: 'invoicing', why: 'Bill from the job.' },
 		{ key: 'purchasing', why: 'Steel and outside services, ordered on the job.' },
+		{ key: 'assets', why: 'An hourly rate for the laser and the mill.' },
 		{ key: 'attendance', why: 'A time clock by the door.' }
 	],
 	related: [
@@ -89,7 +90,7 @@ export default {
 		},
 		{
 			q: 'Who owns our data if we leave?',
-			a: 'You do. An administrator can download everything as spreadsheets and files at any time while you subscribe, and for 30 days after.'
+			a: 'You do. An administrator can download your records as spreadsheets, with your uploaded files, at any time while you subscribe. If you leave, ask within 30 days and we will send you a copy. Serial number and lot lists are not in the download yet.'
 		}
 	]
 } satisfies PageContent;

@@ -7,7 +7,7 @@ export default {
 	metaDescription:
 		'Tickets, customer machines by serial number, parts stock, purchase orders and counter sales in one system for computer repair shops. Priced by team size.',
 	h1: 'Computer repair shop software that takes parts seriously',
-	lead: 'For shops that fix machines, sell parts over the counter, and build a few as well. Track the customer’s computer by serial number, order the part, do the work, and ring it up from the same stock.',
+	lead: 'For shops that fix machines, sell parts over the counter, and build a few as well. Track the customer’s computer by serial number, order the part, do the work, and bill it, all from one stock count.',
 	heroShot: { slug: 'counter', alt: 'The FullVue register with items on a ticket' },
 	sections: [
 		{
@@ -15,9 +15,9 @@ export default {
 			steps: [
 				'Look up the customer and the machine. You see its serial number and what you have done to it before.',
 				'Start a job for the repair from a template, such as “screen replacement” or “data recovery.”',
-				'If the part is not on the shelf, order it on the job. When it arrives, the job knows.',
+				'If the part is not on the shelf, request it from the job. The job then shows the purchase order and whether it has arrived.',
 				'Log the bench time and the parts.',
-				'Bill it, or finish it at the counter when the customer picks it up.'
+				'Bill it from the job, and take payment when the customer picks it up.'
 			]
 		},
 		{
@@ -41,14 +41,15 @@ export default {
 	],
 	limits: [
 		'Parts and labor go on a job, not on the ticket. A ticket holds the story, and points to its jobs.',
+		'The register is for walk-in sales. It cannot open a repair job and ring it up, so bill repairs from the job.',
 		'The register records a card payment but does not charge the card. You use your own terminal.',
 		'It does not connect to remote monitoring tools, parts supplier catalogs, or diagnostic software.',
-		'Customers cannot check a repair’s status by ticket number. You can text or email them from the job.'
+		'Customers cannot check a repair’s status by ticket number. You can email them from the job, or text them if you add [SMS](/modules/sms), which we quote when you ask.'
 	],
 	modules: [
 		{ key: 'core', why: 'Customers, repair jobs, parts, and serial numbers.' },
-		{ key: 'counter', why: 'Walk-in sales and pickups.' },
-		{ key: 'invoicing', why: 'Bills for business customers.' },
+		{ key: 'counter', why: 'Walk-in sales of parts and accessories.' },
+		{ key: 'invoicing', why: 'Bills for repairs, and receipts for sales.' },
 		{ key: 'purchasing', why: 'Parts ordered for a repair.' },
 		{ key: 'products', why: 'Each customer’s machines by serial number.' },
 		{ key: 'support', why: 'Tickets with due times.' }

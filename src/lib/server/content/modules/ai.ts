@@ -17,7 +17,7 @@ export default {
 				'Money: revenue and expenses, top customers, who owes you and how late, what you owe, and vendor spend.',
 				'Stock: what it is worth and what is low.',
 				'Open purchase orders, support tickets, and service requests.',
-				'Any table or report on your screen: press the wand and ask about the rows you see.'
+				'Any table or report on your screen: press the button with the magic wand and ask about the rows you see.'
 			],
 			body: ['Try “Which invoices are more than 60 days late?” or “Who are my ten biggest customers this year?”']
 		},
@@ -30,7 +30,7 @@ export default {
 		{
 			heading: 'Better words, faster',
 			body: [
-				'Tidy up a message to a customer, make it shorter, or fix the spelling. With the [Email](/modules/email) module, draft a reply or sum up a long thread. It never sends anything.'
+				'Clean up a message to a customer, make it shorter, or fix the spelling. With the [Email](/modules/email) module, draft a reply or sum up a long thread. It never sends what you are writing. You do.'
 			]
 		},
 		{
@@ -48,12 +48,12 @@ export default {
 				caption: 'Typical costs',
 				head: ['What you do', 'Credits'],
 				rows: [
-					['Ask a question', '5, plus 2 to 5 for each lookup'],
+					['Ask a question', '5, plus 2 to 5 each time it looks something up'],
 					['Scan a vendor bill', '3'],
 					['Scan a business card', '2'],
 					['Rewrite a message', '3'],
 					['Ask about a table', '8'],
-					['Prepare a new record', '10']
+					['Prepare a new record', '10, plus the 5 for asking']
 				],
 				note: 'More credits: 2,500 for $25, 5,000 for $50, or 10,000 for $100. Credits you buy do not expire. The monthly ones do.'
 			}
@@ -61,7 +61,8 @@ export default {
 	],
 	limits: [
 		'**It cannot look up jobs, quotes, schedules, or hours yet.** You can open the job list and ask about the rows on screen.',
-		'Most money questions need the [Accounting](/modules/accounting) module.',
+		'It answers from the modules you have. Most money questions, and what your stock is worth, need [Accounting](/modules/accounting). Low stock needs [Products](/modules/products), and open orders need [Purchasing](/modules/purchasing).',
+		'One part of it can write to customers by itself: the after-hours text assistant. It is off until you turn it on, and it needs the [SMS](/modules/sms) module.',
 		'It can be wrong. Every answer shows its source, so check before you act on it.',
 		'The question and the data needed to answer it are sent to our AI providers. You can turn it off for the company, for one feature, or for one person.',
 		'Attendance, HR, and hiring records are left out unless an administrator includes them.'

@@ -19,7 +19,7 @@ export default {
 		{
 			heading: 'Rent it out between shoots',
 			body: [
-				'With [Rentals](/modules/rentals), book a kit to another company and FullVue will not let anyone promise it twice, including to your own crew. The client signs from a link, and damage goes on the invoice.'
+				'With [Rentals](/modules/rentals), FullVue refuses a booking if the gear is already rented or signed out to your crew. It does not stop someone signing out gear that is already booked, so check the bookings first. The client signs from a link, and damage goes on the invoice.'
 			]
 		},
 		{
@@ -35,7 +35,7 @@ export default {
 		{
 			heading: 'Keep the team talking',
 			body: [
-				'Group chats, files, and voice notes in [Tether](/modules/tether), with a link to the job a message is about.'
+				'Add [Tether](/modules/tether) for group chats, files, and voice notes, with a link to the job a message is about.'
 			]
 		}
 	],

@@ -12,9 +12,9 @@ export default {
 	heroShot: { slug: 'rentals', alt: 'The FullVue rentals list with status, customer, and dates' },
 	sections: [
 		{
-			heading: 'One unit, one place at a time',
+			heading: 'No double bookings',
 			body: [
-				'FullVue refuses a booking if the unit is already rented, signed out to an employee, or on one of your own jobs in that window. Set day, week, and month rates, and the shortest and longest rental you allow.'
+				'FullVue refuses a booking if the unit is already rented for those dates, signed out to an employee until then, or named on a job’s time entry in that window. It checks when you book a rental, not when you hand a unit to an employee. Set day, week, and month rates, and the shortest and longest rental you allow.'
 			]
 		},
 		{
@@ -26,7 +26,7 @@ export default {
 		{
 			heading: 'Out, back, and billed',
 			steps: [
-				'Check it out. The home page shows what is due for pickup and due back today.',
+				'Check it out. Add the rentals widget to your home page to see what is due for pickup and due back today.',
 				'Take it back. Mark each unit as good, damaged, or lost, with a cost and notes.',
 				'Make the invoice from the same window. Time is billed from actual checkout to actual return, and damage is its own line.'
 			]
@@ -43,7 +43,7 @@ export default {
 		'It does not add sales tax to rental invoices yet. If you charge tax on rentals, add it by hand.',
 		'There is no screen for deposits or late fees.',
 		'Every unit is its own record, so it does not suit counting out 200 identical chairs.',
-		'It needs the [Assets](/modules/assets) module, where your equipment is listed.'
+		'It needs the [Assets](/modules/assets) module, where your equipment is listed. To bill rentals you also need [Invoicing](/modules/invoicing).'
 	],
 	related: [
 		{ href: '/modules/assets', label: 'Assets', why: 'Where your rental units live.' },
@@ -54,7 +54,7 @@ export default {
 	faq: [
 		{
 			q: 'Can two people book the same trailer?',
-			a: 'No. FullVue refuses the second booking, and also refuses it when the trailer is out with an employee or on a job.'
+			a: 'No. FullVue refuses the second booking for the same dates.'
 		},
 		{
 			q: 'Can customers book online by themselves?',
@@ -66,7 +66,7 @@ export default {
 		},
 		{
 			q: 'Do I need the Assets module as well?',
-			a: 'Yes. Your rental units are listed there.'
+			a: 'Yes. Your rental units are listed there. You also need Invoicing to bill them.'
 		}
 	]
 } satisfies ModuleContent;

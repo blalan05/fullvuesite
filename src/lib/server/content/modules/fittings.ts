@@ -43,6 +43,7 @@ export default {
 		}
 	],
 	limits: [
+		'It is not on the trial form yet. Start a trial, then [ask us](/contact) to switch it on.',
 		'It does not price the job. Lines arrive on the quote at $0 and are not linked to your inventory yet.',
 		'Fixtures and equipment are not on the parts list, only fittings and pipe.',
 		'The fixture list is short: no tub, shower, or tankless heater yet, and you cannot add your own.',

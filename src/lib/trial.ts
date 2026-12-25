@@ -43,7 +43,7 @@ export const FIELD_MESSAGES: Record<TrialField, string> = {
 	contactEmail: 'Enter an email address we can reach, such as you@company.com. Your login goes there.',
 	phone: 'Check the phone number. Use 7 or more digits, or leave it empty.',
 	companySize: 'Pick a company size from the list, or leave it empty.',
-	termsAccepted: 'Tick the box to accept the agreement. We cannot open a workspace without it.'
+	termsAccepted: 'Check the box to accept the agreement. We cannot open a workspace without it.'
 };
 
 /** One line of text: anything that breaks a line becomes a space. */

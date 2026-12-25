@@ -98,8 +98,8 @@ export default {
 	limits: [
 		'It does not run payroll or file payroll taxes. It gives you the hours for whoever does.',
 		'It is not built for repeat visits, such as weekly cleaning routes.',
-		'There is no iPhone app. On an iPhone it runs in the browser. Android has an app.',
-		'Moving your old records is your job. We will tell you how, but the work is not in the price.'
+		'There is no iPhone app. FullVue runs in the browser on any phone, and you can add it to the home screen.',
+		'You load your own customers, vendors, parts, and employees from spreadsheets. If you want us to do it, we quote that first. Old jobs, quotes, and paid invoices cannot be moved.'
 	],
 	modules: [
 		{ key: 'core', why: 'Jobs, customers, vendors, stock, and permissions.' },
@@ -125,11 +125,11 @@ export default {
 		},
 		{
 			q: 'Is there a setup fee or a long contract?',
-			a: 'There is no setup fee on the price list. You can pay by the month or by the year.'
+			a: 'There is no setup fee on the price list. You pay by the month or by the year, and the plan renews until you tell us to stop. Tell us any time before a month ends, or 30 days before a year ends.'
 		},
 		{
 			q: 'What if it does not work out?',
-			a: 'An admin can download the company’s data and files in one ZIP at any time, and for 30 days after you leave.'
+			a: 'An admin can download your main records as spreadsheets, with your uploaded files, at any time. If you leave, ask within 30 days and we will send you a copy.'
 		}
 	]
 } satisfies PageContent;

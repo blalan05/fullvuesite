@@ -1,4 +1,8 @@
 import type { PageContent } from '#lib/content.ts';
+import { FIELD_SERVICE_BUNDLE, yearlyPlan } from '#lib/pricing.ts';
+
+const set = FIELD_SERVICE_BUNDLE.keys;
+const withClock = [...set, 'attendance' as const];
 
 export default {
 	slug: 'jobber',
@@ -28,7 +32,8 @@ export default {
 					['Renting out equipment', '[Yes](/modules/rentals)', 'We did not find it'],
 					['Time clock', 'Yes, with shifts, swaps, and time off', 'Yes, on Connect and up'],
 					['QuickBooks Online', '[One way](/integrations/quickbooks): invoices, bills, payments', 'Invoices and payments one way, clients both ways. Connect and up'],
-					['Books inside the product', '[General ledger](/modules/accounting)', 'A bookkeeping add-on']
+					['Job costing', '[Yes](/features/job-costing)', 'On the Grow and Plus plans'],
+					['A full set of books inside', '[Yes](/modules/accounting)', 'A bookkeeping add-on']
 				],
 				note: 'Jobber facts come from [its pricing page](https://www.getjobber.com/pricing/) and help center, read on December 24, 2026. Tell us if something has changed and we will fix it.'
 			}
@@ -42,12 +47,12 @@ export default {
 				caption: 'Price per month, paid yearly',
 				head: ['Team', 'FullVue: Core, Field, Sales, Invoicing, Purchasing', 'Jobber Connect', 'Jobber Grow'],
 				rows: [
-					['1', '$242', '$99', '$149'],
-					['5', '$242', '$149', '$229'],
-					['10', '$242', '$229', '$299'],
-					['15', '$290', '$299', '$399']
+					['1', yearlyPlan(set, 1), '$99', '$149'],
+					['5', yearlyPlan(set, 5), '$149', '$229'],
+					['10', yearlyPlan(set, 10), '$229', '$299'],
+					['15', yearlyPlan(set, 15), '$299', '$399']
 				],
-				note: 'Regular prices before tax, read on December 24, 2026. Jobber often runs a first-year offer below these. Paying by the month costs more with both. The feature sets are not the same: ours includes purchasing and stock, theirs includes booking and routes.'
+				note: `Regular prices before tax, read on December 24, 2026. First-year offers are left out, and paying by the month costs more with both. The two do not include the same things. Ours has purchasing and stock. Theirs has booking, routes, and a time clock. Our time clock, counter register, rentals, and ledger are extra modules. With the time clock, FullVue is ${yearlyPlan(withClock, 10)} for 10 people and ${yearlyPlan(withClock, 15)} for 15.`
 			}
 		},
 		{
@@ -65,7 +70,7 @@ export default {
 				'Parts and material are a big share of each job, and you want to know where they went.',
 				'You buy against jobs and want the order, the delivery, and the bill in one place.',
 				'You have a shop, a counter, or rental equipment as well as crews.',
-				'You want to see estimate against actual, with machine hours and subs counted.'
+				'You want the quote beside the cost while the job is open, with subs and machine hours counted.'
 			]
 		},
 		{
@@ -91,7 +96,7 @@ export default {
 	faq: [
 		{
 			q: 'Is FullVue cheaper than Jobber?',
-			a: 'Not for a small crew. At one to five people, Jobber costs less. Around 10 people they are close, and which is cheaper depends on the plan. Compare what is included, not only the price.'
+			a: 'Not for a small crew. At one to five people, Jobber’s Connect and Grow plans cost less. Around 10 people they are close, and which is cheaper depends on the plan. Compare what is included, not only the price.'
 		},
 		{
 			q: 'Does Jobber have inventory?',

@@ -13,7 +13,7 @@ const faq = [
 	},
 	{
 		q: 'Does it work on a phone?',
-		a: 'Yes, in the browser on any phone, and there is an app for Android. There is no iPhone app. On an iPhone you can add FullVue to the home screen.'
+		a: 'Yes, in the browser on any phone. You can add it to the home screen so it opens like an app. There is no iPhone app.'
 	},
 	{
 		q: 'Do I have to leave QuickBooks?',
@@ -21,11 +21,11 @@ const faq = [
 	},
 	{
 		q: 'How do I get my customers and parts in?',
-		a: 'From spreadsheets. You match the columns on screen, and FullVue loads customers, vendors, parts, and employees. Tidying the spreadsheet first is the longest part.'
+		a: 'From spreadsheets. You match the columns on screen, and FullVue loads customers, vendors, parts, and employees. Cleaning up the spreadsheet first takes the longest.'
 	},
 	{
 		q: 'What happens to my data if I leave?',
-		a: 'You take it with you. An admin can download everything in one ZIP at any time, and for 30 days after you stop.'
+		a: 'You take it with you. An admin can download your main records as spreadsheets, with your uploaded files, at any time. After you leave, ask within 30 days and we will send you a copy.'
 	}
 ];
 

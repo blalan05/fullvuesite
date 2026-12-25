@@ -152,10 +152,10 @@
 	<section class="closing fv-card">
 		<h2>Try it with sample data in it</h2>
 		<p>
-			A trial opens as a small working company, so you can look around before you type in anything of
-			your own. Would you rather talk it through first? <a href="/contact">Ask us</a>.
+			Your trial comes with a made-up company already in it, so you can look around before you add your
+			own work. Would you rather talk it through first? <a href="/contact">Ask us</a>.
 		</p>
-		<TrialCta location={`${location}-end`} modules={picks} />
+		<TrialCta location={`${location}-end`} modules={picks} short />
 	</section>
 </article>
 

@@ -8,13 +8,13 @@ export default {
 	metaDescription:
 		'Text customers about their jobs, record who has agreed to be texted, and send review requests when the work is done. Contact us for texting prices.',
 	h1: 'Text your customers from the job, and get the answer on the job',
-	lead: 'People answer texts faster than calls. Send an update from the job, and the reply lands on that job where the crew can see it. FullVue asks for permission first and keeps track of who said yes.',
+	lead: 'People answer texts faster than calls. Send an update from the job, and the reply lands on that job where the crew can see it. You ask the customer first, FullVue confirms it by text, and it keeps track of who said yes.',
 	heroShot: { slug: 'field-messages', alt: 'FullVue settings for the messages a crew can send customers from a job' },
 	sections: [
 		{
-			heading: 'One tap from the road',
+			heading: 'Your own wording, ready to send',
 			body: [
-				'Technicians get buttons with ready-made messages, such as “on the way.” The office sets the wording. The same tap can start their travel time.'
+				'The office writes the messages once, such as “on the way.” On a tablet or a computer they show as buttons on the job, and sending one can start the technician’s travel time. On a phone, the technician opens “Message customer” and picks one from the list.'
 			]
 		},
 		{
@@ -26,7 +26,7 @@ export default {
 		{
 			heading: 'Permission, handled',
 			body: [
-				'The first text asks if it is okay. Your message waits until they reply YES. STOP ends it, and nobody on your staff can override that. If they opted out, the message goes by email instead.'
+				'Ask the customer first, using the words FullVue shows you. Then the first text asks them to confirm, and your latest message waits until they reply YES. STOP ends it, and nobody on your staff can override that. If they opted out, the message goes by email when you have their address.'
 			]
 		},
 		{
@@ -39,6 +39,7 @@ export default {
 	limits: [
 		'It needs a texting number, which we set up for you. One number for each company, in the US.',
 		'The text that asks for permission names FullVue, not your company.',
+		'The ready-made messages and the review requests are set up in the [Field](/modules/field) module.',
 		'It does not send bulk or marketing texts, pictures, or automatic appointment reminders.',
 		'A text from someone with no open job is not saved, unless you use the after-hours assistant, which also needs the AI module.'
 	],
@@ -55,7 +56,7 @@ export default {
 		},
 		{
 			q: 'Do I have to manage permission to text?',
-			a: 'No. FullVue asks first, waits for a yes, and honors STOP.'
+			a: 'Partly. You ask the customer first, using the words on the screen. FullVue then texts them to confirm, waits for a yes, and honors STOP.'
 		},
 		{
 			q: 'Can I send a promotion to everyone?',

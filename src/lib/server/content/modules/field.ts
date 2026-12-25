@@ -14,7 +14,7 @@ export default {
 		{
 			heading: 'Plan the week',
 			body: [
-				'See visits by day, week, or month, and filter by person, job, or customer. Approved time off shows on the same calendar. When it rains, “Shift day” moves everything from one day to another.'
+				'See visits by day, week, or month, and filter by person, job, or customer. With [Attendance](/modules/attendance), approved time off shows on the same calendar. When it rains, “Shift day” moves everything from one day to another.'
 			]
 		},
 		{
@@ -36,7 +36,7 @@ export default {
 		{
 			heading: 'Keep the customer posted',
 			body: [
-				'Ready-made messages such as “technician on the way” go out by email with one tap, or by text with the [SMS](/modules/sms) module. After the work, FullVue can ask for a Google review.'
+				'Write your own messages once, such as “technician on the way.” The crew picks one, checks it, and sends it by email, or by text with the [SMS](/modules/sms) module. After the work, FullVue can ask for a Google review.'
 			]
 		}
 	],

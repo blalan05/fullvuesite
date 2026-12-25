@@ -13,21 +13,21 @@ export default {
 		{
 			heading: 'Every appliance, by serial number',
 			body: [
-				'Keep a [record](/modules/products) for each machine: brand, model, serial number, and where it is. Every visit you make adds to its history, so a new technician knows what the last one tried.'
+				'Keep a [record](/modules/products) for each machine: brand, model, serial number, and where it is. Pick the appliance when you open a job, and that job joins its history, so a new technician knows what the last one tried.'
 			]
 		},
 		{
 			heading: 'The right part on the right truck',
 			body: [
-				'See which truck has the control board, move it, or order one on the job. Vendor returns and swaps stay on the serial number when you track it.'
+				'See which truck has the control board and move it. Track a part by serial number and you can see where it came from, which truck it is on, and which customer has it. To order parts on the job, add [Purchasing](/modules/purchasing).'
 			]
 		},
 		{
 			heading: 'Warranty, paid, and callbacks',
 			bullets: [
 				'Give warranty jobs their own category, so you can see them apart from paid work.',
-				'The **Callbacks and Warranty** report lists return trips and what caused them.',
-				'A [support ticket](/modules/support) shows the labor and parts spent on one stubborn machine.'
+				'The **Callbacks and Warranty** report lists return trips, the job each one came back on, and what they cost you.',
+				'Add [Customer Support](/modules/support), and a ticket shows the labor and parts from every job on one stubborn machine.'
 			]
 		},
 		{
@@ -59,7 +59,7 @@ export default {
 	faq: [
 		{
 			q: 'Can I see past repairs on a machine?',
-			a: 'Yes. Open the appliance and its Jobs tab lists every visit.'
+			a: 'Yes. Open the appliance and its Jobs tab lists every job you have logged against it.'
 		},
 		{
 			q: 'Does it file warranty claims?',

@@ -27,7 +27,7 @@ const faq: Faq[] = [
 	},
 	{
 		q: 'Can I add or drop modules later?',
-		a: 'Yes. Adding one does not mean starting over, because it works from the same jobs and customers.'
+		a: 'Yes. You can add one at any time, and it works with the jobs and customers you already have. You can drop one when your plan renews.'
 	},
 	{
 		q: 'Why do some modules have no price?',
@@ -35,7 +35,7 @@ const faq: Faq[] = [
 	},
 	{
 		q: 'Can I see them all in the trial?',
-		a: 'You pick modules when you [start a trial](/trial). 3D Printing, Signage, and Fittings are not in the list yet, so [ask us](/contact) about those.'
+		a: 'Most of them. You pick modules when you [start a trial](/trial), and the form lists the ones you can switch on by yourself. 3D Printing, Signage, and Fittings are not on it yet. [Ask us](/contact) and we can add one to your trial.'
 	}
 ];
 

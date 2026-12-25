@@ -39,7 +39,7 @@ export default {
 			heading: 'Set it up in a few minutes',
 			shot: { slug: 'signage', alt: 'The FullVue playlist editor with slides and a preview of the screen' },
 			steps: [
-				'Open a page in the TV’s browser. It shows a six-letter code.',
+				'Open a page in the TV’s browser. It shows a six-character code.',
 				'Type the code into FullVue. The TV never signs in and has no password on it.',
 				'Start from a ready-made playlist: menu board, promo loop, lobby welcome, sales board, or shop job board.',
 				'Schedule what plays by day and time, such as breakfast until eleven and lunch after that.'
@@ -48,6 +48,7 @@ export default {
 	],
 	limits: [
 		'You supply the TV and something with a modern web browser. We do not sell screens or players.',
+		'It is not on the trial form yet. Start a trial, then [ask us](/contact) to switch it on.',
 		'A TV checks for changes about once a minute, and every 15 seconds at the fastest.',
 		'Boards show your list price. [Counter](/modules/counter) sale prices do not appear on them.',
 		'Videos play without sound, and there is no split screen, web page, or slideshow import.',
@@ -62,7 +63,7 @@ export default {
 	faq: [
 		{
 			q: 'What do I need to buy?',
-			a: 'A TV with a web browser, or any TV with a small device that has one. You open a page and type in a six-letter code.'
+			a: 'A TV with a web browser, or any TV with a small device that has one. You open a page and type in a six-character code.'
 		},
 		{
 			q: 'If I change a price, does the TV change?',

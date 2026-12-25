@@ -20,13 +20,13 @@ export default {
 		{
 			heading: 'Notes stay with the task',
 			body: [
-				'Write notes with a name and a date on each one, so the next person can see what has been tried. Name your own statuses and pick their colors.'
+				'Write notes with your name on each one, so the next person can see what has been tried. Name your own statuses and pick their colors.'
 			]
 		},
 		{
 			heading: 'A nudge when it is due',
 			body: [
-				'People are reminded on the due date, and once a day after that, while they are using FullVue. Open to-dos sit on the home page and on the agenda for your [production meeting](/modules/production-meeting).'
+				'People are reminded on the due date, and once a day after that, while they are using FullVue. You can add your open to-dos to your home page. With the [Production Meetings](/modules/production-meeting) module, they go on the agenda too.'
 			]
 		}
 	],

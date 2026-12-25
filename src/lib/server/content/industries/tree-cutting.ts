@@ -13,7 +13,7 @@ export default {
 		{
 			heading: 'Quote it from the driveway',
 			body: [
-				'Take photos, list each tree as its own line, and send the quote before you leave. The customer signs from a link. If there is no signal, the quote saves on the phone and goes later.'
+				'Take photos, list each tree as its own line, and send the quote before you leave. The customer signs from a link. If there is no signal, the quote saves on the phone. Email it when you are back in range.'
 			]
 		},
 		{

@@ -19,14 +19,14 @@ export default {
 		{
 			heading: 'Our first customer has used it since 2023',
 			body: [
-				'They have 27 people and build CNC plasma cutting tables. Quotes, jobs, shop time, purchasing, and invoices all run on FullVue, every working day. We will introduce them by name when they are ready.'
+				'They have 27 people and build CNC cutting tables. Quotes, jobs, shop time, purchasing, and invoices all run on FullVue, every working day. We will introduce them by name when they are ready.'
 			]
 		},
 		{
 			heading: 'How we do business',
 			bullets: [
 				'**Prices are posted.** Every module with a price is on the [pricing page](/pricing). For the few without one, we say so.',
-				'**If it is on this site, it is in the product.** We also say what it does not do, on every page.',
+				'**If it is on this site, it is in the product.** The page for each module and trade also says what it does not do.',
 				'**Your trial never turns into a bill.** There is no card to charge.',
 				'**You talk to the people who build it.** There is no call center, and no script.'
 			]
@@ -34,7 +34,7 @@ export default {
 		{
 			heading: 'Your data stays yours',
 			body: [
-				'An admin can download everything at any time: customers, jobs, invoices, stock, and time in spreadsheets, plus every file you uploaded. You do not have to ask us, and you do not have to give a reason. If you leave, you have 30 more days to do it.',
+				'An admin can download your main records at any time: customers, jobs, invoices, stock, and time in spreadsheets, plus the files you uploaded. While you are a customer, you do not have to ask us. If you leave, ask within 30 days and we will send you a copy. Hiring records, pay history, and stock serial numbers are not in the download yet.',
 				'That is also our answer to a fair question about any small company: what if you are gone one day? Keep a copy. It takes one button.'
 			]
 		}
@@ -42,7 +42,7 @@ export default {
 	limitsHeading: 'What a small company means for you',
 	limits: [
 		'We answer by email, during the working week. There is no round-the-clock phone line.',
-		'If you report a bug, our agreement says we start on it within two business days.',
+		'If you have a paid plan and report a bug, our agreement says we start on it within two business days.',
 		'We cannot build everything. We will tell you if what you need is not coming.'
 	],
 	related: [

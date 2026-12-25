@@ -17,8 +17,8 @@ export default {
 				'Open a job and FullVue works out how many parts are needed, printed, on open prints, and still to go. It then suggests the number of plates. Each plate becomes one print in the queue.'
 			],
 			bullets: [
-				'Upload a sliced .3mf, .gcode, or .bgcode file. Grams, print time, and printer model are read from the file.',
-				'A file sliced for one printer model cannot be sent to another.',
+				'Upload a sliced .3mf, .gcode, or .bgcode file. Grams, print time, and printer model are read from the file when your slicer writes them there. Fill in the rest by hand.',
+				'A file with a printer model on it cannot be sent to a different model.',
 				'A job cannot be marked complete while it still has open prints.'
 			]
 		},
@@ -72,7 +72,7 @@ export default {
 	limits: [
 		'It does not slice. Slice in the software you use now and upload the result.',
 		'Bambu Lab printers must be in LAN Only mode with Developer Mode on. Bambu’s cloud and phone app do not work on the printer while it is.',
-		'The connections were built from each maker’s published documents. Try yours during the trial and tell us how it goes.',
+		'The connections were built from each maker’s published documents. 3D Printing is not on the trial form yet, so start a trial, [ask us](/contact) to switch it on, and try your own printers.',
 		'One filament per print file. No multi-color prints and no resin or powder printers.',
 		'It does not text or email you when a print fails. You see it on the screen.'
 	],

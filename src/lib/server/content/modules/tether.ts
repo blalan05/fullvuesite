@@ -15,14 +15,14 @@ export default {
 			heading: 'Say it once',
 			bullets: [
 				'Direct messages and named groups. Groups are private to the people in them.',
-				'Photos, files, and voice notes. A voice note is written out as text when you send it.',
+				'Photos, files, and voice notes. A voice note in English is written out as text when you send it, if your browser can do it.',
 				'Search your chats by words or by tag, and pin what matters.'
 			]
 		},
 		{
 			heading: 'Tie the talk to the work',
 			body: [
-				'Type a job, quote, purchase order, or invoice number with a # and it becomes a link. Or turn the message into a job, a quote, a to-do, or a note on a job.'
+				'Type #job/ and the job number and it becomes a link. #quote/, #po/, and #invoice/ work the same way. Or turn the message into a job, a quote, a to-do, or a note on a job.'
 			]
 		},
 		{

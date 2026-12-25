@@ -3,7 +3,7 @@ import type { Faq } from '#lib/structured-data.ts';
 const faq: Faq[] = [
 	{
 		q: 'Is it a price for each user?',
-		a: 'No. It goes by the size of your company, and the size you sign up for is written in your order. Giving one more of your people a login does not add a fee.'
+		a: 'No. It goes by how many employees you have, and we write that number down when you subscribe. Giving one more of your people a login does not add a fee.'
 	},
 	{
 		q: 'What happens to the price when we grow?',
@@ -11,11 +11,11 @@ const faq: Faq[] = [
 	},
 	{
 		q: 'Can I pay by the month?',
-		a: 'Yes. It costs 12.5% more over a year than paying once a year.'
+		a: 'Yes. It costs 12.5% more than paying once a year.'
 	},
 	{
 		q: 'Are there other charges?',
-		a: 'Three that depend on use. Asking the AI uses credits: 1,000 a month are included, and a pack of 2,500 is $25. Texting is quoted when you ask. If you take cards, your card processor charges its own fees.'
+		a: 'Three that depend on use. Asking the AI uses credits: 1,000 a month are included, and a pack of 2,500 is $25. Texting is quoted when you ask. If you take cards, your card processor charges its own fees. Prices are before sales tax, which is added where the law requires it.'
 	},
 	{
 		q: 'Is moving my data included?',
@@ -23,7 +23,11 @@ const faq: Faq[] = [
 	},
 	{
 		q: 'What happens after the trial?',
-		a: 'After 14 days it becomes read-only, and we keep it for 30 days. You are charged only if you decide to subscribe.'
+		a: 'After 14 days it becomes read-only, and we keep it for 30 days. You are charged only if you decide to subscribe. If you want to keep it, [write to us](/contact) before the 30 days are up, and your workspace carries over as it is.'
+	},
+	{
+		q: 'Is there a long contract?',
+		a: 'No setup fee is on the price list, and you choose to pay by the month or by the year. Paid plans renew by themselves until you tell us to stop: any time before a month ends, or 30 days before a year ends. Fees already paid are not refunded. The [agreement](/subscription-agreement) has the full terms.'
 	}
 ];
 

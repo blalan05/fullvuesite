@@ -14,13 +14,13 @@ export default {
 		{
 			heading: 'One timeline for everything that has to happen',
 			body: [
-				'Lay out a job from its departments in one step, then add tasks, purchase orders, and your own milestones. Link them, even across jobs, so one can wait for another. Drag a bar and everything after it moves.'
+				'Lay out a job from its departments in one step, then add tasks, purchase orders, and your own milestones. Link them, even across jobs, so one can wait for another. Drag a bar and the work linked after it moves too, unless you pinned it to a date.'
 			]
 		},
 		{
 			heading: 'Late jobs, in dollars',
 			body: [
-				'The top of the chart counts the late jobs, the contract value that is slipping, and what the extra days cost you. The figures come from each job’s [quote](/modules/sales), so nobody types them.'
+				'The top of the chart counts the late jobs, the contract value that is slipping, and an estimate of what the extra days cost. The figures come from each job’s quote, so nobody types them. You need the [Sales](/modules/sales) module for that. Without it you see the days, but not the dollars.'
 			]
 		},
 		{
@@ -37,6 +37,7 @@ export default {
 		}
 	],
 	limits: [
+		'Purchase orders on the timeline need the [Purchasing](/modules/purchasing) module.',
 		'It does not move by itself. When a job runs late, you update the plan and the linked work follows.',
 		'It counts calendar days, so weekends and holidays are not skipped.',
 		'It does not know how many people or machines you have, so it cannot warn you that you are overbooked.',

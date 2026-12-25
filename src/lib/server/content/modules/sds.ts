@@ -20,7 +20,7 @@ export default {
 		{
 			heading: 'Find the sheet when it matters',
 			body: [
-				'Search by name or tag, or use the search box at the top of every FullVue screen. Tap the sheet and the PDF opens.'
+				'In the library, search by name or tag, tap the sheet, and the PDF opens. The search box at the top of every FullVue screen finds sheets by name and takes you to the library.'
 			]
 		},
 		{

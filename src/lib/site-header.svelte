@@ -3,6 +3,7 @@
 	import { page } from '$app/state';
 	import { track } from '#lib/analytics.ts';
 	import logoMark from '#lib/logo-mark.webp';
+	import { carried } from '#lib/carried.svelte.ts';
 	import { LOGIN_URL, MAIN_NAV } from '#lib/site.ts';
 	import ThemeToggle from '#lib/theme-toggle.svelte';
 
@@ -24,18 +25,43 @@
 		menuOpen = false;
 		menuButton.focus();
 	}
+
+	function closeOnLeave(event: FocusEvent & { currentTarget: HTMLElement }) {
+		const next = event.relatedTarget;
+		if (next instanceof Node && !event.currentTarget.contains(next)) menuOpen = false;
+	}
 </script>
 
 <svelte:window onkeydown={closeOnEscape} />
 
 <a class="skip" href="#main">Skip to the content</a>
 
-<header class="site-header">
+<header class="site-header" onfocusout={closeOnLeave}>
 	<div class="bar">
 		<a class="brand" href="/" aria-label="FullVue home">
 			<img src={logoMark} alt="" width="34" height="34" />
 			<span>FullVue</span>
 		</a>
+
+		<!-- Before the links it opens, so the next Tab lands on them. Drawn last. -->
+		<button
+			type="button"
+			class="menu-button"
+			aria-expanded={menuOpen}
+			aria-controls="site-menu"
+			aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+			bind:this={menuButton}
+			onclick={() => (menuOpen = !menuOpen)}
+		>
+			<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+				<path
+					d={menuOpen ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16'}
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+				/>
+			</svg>
+		</button>
 
 		<nav id="site-menu" class={['menu', menuOpen && 'is-open']} aria-label="Main">
 			<ul>
@@ -53,29 +79,11 @@
 			<a class="login" href={LOGIN_URL}>Log in</a>
 			<a
 				class="fv-btn fv-btn--primary trial"
-				href="/trial"
+				href={carried.modules ? `/trial?modules=${carried.modules}` : '/trial'}
 				onclick={() => track('cta_click', { cta: 'trial', location: 'header' })}
 			>
 				<span class="wide">Start free trial</span><span class="narrow">Free trial</span>
 			</a>
-			<button
-				type="button"
-				class="menu-button"
-				aria-expanded={menuOpen}
-				aria-controls="site-menu"
-				aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-				bind:this={menuButton}
-				onclick={() => (menuOpen = !menuOpen)}
-			>
-				<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
-					<path
-						d={menuOpen ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16'}
-						stroke="currentColor"
-						stroke-width="2"
-						stroke-linecap="round"
-					/>
-				</svg>
-			</button>
 		</div>
 	</div>
 </header>
@@ -176,6 +184,7 @@
 		width: 2.75rem;
 		height: 2.75rem;
 		margin-right: -0.5rem;
+		order: 1;
 		padding: 0;
 		border: 0;
 		background: none;

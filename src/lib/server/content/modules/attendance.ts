@@ -15,8 +15,8 @@ export default {
 			heading: 'Clock in anywhere',
 			bullets: [
 				'An In and Out button on every page, on a phone or a computer.',
-				'One tablet for the whole shop, with a PIN for each person.',
-				'No signal? The tap is saved with the right time and [sent later](/features/offline-field-app).',
+				'One tablet for the whole shop, with a PIN for each person. You turn it on in settings.',
+				'No signal on your phone? The tap is saved with the right time and [sent later](/features/offline-field-app). The shared tablet needs a connection.',
 				'A punch away from the work site can be flagged for a manager. It is never blocked.'
 			]
 		},
@@ -47,6 +47,8 @@ export default {
 		'There is no direct link to ADP, Gusto, Paychex, or QuickBooks payroll. You upload the file.',
 		'While someone is clocked in with FullVue open, and their phone allows it, FullVue saves their location every few minutes. Tell your staff.',
 		'Pay rates live in the [HR](/modules/hr) module. Without it, you get hours but not dollars.',
+		'The weekly roster, shift swaps, and flags for punches away from the site are off until you turn them on in settings.',
+		'The shared tablet signs in with a register login, which is made in the [Counter](/modules/counter) settings. If you do not use Counter, [ask us](/contact) before you plan on a tablet.',
 		'Clocking in does not charge time to a job. People do that on the job itself, and a report shows the gap between the two.'
 	],
 	related: [

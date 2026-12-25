@@ -25,13 +25,13 @@ export default {
 		{
 			heading: 'Carpentry and framing',
 			body: [
-				'Quote by hours and board feet, order lumber and hardware on the job, and see how a crew’s hours compare with what you bid. Trim, decks, and framing can each be a template, so the next quote starts half finished.'
+				'Quote by hours, and lumber by the piece or by the foot. Order lumber and hardware on the job, and see how a crew’s hours compare with what you bid. Trim, decks, and framing can each be a template, so the next quote starts half finished.'
 			]
 		},
 		{
 			heading: 'Painting',
 			body: [
-				'Quote prep and paint as separate tasks, so you learn which one runs over. Track paint and sundries by job. Keep the [safety sheets](/modules/sds) for coatings and strippers where the crew can open them on a phone. FullVue does not price by the square foot for you.'
+				'Quote prep and paint as separate tasks, so you learn which one runs over. Track paint and sundries by job. With the [SDS](/modules/sds) module, keep the safety sheets for coatings and strippers where the crew can open them on a phone. FullVue does not price by the square foot for you.'
 			]
 		},
 		{
@@ -70,15 +70,15 @@ export default {
 	faq: [
 		{
 			q: 'Can my subs see the job?',
-			a: 'You can invite a vendor to a small portal where they see the jobs you assign to them, with photos, and can approve or ask for changes.'
+			a: 'You can invite a vendor to a small portal where they see the jobs you assign to them, with the due date and photos. Talk about changes the way you do now, because nobody is alerted when they answer there.'
 		},
 		{
 			q: 'Can the homeowner see progress?',
-			a: 'You can give a customer a portal login. They see their jobs and quotes, and can send a request.'
+			a: 'A little. With a portal login they see the job, its due date, and which tasks are done. They do not see photos or the schedule there.'
 		},
 		{
 			q: 'How do I handle a change in the middle of a job?',
-			a: 'Send another quote for the added work and get it signed. Its cost and price sit with the job.'
+			a: 'Send another quote for the added work and get it signed. Then make a second job from it under the first one. Each job keeps its own cost and price.'
 		}
 	]
 } satisfies PageContent;

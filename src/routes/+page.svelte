@@ -1,6 +1,5 @@
 <script lang="ts">
 	import AppLauncher from '#lib/app-launcher.svelte';
-	import { MODULES } from '#lib/catalog.ts';
 	import type { ShotRef } from '#lib/content.ts';
 	import FaqList from '#lib/faq-list.svelte';
 	import { INDUSTRY_GROUPS, industryPath } from '#lib/industries.ts';
@@ -86,7 +85,7 @@
 		},
 		{
 			name: FULL_SUITE_BUNDLE.name,
-			what: `All ${FULL_SUITE_BUNDLE.keys.length} modules that have a listed price, from Counter to Accounting.`,
+			what: `All ${FULL_SUITE_BUNDLE.keys.length} modules on the price list. Email, texting, 3D Printing, Signage, and Fittings are quoted separately, and AI is paid for with credits.`,
 			keys: FULL_SUITE_BUNDLE.keys
 		}
 	];
@@ -171,7 +170,8 @@
 				<h2>Keep your accountant in QuickBooks</h2>
 				<p>
 					Invoices, bills, and payments go to QuickBooks Online by themselves. It only goes one way,
-					so nothing in QuickBooks can change your jobs. Or close the books in FullVue.
+					so nothing in QuickBooks can change your jobs. If you would rather keep your books in FullVue,
+					add the Accounting module.
 				</p>
 				<a href="/integrations/quickbooks">What goes to QuickBooks</a>
 			</div>
@@ -221,7 +221,7 @@
 			<h2>Made in Appleton, Wisconsin</h2>
 			<p>
 				FullVue comes from a small, veteran-owned software company. A manufacturer with 27 people has
-				run on it since 2023. Write to us and the person who answers can open the code.
+				run on it since 2023. Write to us and the person who answers helped build it.
 				<a href="/company">More about us</a>
 			</p>
 		</section>
@@ -231,11 +231,11 @@
 		<section class="closing fv-card">
 			<h2>See it with sample data in it</h2>
 			<p>
-				Your trial opens as a small working company with jobs, customers, and stock already there.
-				Click around, break things, and decide later. There are {MODULES.length} modules to look at,
-				and you only pay for the ones you keep.
+				Your trial comes with a made-up company in it: jobs, customers, and stock. Pick the modules
+				you want to try, click around, break things, and decide later. You only pay for the ones you
+				keep.
 			</p>
-			<TrialCta location="home-end" />
+			<TrialCta location="home-end" short />
 		</section>
 	</article>
 {/if}

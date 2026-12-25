@@ -136,7 +136,7 @@ export const MODULE_GROUPS: ModuleGroup[] = [
 		title: 'Selling and getting paid',
 		blurb: 'From first call to money in the bank.',
 		modules: [
-			sold('sales', 'Sales', 400, 0.05, 'Opportunities, quotes, and customer e-sign with no login.'),
+			sold('sales', 'Sales', 400, 0.05, 'Possible jobs, quotes, and a link your customer can sign without a login.'),
 			sold('invoicing', 'Invoicing', 400, 0.05, 'Invoices, payments, and pay-by-link for customers.'),
 			sold(
 				'counter',
@@ -164,7 +164,7 @@ export const MODULE_GROUPS: ModuleGroup[] = [
 				'Accounting',
 				400,
 				0.05,
-				'General ledger, receivables and payables, bank reconciliation, and financial reports.'
+				'A full set of books: who owes you, what you owe, matching your bank statement, and profit reports.'
 			)
 		]
 	},
@@ -191,14 +191,14 @@ export const MODULE_GROUPS: ModuleGroup[] = [
 	},
 	{
 		title: 'Equipment and safety',
-		blurb: 'What you own, what you rent out, what is in the drum.',
+		blurb: 'What you own, what you rent out, and the safety sheets for your chemicals.',
 		modules: [
 			sold(
 				'assets',
 				'Assets',
 				200,
 				0.05,
-				'One register for equipment, vehicles, devices, components, and software.'
+				'One list of the equipment, vehicles, devices, and software you own.'
 			),
 			sold('rentals', 'Rentals', 150, 0.04, 'Equipment reservations, checkout, and returns.'),
 			sold('sds', 'SDS', 50, 0.1, 'A searchable library of safety data sheets.')
@@ -224,7 +224,7 @@ export const MODULE_GROUPS: ModuleGroup[] = [
 				'Ask us',
 				'Send from your own mailbox, and keep each thread with its job or quote.'
 			),
-			byQuote('sms', 'SMS', 'Ask us', 'Text customers from the job, with consent handled, and ask for reviews.'),
+			byQuote('sms', 'SMS', 'Ask us', 'Text customers from the job, keep track of who agreed to it, and ask for reviews.'),
 			byQuote(
 				'ai',
 				'AI',

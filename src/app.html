@@ -7,19 +7,28 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<script>
 			(function () {
+				var root = document.documentElement;
+				var device = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+				var theme = device;
 				try {
 					var stored = localStorage.getItem('fv-site-theme');
-					var theme =
-						stored === 'light' || stored === 'dark'
-							? stored
-							: window.matchMedia('(prefers-color-scheme: dark)').matches
-								? 'dark'
-								: 'light';
-					document.documentElement.dataset.theme = theme;
-					document.documentElement.style.colorScheme = theme;
+					if (stored === 'light' || stored === 'dark') theme = stored;
 				} catch (e) {
-					document.documentElement.dataset.theme = 'dark';
+					// Storage is blocked, so the page follows the device.
 				}
+				root.dataset.theme = theme;
+				root.style.colorScheme = theme;
+				if (theme === device) return;
+				// The visitor picked the other theme: point the pictures at it as they arrive.
+				var watcher = new MutationObserver(function () {
+					document.querySelectorAll('source[media*="prefers"]').forEach(function (source) {
+						source.media = source.media.indexOf(theme) > 0 ? 'all' : 'not all';
+					});
+				});
+				watcher.observe(root, { childList: true, subtree: true });
+				addEventListener('DOMContentLoaded', function () {
+					watcher.disconnect();
+				});
 			})();
 		</script>
 		%sveltekit.head%

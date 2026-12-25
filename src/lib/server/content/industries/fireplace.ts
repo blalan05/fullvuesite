@@ -13,7 +13,7 @@ export default {
 		{
 			heading: 'The showroom',
 			body: [
-				'Ring up pellets, gaskets, and tools at the [Counter](/modules/counter). Quote a stove or an insert with its venting and labor, and get it signed on the spot. Put prices and what is in stock on a [TV by the display](/modules/signage).'
+				'Ring up pellets, gaskets, and tools at the [Counter](/modules/counter). Quote a stove or an insert with its venting and labor, and get it signed on the spot. With [Signage](/modules/signage), which we quote when you ask, put prices on a TV by the display.'
 			]
 		},
 		{
@@ -23,7 +23,7 @@ export default {
 				'Order the unit, the liner, and the cap on the job.',
 				'See what has arrived, then put the crew on the schedule.',
 				'The crew logs time, parts, and photos, and the customer signs.',
-				'The unit, with its serial number, goes on the customer’s record.'
+				'Track the unit by serial number, and it goes on the customer’s record.'
 			]
 		},
 		{
@@ -52,7 +52,8 @@ export default {
 		{ key: 'sales', why: 'Quotes for units and installs.' },
 		{ key: 'field', why: 'Install and sweep crews.' },
 		{ key: 'invoicing', why: 'Deposit and balance.' },
-		{ key: 'purchasing', why: 'Special orders on the job.' }
+		{ key: 'purchasing', why: 'Special orders on the job.' },
+		{ key: 'products', why: 'What each home has, by serial number.' }
 	],
 	related: [
 		{ href: '/modules/counter', label: 'Counter', why: 'What the register does.' },

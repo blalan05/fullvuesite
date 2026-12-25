@@ -8,9 +8,11 @@
 		/** Modules to tick for the visitor in the trial form. */
 		modules?: ModuleKey[];
 		showPricing?: boolean;
+		/** For the second button on a page, where the full line has been read already. */
+		short?: boolean;
 	}
 
-	let { location, modules = [], showPricing = true }: Props = $props();
+	let { location, modules = [], showPricing = true, short = false }: Props = $props();
 
 	const list = $derived(modules.join(','));
 	// One module is an interest, so the trial adds it to its usual set. Several
@@ -31,7 +33,7 @@
 			onclick={clicked('pricing')}>See pricing</a
 		>
 	{/if}
-	<p>14 days, no credit card. It never turns into a paid plan by itself.</p>
+	<p>14 days, no credit card.{short ? '' : ' It never turns into a paid plan by itself.'}</p>
 </div>
 
 <style>

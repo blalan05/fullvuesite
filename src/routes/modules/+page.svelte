@@ -54,7 +54,7 @@
 		<div>
 			<h2>One job, seen by every module</h2>
 			<p>
-				The quote, the hours, the parts, the purchase orders, and the invoice all hang on the same job.
+				The quote, the hours, the parts, the purchase orders, and the invoice are all kept on the same job.
 				Add a module and it reads what is already there.
 			</p>
 		</div>

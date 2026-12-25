@@ -13,7 +13,7 @@ export default {
 		{
 			heading: 'Buy to the job',
 			body: [
-				'Put the job on the purchase order. When wire, gear, and fixtures arrive, receive them to the shop or a truck, and match the bill. **Job Purchase Gaps** lists what an open job still needs that nobody has ordered.'
+				'Put the job on the purchase order. When wire, gear, and fixtures arrive, receive them to the shop or a truck, and match the bill. **Job Purchase Gaps** lists the parts people have requested for open jobs that are not ordered yet, or not all here.'
 			]
 		},
 		{
@@ -41,7 +41,7 @@ export default {
 		{
 			heading: 'Stock on trucks',
 			body: [
-				'Count breakers, boxes, and connectors on each truck, and let electricians ask for a restock from the phone. Parts used on a call land on the job and on the bill.'
+				'Count breakers, boxes, and connectors on each truck, and let electricians ask for a restock from the phone. Parts used on a call land on the job, ready to bill.'
 			]
 		}
 	],
@@ -76,7 +76,7 @@ export default {
 		},
 		{
 			q: 'Does it handle change orders?',
-			a: 'Not as a document of their own. Most shops send a second quote for the added work and sign it the same way.'
+			a: 'Not as a document of their own. Send a second quote for the added work, get it signed the same way, and run it as its own job.'
 		}
 	]
 } satisfies PageContent;

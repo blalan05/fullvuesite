@@ -7,7 +7,7 @@
 	import SiteFooter from '#lib/site-footer.svelte';
 	import SiteHeader from '#lib/site-header.svelte';
 	import { theme } from '#lib/theme.svelte.ts';
-	import type { Snippet } from 'svelte';
+	import { onMount, type Snippet } from 'svelte';
 
 	interface Props {
 		children: Snippet;
@@ -15,10 +15,11 @@
 
 	let { children }: Props = $props();
 
-	$effect(() => theme.start());
+	onMount(() => theme.start());
 
-	afterNavigate(() => {
-		if (page.data.isAppLauncher) return;
+	afterNavigate(({ shallow }) => {
+		// The price calculator keeps its picks in the address. That is not a page view.
+		if (shallow || page.data.isAppLauncher) return;
 		startAnalytics();
 		trackPageView(page.url.pathname);
 	});

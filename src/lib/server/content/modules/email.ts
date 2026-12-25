@@ -19,7 +19,7 @@ export default {
 		{
 			heading: 'The conversation stays when the person leaves',
 			body: [
-				'A linked thread is saved on the job, quote, or invoice. If the employee disconnects their mailbox, the record still has it.'
+				'A linked thread is saved on the job, quote, or invoice when it is linked, and again each time someone opens it. That copy stays if the employee disconnects their mailbox, so open recent threads before they go.'
 			]
 		},
 		{

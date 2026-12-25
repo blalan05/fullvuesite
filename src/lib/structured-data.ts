@@ -44,7 +44,7 @@ export function siteGraph(): JsonLd[] {
 			'@id': APP_ID,
 			name: 'FullVue',
 			applicationCategory: 'BusinessApplication',
-			operatingSystem: 'Web, Android',
+			operatingSystem: 'Web',
 			url: SITE_URL,
 			description: DEFAULT_DESCRIPTION,
 			publisher: { '@id': ORG_ID },
@@ -53,7 +53,6 @@ export function siteGraph(): JsonLd[] {
 				priceCurrency: 'USD',
 				lowPrice: annualPrice(['core']),
 				highPrice: annualPrice(PRICED_MODULES.map((mod) => mod.key)),
-				offerCount: PRICED_MODULES.length,
 				description: 'Per company per year with ten or fewer employees, billed annually.'
 			}
 		}

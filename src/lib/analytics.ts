@@ -32,6 +32,28 @@ export interface SiteEvents {
 const isLiveSite = () =>
 	browser && (location.hostname === 'fullvue.io' || location.hostname === 'www.fullvue.io');
 
+/** The parts of an address that say where a visit came from. Anything else stays here. */
+const ADDRESS_NAMES = [
+	'utm_source',
+	'utm_medium',
+	'utm_campaign',
+	'utm_term',
+	'utm_content',
+	'gclid',
+	'gbraid',
+	'wbraid'
+];
+
+function reportedAddress(): string {
+	const seen = new URL(location.href);
+	const kept = new URL(seen.pathname, seen.origin);
+	for (const name of ADDRESS_NAMES) {
+		const value = seen.searchParams.get(name);
+		if (value) kept.searchParams.set(name, value);
+	}
+	return kept.href;
+}
+
 function gtag(...args: unknown[]) {
 	window.dataLayer ??= [];
 	// Google's library only reads `arguments` objects, not arrays.
@@ -61,11 +83,9 @@ export function startAnalytics() {
 
 export function trackPageView(path: string) {
 	if (!started) return;
-	gtag('event', 'page_view', {
-		page_title: document.title,
-		page_location: location.href,
-		page_path: path
-	});
+	// "set" applies to every later event too, so none of them reads the address itself.
+	gtag('set', { page_location: reportedAddress() });
+	gtag('event', 'page_view', { page_title: document.title, page_path: path });
 }
 
 export function track<Name extends keyof SiteEvents>(name: Name, params: SiteEvents[Name]) {

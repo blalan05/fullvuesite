@@ -5,9 +5,9 @@ export default {
 	crumb: 'Online requests',
 	metaTitle: 'Online Service Request Form for Contractors | FullVue',
 	metaDescription:
-		'Give customers a page to ask for a visit, a day and a two-hour window. Your office confirms the time and turns the request into a job without retyping.',
+		'Give customers a page to ask for a visit, a day and a two-hour window. Your office confirms the real time and starts the job from the request.',
 	h1: 'Let customers ask for a visit online, while you keep the schedule',
-	lead: 'A page with your logo where anyone can say what they need and which day suits them. You confirm the real time. It is part of Core, so it costs nothing extra.',
+	lead: 'A page with your logo where anyone can say what they need and which day suits them. You confirm the real time. The request page is part of Core.',
 	heroShot: { slug: 'booking', alt: 'The page a customer fills in to request a visit, with details and preferred date' },
 	sections: [
 		{
@@ -15,14 +15,14 @@ export default {
 			steps: [
 				'Opens your page from a button on your website, a text, or an email. No login.',
 				'Fills in their name, contact details, and what they need.',
-				'Picks a day and a two-hour window. Windows come from your company hours, and busy ones cannot be picked.',
+				'Picks a day, and a two-hour window if you have set your company hours.',
 				'Gets a request number.'
 			]
 		},
 		{
 			heading: 'What your office does',
 			body: [
-				'Requests land in one list. Assign one, add private notes, and turn it into a job, a quote, or a ticket. The form opens already filled in, so you check it and save.'
+				'Requests land in one list. Assign one, add private notes, and start a job from it, or a quote or a ticket if you have [Sales](/modules/sales) or [Customer Support](/modules/support). What they wrote is copied across. You pick the customer, or add a new one, and save.'
 			]
 		},
 		{
@@ -35,11 +35,16 @@ export default {
 	limits: [
 		'**It is a request, not a booking.** Nothing goes on your schedule until someone puts it there.',
 		'**It does not alert you.** Nobody gets an email or a text when a request comes in, so check the list during the day.',
-		'It is off until you turn it on, and you need to enter your company hours first.',
+		'It is off until you turn it on.',
+		'**The two-hour windows need two more modules.** Company hours are set in Attendance. FullVue marks a window busy only when your crews are scheduled in Field. With Core alone, customers pick a day and you agree the time.',
 		'You link to it from your website. It cannot be placed inside another page.',
 		'It does not take photos, prices, or deposits.'
 	],
-	modules: [{ key: 'core', why: 'The request page, the list of requests, and the jobs they turn into.' }],
+	modules: [
+		{ key: 'core', why: 'The request page, the list of requests, and the jobs they turn into.' },
+		{ key: 'attendance', why: 'Your company hours, so customers can pick a two-hour window.' },
+		{ key: 'field', why: 'Crew visits, so busy windows cannot be picked.' }
+	],
 	related: [
 		{ href: '/modules/field', label: 'Field', why: 'Put the confirmed visit on the schedule.' },
 		{ href: '/modules/sms', label: 'SMS', why: 'Text the customer the real time.' },
@@ -61,7 +66,7 @@ export default {
 		},
 		{
 			q: 'Does it cost extra?',
-			a: 'No. It is part of Core.'
+			a: 'The request page is part of Core. Letting customers pick a two-hour window takes Attendance, and blocking busy ones takes Field.'
 		}
 	]
 } satisfies PageContent;

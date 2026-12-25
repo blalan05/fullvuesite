@@ -19,7 +19,7 @@ export default {
 		{
 			heading: 'The factory order is part of the job',
 			body: [
-				'Put the job on the purchase order, with the date the factory promised. When a truck shows up with nine of ten units, receive the nine. The job shows what is still missing.'
+				'Put the job on the purchase order, with the date the factory promised. When a truck shows up with nine of ten units, receive the nine. The purchase order shows what is still missing.'
 			]
 		},
 		{
@@ -31,7 +31,7 @@ export default {
 		{
 			heading: 'Measure, install, come back',
 			body: [
-				'Schedule the measure and the install as separate visits on the same job. Crews log time and photos of each opening, and the customer signs. If you have to come back for a broken sash, the **Callbacks and Warranty** report keeps count.'
+				'Schedule the measure and the install as separate visits on the same job. Crews log time and photos of each opening, and the customer signs. If you have to come back for a broken sash within 30 days, open a new job from the first one and the **Callbacks and Warranty** report counts it.'
 			]
 		}
 	],
@@ -59,7 +59,7 @@ export default {
 	faq: [
 		{
 			q: 'Can I see which jobs are waiting on a delivery?',
-			a: 'Yes. Job Purchase Gaps lists what each open job is short of, and the lead time report shows which orders are late.'
+			a: 'Yes, if you request the units from the job. Job Purchase Gaps lists the requests that are not ordered or not all here, and the lead time report shows which orders are late.'
 		},
 		{
 			q: 'Does it price windows from my supplier’s catalog?',

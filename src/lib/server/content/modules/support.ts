@@ -20,7 +20,7 @@ export default {
 		{
 			heading: 'Keep the calls with the ticket',
 			body: [
-				'Log each contact with the time, the method, and notes. Mark the one that fixed it as the solution, and the ticket closes itself. Take the mark off and it opens again.'
+				'Log each contact with the time, the method, and notes. Mark the one that fixed it as the solution, and the ticket is marked resolved. Take the mark off and it opens again.'
 			]
 		},
 		{

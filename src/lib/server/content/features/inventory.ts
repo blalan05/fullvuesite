@@ -5,9 +5,9 @@ export default {
 	crumb: 'Inventory',
 	metaTitle: 'Truck and Warehouse Inventory for Contractors | FullVue',
 	metaDescription:
-		'See what is on every truck and shelf, move stock between them, set a level for each, and use parts on a job so the cost and the bill both pick them up.',
-	h1: 'Inventory for contractors: every truck and every shelf',
-	lead: 'Know what parts you have, which warehouse or truck they are in, and which job used them. When a part goes on a job it comes off stock, lands in the job’s cost, and is ready to bill. Inventory is part of Core, so it costs nothing extra.',
+		'See what is on every truck and in every warehouse, move stock between them, set a level for each, and use parts on a job so its cost and bill include them.',
+	h1: 'Inventory for contractors: every truck and every warehouse',
+	lead: 'Know what parts you have, which warehouse or truck they are in, and which job used them. When a part goes on a job, it lands in the job’s cost and is ready to bill. It comes off stock when someone marks it complete, or sooner if you set it that way. Inventory is part of Core, so it costs nothing extra.',
 	heroShot: { slug: 'inventory', alt: 'The FullVue inventory list with quantity, cost, and price' },
 	sections: [
 		{
@@ -26,13 +26,13 @@ export default {
 			heading: 'Serial numbers, lots, and expiry dates',
 			body: [
 				'Track each part by quantity, by lot, or by serial number. Open one unit to see its history, what it was built from, and which customer has it now. Print a small QR label that opens that unit’s page.',
-				'Lots are used oldest expiry first. A serial-numbered part you sell becomes the customer’s [equipment record](/modules/products).'
+				'Lots are used oldest expiry first. With the [Products](/modules/products) module, a serial-numbered part you sell becomes the customer’s equipment record.'
 			]
 		},
 		{
-			heading: 'A wrong count never stops the work',
+			heading: 'A wrong count does not hold up the job',
 			body: [
-				'Counts drift. When someone uses more than the system thinks you have, the job is still costed and billed in full, and the gap goes on a **Stock Shortages** list. The office clears it with an adjustment, a transfer, or a write-off.'
+				'Counts drift. When someone uses more than the system thinks you have, the job is still costed and billed in full, and the gap goes on a **Stock Shortages** list. The office clears it with an adjustment, a transfer, or a write-off. Serial-numbered parts are stricter: a unit that is not in stock cannot be used until someone adds it.'
 			]
 		},
 		{

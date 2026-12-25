@@ -23,11 +23,10 @@ function readStored(): SiteTheme | null {
  */
 class ThemeState {
 	/** What the visitor picked, or null while the page follows the device. */
-	override: SiteTheme | null = $state(null);
+	override: SiteTheme | null = $state(browser ? readStored() : null);
 
 	/** Call once from the root layout. Returns the clean-up. */
 	start(): () => void {
-		this.override = readStored();
 		const device = window.matchMedia('(prefers-color-scheme: dark)');
 		const follow = () => this.#paint(this.override ?? (device.matches ? 'dark' : 'light'));
 		follow();

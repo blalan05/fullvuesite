@@ -1,4 +1,15 @@
 import type { PageContent } from '#lib/content.ts';
+import { FIELD_SERVICE_BUNDLE, monthlyPlan, yearlyPlan } from '#lib/pricing.ts';
+
+const set = FIELD_SERVICE_BUNDLE.keys;
+const withExtras = [
+	...set,
+	'products' as const,
+	'counter' as const,
+	'assets' as const,
+	'rentals' as const,
+	'accounting' as const
+];
 
 export default {
 	slug: 'housecall-pro',
@@ -42,12 +53,12 @@ export default {
 				caption: 'Price per month',
 				head: ['Team', 'FullVue, paid yearly', 'FullVue, paid monthly', 'Housecall Pro standard, paid yearly', 'Housecall Pro trade package, paid monthly'],
 				rows: [
-					['1', '$242', '$272', '$59', '$79'],
-					['5', '$242', '$272', '$149', '$299'],
-					['8', '$242', '$272', '$299', '$599'],
-					['10', '$242', '$272', '$369', '$799']
+					['1', yearlyPlan(set, 1), monthlyPlan(set, 1), '$59', '$79'],
+					['5', yearlyPlan(set, 5), monthlyPlan(set, 5), '$149', '$299'],
+					['8', yearlyPlan(set, 8), monthlyPlan(set, 8), '$299', '$599'],
+					['10', yearlyPlan(set, 10), monthlyPlan(set, 10), '$369', '$799']
 				],
-				note: 'FullVue is Core, Field, Sales, Invoicing, and Purchasing. Housecall Pro is the lowest plan that covers the team: Basic for 1, Essentials for 5, and MAX after that on the standard plans; Basic, then Essentials with extra users, in the trade package. Regular prices before tax, read on December 24, 2026. Special offers are left out.'
+				note: `FullVue is Core, Field, Sales, Invoicing, and Purchasing. Customer equipment records, the counter register, rentals, and the ledger are extra modules, and all of them bring it to ${yearlyPlan(withExtras, 10)} for 10 people, paid yearly. Housecall Pro is the lowest plan that covers the team: Basic for 1, Essentials for 5, and MAX after that on the standard plans; Basic, then Essentials with extra users, in the trade package. Regular prices before tax, read on December 24, 2026. Special offers are left out.`
 			}
 		},
 		{
@@ -92,7 +103,7 @@ export default {
 		},
 		{
 			q: 'Which one is cheaper?',
-			a: 'Housecall Pro for one to five people on a standard plan. FullVue from about six people, or from about five if you need the trade package.'
+			a: 'Housecall Pro for one to five people on a standard plan. FullVue’s field service set from about six people, or from two if you need the trade package. Extra modules can change that.'
 		}
 	]
 } satisfies PageContent;

@@ -76,7 +76,7 @@
 
 	<p class="more">
 		Would you rather look around first? <a href="/trial">Start a free 14-day trial</a>, no card needed.
-		Prices are <a href="/pricing">all listed</a>, and you can read
+		Most prices are <a href="/pricing">on the pricing page</a>, and you can read
 		<a href="/company">who we are</a>.
 	</p>
 </article>

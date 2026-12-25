@@ -41,8 +41,8 @@
 				<div>
 					<strong>Per year, for up to {BASE_EMPLOYEES} employees</strong>
 					<p>
-						About {dollars(perMonthBilledAnnually(total))} a month. The price is for the company, not
-						per user.{unpriced.length
+						About {dollars(perMonthBilledAnnually(total))} a month when you pay once a year. Paying by
+						the month costs 12.5% more. The price is for the company, not per user.{unpriced.length
 							? ` ${unpriced.map((row) => row.mod.name).join(' and ')} not included.`
 							: ''}
 					</p>

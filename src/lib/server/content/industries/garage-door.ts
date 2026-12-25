@@ -13,7 +13,7 @@ export default {
 		{
 			heading: 'Broken spring, right truck',
 			body: [
-				'Keep springs by wire size, diameter, and length as separate parts, and set how many of each a truck should carry. The part finder shows which truck has the one you need. Used springs come off that truck and go on the bill.'
+				'Keep springs by wire size, diameter, and length as separate parts, and set how many of each a truck should carry. Open the part and you see how many are on each truck and in the shop. Used springs come off that truck, ready to bill.'
 			]
 		},
 		{
@@ -49,7 +49,8 @@ export default {
 		{ key: 'field', why: 'Installs and calls on one schedule.' },
 		{ key: 'sales', why: 'Quotes and deposits.' },
 		{ key: 'invoicing', why: 'Bills with a payment link.' },
-		{ key: 'purchasing', why: 'Doors ordered on the job.' }
+		{ key: 'purchasing', why: 'Doors ordered on the job.' },
+		{ key: 'products', why: 'Every opener you have installed, by customer.' }
 	],
 	related: [
 		{ href: '/features/inventory', label: 'Inventory', why: 'Levels for each truck.' },

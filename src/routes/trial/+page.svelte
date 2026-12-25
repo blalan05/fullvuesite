@@ -50,6 +50,12 @@
 	let offered: TrialModule[] = $state(OWN_LIST);
 	let picked: string[] = $state([...FIELD_SERVICE_BUNDLE.keys]);
 
+	/** Names of modules the visitor asked for that cannot be tried online. */
+	let leftOut: string[] = $state([]);
+	let ownPicks = $state(false);
+
+	// The button waits for the scripts, or an early press would lose what was typed.
+	let ready = $state(false);
 	let sending = $state(false);
 	let slow = $state(false);
 	let badField: TrialField | null = $state(null);
@@ -75,20 +81,19 @@
 		return [...known, { title: 'More', modules: other }].filter((group) => group.modules.length);
 	});
 
-	/** Takes the Console's list. Returns the names of any picked modules it does not offer. */
-	async function loadOffered(): Promise<string[]> {
+	/** Takes the Console's list, and leaves out any picked module that is not on it. */
+	async function loadOffered() {
 		try {
 			const response = await fetch('/api/trial-modules', { cache: 'no-store' });
 			const { modules } = (await response.json()) as TrialModulesAnswer;
-			if (!modules?.length) return [];
-			const keys = new Set(modules.map((mod) => mod.key));
-			const dropped = chosen.filter((mod) => !keys.has(mod.key)).map(label);
-			offered = modules;
-			picked = picked.filter((key) => keys.has(key));
-			return dropped;
+			if (modules?.length) offered = modules;
 		} catch {
-			return []; // The form already has a list to work with.
+			// The form already has a list to work with.
 		}
+		const keys = new Set(offered.map((mod) => mod.key));
+		const missing = picked.filter((key) => !keys.has(key));
+		picked = picked.filter((key) => keys.has(key));
+		leftOut = missing.map((key) => (isModuleKey(key) ? moduleByKey(key).name : key));
 	}
 
 	onMount(() => {
@@ -103,7 +108,9 @@
 		const extra = modulesInQuery(location.search, 'with');
 		if (exact.length) picked = exact;
 		else if (extra.length) picked = [...new Set([...picked, ...extra])];
+		ownPicks = exact.length > 0;
 
+		ready = true;
 		void loadOffered();
 	});
 
@@ -188,11 +195,13 @@
 				return fail(FIELD_MESSAGES[field], 'field', field);
 			}
 			case 'modules': {
-				const dropped = await loadOffered();
+				await loadOffered();
+				const names = list(leftOut);
+				leftOut = [];
 				return fail(
-					dropped.length
-						? `${dropped.join(' and ')} cannot be tried right now, so we unticked it. Press the button again.`
-						: 'One of those modules cannot be tried right now. Open the list, untick any you can do without, and try again.',
+					names
+						? `We left out ${names}, which cannot be tried right now. Press the button again.`
+						: 'One of those modules cannot be tried right now. Open the list, uncheck any you can do without, and try again.',
 					'modules'
 				);
 			}
@@ -227,6 +236,8 @@
 		created = null;
 		started = false;
 		termsAccepted = false;
+		// The Console allows one workspace for each email, so the same one would be refused.
+		contactEmail = '';
 		try {
 			sessionStorage.removeItem(SAVED_KEY);
 		} catch {
@@ -236,6 +247,8 @@
 		const first = form?.elements.namedItem('companyName');
 		if (first instanceof HTMLElement) first.focus();
 	}
+
+	const list = (names: string[]) => new Intl.ListFormat('en-US').format(names);
 
 	function longDate(iso: string | null): string {
 		const date = new Date(iso ?? '');
@@ -294,6 +307,10 @@
 			<button type="button" class="fv-btn fv-btn--ghost" onclick={startOver}>
 				Start a different trial
 			</button>
+			<p class="small">
+				A second trial needs a different email. To change the modules in this one,
+				<a href="/contact">ask us</a>.
+			</p>
 		</section>
 	{:else}
 		<div class="layout">
@@ -306,7 +323,14 @@
 				</p>
 			</header>
 
-			<form bind:this={form} class="fv-card" novalidate onsubmit={send} oninput={begin}>
+			<form
+				bind:this={form}
+				class="fv-card"
+				method="post"
+				novalidate
+				onsubmit={send}
+				oninput={begin}
+			>
 				<noscript>
 					<p class="problem">
 						This form needs JavaScript. You can <a href="/contact">contact us</a> instead and we will set
@@ -389,7 +413,8 @@
 						<span class="change">Change</span>
 					</summary>
 					<p class="hint">
-						We ticked a useful set to start with. You can ask us to switch on more during the trial.
+						{ownPicks ? 'These are the modules you picked.' : 'We checked a useful set to start with.'}
+						You can ask us to switch on more during the trial.
 					</p>
 					{#each groups as group (group.title)}
 						<fieldset>
@@ -423,6 +448,12 @@
 						</fieldset>
 					{/each}
 				</details>
+				{#if leftOut.length}
+					<p class="left-out" role="status">
+						We left out {list(leftOut)}, which cannot be tried online yet. <a href="/contact">Ask us</a> if
+						you want to see {leftOut.length === 1 ? 'it' : 'them'}.
+					</p>
+				{/if}
 
 				<details>
 					<summary>
@@ -486,7 +517,7 @@
 					{/if}
 				</div>
 
-				<button class="fv-btn fv-btn--primary fv-btn--lg" aria-disabled={sending}>
+				<button class="fv-btn fv-btn--primary fv-btn--lg" disabled={!ready} aria-disabled={sending}>
 					{sending ? 'Creating your workspace…' : 'Start free trial'}
 				</button>
 				<p class="hint" role="status">
@@ -507,8 +538,11 @@
 				<h2>Good to know</h2>
 				<ul>
 					<li>If you subscribe, you keep the same workspace and what you put in it.</li>
-					<li>The sample records stay beside yours until you remove them.</li>
-					<li>Want to see prices first? They are <a href="/pricing">all listed</a>.</li>
+					<li>
+						The sample records stay beside yours until you delete them. There is no button that clears
+						them all at once.
+					</li>
+					<li>Want to see prices first? <a href="/pricing">Work out yours</a>.</li>
 					<li>Would you rather talk? <a href="/contact">Write to us</a>.</li>
 				</ul>
 			</aside>
@@ -599,6 +633,12 @@
 
 	summary::-webkit-details-marker {
 		display: none;
+	}
+
+	.left-out {
+		margin: 0;
+		color: var(--fv-text-muted);
+		font-size: 0.93rem;
 	}
 
 	.now {

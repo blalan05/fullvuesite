@@ -1,4 +1,9 @@
+import type { ModuleKey } from '#lib/catalog.ts';
 import type { PageContent } from '#lib/content.ts';
+import { yearlyPlan } from '#lib/pricing.ts';
+
+const set: ModuleKey[] = ['core', 'invoicing', 'counter', 'purchasing', 'products', 'support'];
+const withExtras: ModuleKey[] = [...set, 'sales', 'attendance', 'accounting'];
 
 export default {
 	slug: 'repairshopr',
@@ -20,12 +25,12 @@ export default {
 					['Check-in kiosk and website form', 'An [online request page](/features/online-booking)', 'Yes, both'],
 					['Customer devices with history', '[Yes](/modules/products)', 'Yes'],
 					['Stock, serial numbers, purchase orders', '[Yes](/features/inventory)', 'Yes, with low-stock alerts'],
-					['Orders sent straight to parts suppliers', 'No', 'Some suppliers'],
+					['Links to parts suppliers', 'No', 'It lists a few. Ask which ones still work'],
 					['Stock on trucks', 'Yes', 'By store'],
 					['Register', '[Yes](/modules/counter), but it does not charge cards', 'Yes'],
 					['Quote against actual on a job', '[Yes](/features/job-costing)', 'We did not find it'],
 					['Staff shifts, swaps, and time off', '[Yes](/modules/attendance)', 'A time clock. We did not find shifts or time off'],
-					['Books inside the product', '[General ledger](/modules/accounting)', 'No. Works with QuickBooks and Xero'],
+					['A full set of books inside', '[Yes](/modules/accounting)', 'No. Works with QuickBooks and Xero'],
 					['QuickBooks Online', '[One way](/integrations/quickbooks): invoices, bills, payments', 'Yes, including products and purchase orders']
 				],
 				note: 'RepairShopr facts come from [its pricing page](https://www.repairshopr.com/pricing), features page, and help center, read on December 24, 2026. Tell us if something has changed and we will fix it.'
@@ -39,17 +44,17 @@ export default {
 				head: ['', 'FullVue', 'RepairShopr'],
 				rows: [
 					['What is included', 'Core, Invoicing, Counter, Purchasing, Products, and Support', 'The Repair Shop plan, with every feature'],
-					['Price', '$254', '$164.99'],
+					['Price', yearlyPlan(set, 10), '$164.99'],
 					['Texting', 'We quote it', '200 texts a month included']
 				],
-				note: 'Regular prices before tax, read on December 24, 2026. RepairShopr also has a Starter plan at $74.99 for one user and 75 tickets a month, and a Big Chain plan at $174.99 for two or more locations.'
+				note: `Our price leaves out quotes, staff shifts, and the ledger. With those three modules it is ${yearlyPlan(withExtras, 10)}. Regular prices before tax, read on December 24, 2026. RepairShopr also has a Starter plan at $74.99 for one user and 75 tickets a month, and a Big Chain plan at $174.99 for two or more locations.`
 			}
 		},
 		{
 			heading: 'Stay with RepairShopr if',
 			bullets: [
 				'Nearly all your work is device repair, and it is working for you.',
-				'You order phone parts from the suppliers it connects to.',
+				'You use one of the parts suppliers it lists.',
 				'Price decides it. It costs less.'
 			]
 		},
@@ -57,7 +62,7 @@ export default {
 			heading: 'Look at FullVue if',
 			bullets: [
 				'You also do installs, network jobs, or custom builds, and want to know what each one made.',
-				'You quote work with labor and parts, and want the quote signed online.',
+				'You want a signature on a quote. RepairShopr customers can approve an estimate online, but we did not find a signature there.',
 				'You want scheduling, time off, and accounting in the same place.',
 				'You want to deal with the people who write the software.'
 			]
@@ -73,7 +78,7 @@ export default {
 	limits: [
 		'It costs less for a pure repair shop.',
 		'Check-in is quicker: a kiosk, a website form, and labels for devices.',
-		'It sends low-stock alerts and connects to parts suppliers. We do neither.'
+		'It sends low-stock alerts and lists parts suppliers it works with. We do neither.'
 	],
 	related: [
 		{ href: '/industries/computer-repair', label: 'Computer repair', why: 'A repair from drop-off to pickup in FullVue.' },
@@ -84,7 +89,7 @@ export default {
 	faq: [
 		{
 			q: 'Is FullVue cheaper than RepairShopr?',
-			a: 'No. For a repair shop of up to 10 people, RepairShopr costs about a third less. FullVue covers more kinds of work.'
+			a: 'No. For a repair shop of up to 10 people, RepairShopr costs about a third less than our set above, and about half as much once you add quotes, shifts, and the ledger. FullVue covers more kinds of work.'
 		},
 		{
 			q: 'Does FullVue manage computers remotely?',

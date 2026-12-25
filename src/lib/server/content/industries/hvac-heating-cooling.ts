@@ -28,13 +28,13 @@ export default {
 		{
 			heading: 'Crews, trucks, and the schedule',
 			body: [
-				'Plan the week by person or by job. Approved time off shows on the same calendar. Technicians log time, parts, and readings with photos, with or without a signal, and the customer signs before they leave.'
+				'Plan the week by person or by job. If you add [Attendance](/modules/attendance), approved time off shows on the same calendar. Technicians log time, parts, notes, and photos, even with no signal. The customer signs before the crew leaves.'
 			]
 		},
 		{
 			heading: 'What each truck carries',
 			body: [
-				'Set levels for capacitors, contactors, filters, and fittings on each truck. The list shows who is low before Monday morning.'
+				'Set levels for capacitors, contactors, filters, and fittings on each truck. Check the list on Friday and see which trucks need parts before Monday.'
 			]
 		}
 	],

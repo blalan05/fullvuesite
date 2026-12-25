@@ -14,13 +14,13 @@ export default {
 		{
 			heading: 'One board per opening',
 			body: [
-				'Drag people between Applied, Screening, Interview, and Offer. Drop in a PDF or Word resume and FullVue fills in the contact details. Note where they came from, so you learn which sources lead to hires.'
+				'Drag people between Applied, Screening, Interview, and Offer. Drop in a PDF or Word (.docx) resume and FullVue fills in the contact details it finds. It cannot read a scan. Note where they came from, so you learn which sources lead to hires.'
 			]
 		},
 		{
 			heading: 'Interviews that compare like with like',
 			body: [
-				'Each interviewer rates every requirement from one to four, adds notes, and says yes or no. They do not see each other’s scores first, so the loudest opinion does not win.'
+				'Each interviewer rates every requirement from one to four, adds notes, and says yes or no. Someone who is only an interviewer sees just their own scores, so the loudest opinion does not win. The hiring manager sees them all.'
 			]
 		},
 		{
@@ -41,7 +41,8 @@ export default {
 		'It does not post to Indeed or any other job board.',
 		'The W-4 and I-9 answers are collected and signed, but you still complete the official forms. FullVue does not show the full Social Security number afterwards, so your payroll person has to ask for it.',
 		'It does not send calendar invites, run background checks, or email rejections.',
-		'It needs the [HR](/modules/hr) module, which holds your list of positions.'
+		'It needs the [HR](/modules/hr) module, which holds your list of positions.',
+		'In a trial, the hiring board starts empty. Pick HR too, then add a position and a made-up candidate to try it.'
 	],
 	related: [
 		{ href: '/modules/hr', label: 'HR', why: 'The employee record a new hire lands in.' },

@@ -21,8 +21,8 @@ export default {
 					['Counter sales', 'At checkout, as an invoice and its payment.'],
 					['Credit memos', 'When a return is taken.'],
 					['Vendor bills', 'When the bill is saved.'],
-					['Bill payments', 'When the bill is marked paid.'],
-					['Customers and vendors', 'Only when a document needs one. An exact name match is used if it is already there.']
+					['Bill payments', 'When a bill on a Purchasing pay list is marked paid. Bills paid in the Accounting module go when you press the send button.'],
+					['Customers and vendors', 'Only when a document needs one. If the same name is already in QuickBooks, FullVue uses that one.']
 				]
 			}
 		},
@@ -36,19 +36,19 @@ export default {
 			heading: 'Why it only goes one way',
 			body: [
 				'Two-way links look good in a demo. Then someone fixes a customer in one place and the other place changes it back. We send documents out and never pull anything in, so QuickBooks cannot change your jobs or your stock.',
-				'That also means a change made in QuickBooks does not come back. If your accountant corrects an invoice there, correct it in FullVue too.'
+				'That also means a change made in QuickBooks does not come back. Make corrections in FullVue, not in QuickBooks. If someone edits an invoice there, QuickBooks can refuse the next update FullVue sends for it.'
 			]
 		},
 		{
 			heading: 'If something does not go through',
 			body: [
-				'The QuickBooks page in your settings keeps a list of recent errors with the reason for each. Fix the cause, then press one button to send whatever is still waiting. Nothing is sent twice.'
+				'The QuickBooks page in your settings keeps a list of recent errors with the reason for each. Fix the cause, then press one button to send everything again. What FullVue already sent is updated, not doubled. If you typed older invoices or bills into QuickBooks by hand, talk to us before you press it, because it would add those again.'
 			]
 		},
 		{
 			heading: 'How it gets connected',
 			steps: [
-				'We switch the connection on for your workspace.',
+				'Write to us and we switch the connection on for your workspace.',
 				'You sign in to QuickBooks Online and approve it.',
 				'You choose four accounts: one for sales, one for expenses, one for deposits, and one for paying bills.',
 				'Send one invoice and check it with your accountant before you rely on it.'
@@ -63,7 +63,7 @@ export default {
 		}
 	],
 	limits: [
-		'Every invoice line goes to one sales item, and every bill to one expense account. Your accountant will see totals, not a split by type of work.',
+		'Every invoice line goes to one sales item, and every bill line to one expense account. Your accountant will see each line and its amount, but not sorted by type of work.',
 		'Sales tax goes across as a plain line, not through QuickBooks’ own sales tax tool.',
 		'An item that fails is not tried again by itself. Someone needs to look at the error list.',
 		'It is set up with our help, so it may not be connected in a free trial. [Ask us](/contact) if you want to see it first.',
