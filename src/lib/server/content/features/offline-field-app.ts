@@ -17,7 +17,7 @@ export default {
 				'**Closing out:** mark the visit complete, take close-out photos, and get the customer’s signature.',
 				'**Time clock:** clock in and out, with the time they tapped it, and ask for time off.',
 				'**Selling:** site surveys with photos, and quotes, if you have Sales.',
-				'**Vehicles:** an inspection that was opened while there was signal, if you have Assets.'
+				'**Vehicles:** an inspection that was opened while there was signal, if you have Assets and Field.'
 			]
 		},
 		{
@@ -39,7 +39,7 @@ export default {
 		'On an iPhone, waiting changes go out when FullVue is opened with signal. On Android they can also go out in the background.',
 		'Open FullVue once with signal first, so the phone has the app and the week’s work.',
 		'Until it sends, the work is only on that phone. If the phone is lost first, so is that work.',
-		'Up to 100 photos can wait at a time.',
+		'Up to 100 photos or 200 MB can wait at a time, whichever comes first.',
 		'Invoices, payments, purchasing, stock counts, the counter register, and reports need a connection.'
 	],
 	modules: [

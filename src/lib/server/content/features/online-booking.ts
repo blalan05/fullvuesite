@@ -36,14 +36,15 @@ export default {
 		'**It is a request, not a booking.** Nothing goes on your schedule until someone puts it there.',
 		'**It does not alert you.** Nobody gets an email or a text when a request comes in, so check the list during the day.',
 		'It is off until you turn it on.',
-		'**The two-hour windows need two more modules.** Company hours are set in Attendance. FullVue marks a window busy only when your crews are scheduled in Field. With Core alone, customers pick a day and you agree the time.',
+		'**The two-hour windows need [Attendance](/modules/attendance),** where company hours are set. With Core alone, customers pick a day and you agree the time.',
+		'With [Field](/modules/field) too, a window closes once two visits overlap it. One visit does not close it.',
 		'You link to it from your website. It cannot be placed inside another page.',
 		'It does not take photos, prices, or deposits.'
 	],
 	modules: [
 		{ key: 'core', why: 'The request page, the list of requests, and the jobs they turn into.' },
 		{ key: 'attendance', why: 'Your company hours, so customers can pick a two-hour window.' },
-		{ key: 'field', why: 'Crew visits, so busy windows cannot be picked.' }
+		{ key: 'field', why: 'Crew visits, so a window with two or more cannot be picked.' }
 	],
 	related: [
 		{ href: '/modules/field', label: 'Field', why: 'Put the confirmed visit on the schedule.' },

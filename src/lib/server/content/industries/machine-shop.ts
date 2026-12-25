@@ -15,7 +15,7 @@ export default {
 			steps: [
 				'**Quote it from costs.** Material, labor, and machine hours are separate lines, so the price is built up and not guessed.',
 				'**Get it signed.** Send a link. The customer signs on a phone, with no login.',
-				'**Create the job from the quote.** Its tasks, hours, and materials come with it. Print a cover sheet to travel with the parts.',
+				'**Create the job from the quote.** Its tasks, materials, and machine hours come with it. The quoted labor hours stay on the quote to compare with. Print a cover sheet to travel with the parts.',
 				'**Log the work.** People start and stop time on a task at the machine, and add the extra plate they had to cut.',
 				'**Buy the steel on the job.** Order it, receive it, and enter the bill on one purchase order.',
 				'**Bill it.** Pull the logged time and material into the invoice, adjust it, and send it.'
@@ -66,7 +66,7 @@ export default {
 		{ key: 'invoicing', why: 'Bill from the job.' },
 		{ key: 'purchasing', why: 'Steel and outside services, ordered on the job.' },
 		{ key: 'assets', why: 'An hourly rate for the laser and the mill.' },
-		{ key: 'attendance', why: 'A time clock by the door.' }
+		{ key: 'attendance', why: 'Clock in and out, and compare with job hours.' }
 	],
 	related: [
 		{ href: '/features/job-costing', label: 'Job costing', why: 'What counts, and where each number comes from.' },

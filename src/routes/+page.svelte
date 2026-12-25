@@ -47,7 +47,7 @@
 		},
 		{
 			title: 'Buy what is missing',
-			text: 'Order parts for the job, check them in when they land, and match the vendor’s bill to what came. Stock is counted on every shelf and every truck.',
+			text: 'Order parts for the job, check them in when they land, and match the vendor’s bill to what came. Stock is counted in every warehouse and on every truck.',
 			link: { href: '/modules/purchasing', label: 'More on purchasing' },
 			shot: {
 				slug: 'purchase-order',
@@ -85,7 +85,7 @@
 		},
 		{
 			name: FULL_SUITE_BUNDLE.name,
-			what: `All ${FULL_SUITE_BUNDLE.keys.length} modules on the price list. Email, texting, 3D Printing, Signage, and Fittings are quoted separately, and AI is paid for with credits.`,
+			what: `All ${FULL_SUITE_BUNDLE.keys.length} modules on the price list. Email, texting, AI, 3D Printing, Signage, and Fittings are quoted separately.`,
 			keys: FULL_SUITE_BUNDLE.keys
 		}
 	];

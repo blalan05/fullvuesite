@@ -117,7 +117,9 @@
 	function begin() {
 		if (started) return;
 		started = true;
-		track('trial_form_start', { from: location.search ? 'picked-modules' : 'plain' });
+		const query = new URLSearchParams(location.search);
+		const cameWithPicks = query.has('modules') || query.has('with');
+		track('trial_form_start', { from: cameWithPicks ? 'picked-modules' : 'plain' });
 	}
 
 	async function fail(message: string, reason: string, field: TrialField | null = null) {
@@ -166,9 +168,9 @@
 			const answer = (await response.json()) as TrialAnswer;
 			if (answer.ok) await succeed({ ...answer, email: read.trial.contactEmail, modules: names });
 			else await explain(answer);
-		} catch (error) {
-			const timedOut = error instanceof DOMException && error.name === 'TimeoutError';
-			await explain({ ok: false, reason: timedOut ? 'timeout' : 'unavailable' });
+		} catch {
+			// Too slow, the signal dropped, or the answer made no sense.
+			await explain({ ok: false, reason: 'unsure' });
 		} finally {
 			clearTimeout(slowTimer);
 			slow = false;
@@ -217,12 +219,12 @@
 					'throttled'
 				);
 			}
-			case 'timeout':
-				// It may have worked after we stopped waiting. A second try would be
-				// refused as a duplicate, so point to the inbox first.
+			case 'unsure':
+				// It may have worked without the answer reaching us. A second try would
+				// be refused as a duplicate, so point to the inbox first.
 				return fail(
-					'That took too long, and we cannot tell if it worked. Check your email in a few minutes. If nothing comes, try again.',
-					'timeout'
+					'We did not get an answer, so we cannot tell if it worked. Check your email in a few minutes. If nothing comes, try again.',
+					'unsure'
 				);
 			default:
 				return fail(

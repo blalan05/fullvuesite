@@ -61,7 +61,7 @@ export default {
 		}
 	],
 	limits: [
-		'Set your own average labor cost first. The cost sheet uses one company-wide figure, and it starts at $50 an hour. People with permission can switch to each person’s real pay rate.',
+		'Set your own average labor cost first. The cost sheet uses one company-wide figure, and it starts at $50 an hour. With the [HR](/modules/hr) module, people with permission can switch to each person’s real pay rate.',
 		'A job made from a quote starts with the quoted materials, mileage, machine hours, and extras already in its cost. Change them to what you really used. Only labor starts at zero.',
 		'The percent on the cost sheet is markup on cost, so the example above would read about 30% there, not 23%. The **Estimate vs Actual** report shows margin on what you invoiced.',
 		'Clocking in does not add hours to a job. People also log time on the job’s tasks. If you use [Attendance](/modules/attendance), FullVue compares the two so you can see the gap.',

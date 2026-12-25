@@ -26,14 +26,14 @@ export default {
 			heading: 'Warranty, paid, and callbacks',
 			bullets: [
 				'Give warranty jobs their own category, so you can see them apart from paid work.',
-				'The **Callbacks and Warranty** report lists return trips, the job each one came back on, and what they cost you.',
-				'Add [Customer Support](/modules/support), and a ticket shows the labor and parts from every job on one stubborn machine.'
+				'If you go back within 30 days, open the new job from the first one. The **Callbacks and Warranty** report then lists the return trip, the job it came back on, and what it cost you.',
+				'Add [Customer Support](/modules/support), open the return visits from one ticket, and the ticket shows the labor and parts of each.'
 			]
 		},
 		{
 			heading: 'Fill the day',
 			body: [
-				'Customers can [ask for a visit online](/features/online-booking), with a day and a two-hour window. You confirm the time and put it on the schedule.'
+				'Customers can [ask for a visit online](/features/online-booking) and pick a day. With [Attendance](/modules/attendance) they can pick a two-hour window too. You confirm the time and put it on the schedule.'
 			]
 		}
 	],
@@ -50,7 +50,7 @@ export default {
 		{ key: 'products', why: 'Each customer’s appliances.' }
 	],
 	related: [
-		{ href: '/features/inventory', label: 'Inventory', why: 'Parts by truck and by shelf.' },
+		{ href: '/features/inventory', label: 'Inventory', why: 'Parts by truck and by warehouse.' },
 		{ href: '/modules/field', label: 'Field', why: 'The schedule and the day’s record.' },
 		{ href: '/modules/counter', label: 'Counter', why: 'If you sell parts to walk-ins.' },
 		{ href: '/industries/computer-repair', label: 'Computer repair', why: 'The same work, on a bench.' },

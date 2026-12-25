@@ -31,11 +31,11 @@ const faq: Faq[] = [
 	},
 	{
 		q: 'Why do some modules have no price?',
-		a: 'We have not set one yet. Email, SMS, 3D Printing, Signage, and Fittings are quoted when you ask. AI is paid for with credits, and 1,000 a month are included.'
+		a: 'We have not set one yet. Email, SMS, AI, 3D Printing, Signage, and Fittings are quoted when you ask. Using AI also takes credits, and 1,000 a month come with the module.'
 	},
 	{
 		q: 'Can I see them all in the trial?',
-		a: 'Most of them. You pick modules when you [start a trial](/trial), and the form lists the ones you can switch on by yourself. 3D Printing, Signage, and Fittings are not on it yet. [Ask us](/contact) and we can add one to your trial.'
+		a: 'Most of them. You pick modules when you [start a trial](/trial), and the form lists the ones you can switch on by yourself. Modules without a listed price may not be on it yet. [Ask us](/contact) and we can add one to your trial.'
 	}
 ];
 

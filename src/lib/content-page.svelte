@@ -27,7 +27,7 @@
 		if (!mod) return '';
 		if (!mod.price) {
 			return mod.key === 'ai'
-				? 'Paid for with credits. 1,000 a month are included.'
+				? 'No list price yet. [Ask us](/contact) and we will quote it. Using it takes credits, and 1,000 a month are included.'
 				: 'No list price yet. [Ask us](/contact) and we will quote it.';
 		}
 		if (mod.price.perYear === 0) return 'Free with Core.';

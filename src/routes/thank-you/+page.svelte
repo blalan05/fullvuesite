@@ -10,7 +10,7 @@
 		} catch {
 			return;
 		}
-		startAnalytics();
+		startAnalytics({ atOnce: true });
 		track('generate_lead', { form: 'contact' });
 	});
 </script>

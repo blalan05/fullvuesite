@@ -85,13 +85,16 @@ export function readTrial(
 	return wrong ? { ok: false, field: wrong[0] } : { ok: true, trial };
 }
 
-/** Why a trial was not created. `field` comes with 'field', `retryAfter` with 'throttled'. */
+/**
+ * Why a trial was not created. `field` comes with 'field', `retryAfter` with
+ * 'throttled'. With 'unsure' it may have been created: no clear answer came back.
+ */
 export type TrialRefusal =
 	| 'field'
 	| 'modules'
 	| 'exists'
 	| 'throttled'
-	| 'timeout'
+	| 'unsure'
 	| 'unavailable';
 
 export interface TrialCreated {

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import '../app.css';
+	import '../app.scss';
 	import { afterNavigate } from '$app/navigation';
 	import { page } from '$app/state';
 	import { startAnalytics, trackPageView } from '#lib/analytics.ts';

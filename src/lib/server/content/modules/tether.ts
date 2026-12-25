@@ -22,7 +22,7 @@ export default {
 		{
 			heading: 'Tie the talk to the work',
 			body: [
-				'Type #job/ and the job number and it becomes a link. #quote/, #po/, and #invoice/ work the same way. Or turn the message into a job, a quote, a to-do, or a note on a job.'
+				'Type #job/ and the job number, such as #job/TM001, and it becomes a link. #quote/ and #po/ work the same way. Or turn the message into a job, a quote, a to-do, or a note on a job.'
 			]
 		},
 		{

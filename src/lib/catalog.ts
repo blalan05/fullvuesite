@@ -185,7 +185,7 @@ export const MODULE_GROUPS: ModuleGroup[] = [
 				'Hiring',
 				150,
 				0.05,
-				'Job openings, candidates, interviews, and offers signed by link.'
+				'Job openings, candidates, interviews, and offers signed by link. Needs Human Resources.'
 			)
 		]
 	},
@@ -200,7 +200,7 @@ export const MODULE_GROUPS: ModuleGroup[] = [
 				0.05,
 				'One list of the equipment, vehicles, devices, and software you own.'
 			),
-			sold('rentals', 'Rentals', 150, 0.04, 'Equipment reservations, checkout, and returns.'),
+			sold('rentals', 'Rentals', 150, 0.04, 'Equipment reservations, checkout, and returns. Needs Assets.'),
 			sold('sds', 'SDS', 50, 0.1, 'A searchable library of safety data sheets.')
 		]
 	},
@@ -228,7 +228,7 @@ export const MODULE_GROUPS: ModuleGroup[] = [
 			byQuote(
 				'ai',
 				'AI',
-				'Paid by credits',
+				'Ask us, plus credits',
 				'Ask FullVue about money, stock, and orders, and scan vendor bills.'
 			)
 		]

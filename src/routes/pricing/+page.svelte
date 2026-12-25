@@ -51,17 +51,20 @@
 	let ready = $state(false);
 
 	// The page is built ahead of time, so the address is only known in the browser.
-	afterNavigate(({ shallow }) => {
-		// Our own address changes below. Coming Back to one also counts as shallow,
-		// but then this page has just opened and has nothing picked yet.
-		if (shallow && ready) return;
+	afterNavigate(({ shallow, type }) => {
+		// Our own address changes, below.
+		if (shallow && type === 'goto') return;
 		const query = new URLSearchParams(location.search);
-		const wanted = modulesInQuery(location.search);
-		const listed = wanted.filter((key) => moduleByKey(key).price && key !== 'core');
-		picked = ['core', ...listed];
-		unpriced = wanted.filter((key) => !moduleByKey(key).price);
-		employees = Number(query.get('team')) || BASE_EMPLOYEES;
-		billing = query.get('pay') === 'monthly' ? 'monthly' : 'annual';
+		// On a slow connection people start before the scripts arrive. Keep what
+		// they did, unless the address says otherwise.
+		const says = (name: string) => ready || query.has(name);
+		if (says('modules')) {
+			const wanted = modulesInQuery(location.search);
+			picked = ['core', ...wanted.filter((key) => moduleByKey(key).price && key !== 'core')];
+			unpriced = wanted.filter((key) => !moduleByKey(key).price);
+		}
+		if (says('team')) employees = Number(query.get('team')) || BASE_EMPLOYEES;
+		if (says('pay')) billing = query.get('pay') === 'monthly' ? 'monthly' : 'annual';
 		ready = true;
 	});
 
@@ -69,6 +72,9 @@
 	const tooBig = $derived(team !== null && team > MAX_EMPLOYEES);
 	const priced = $derived(team !== null && !tooBig ? team : null);
 	const band = $derived(employeeBand(priced ?? BASE_EMPLOYEES));
+	const teamForReport = $derived(
+		tooBig ? `over ${MAX_EMPLOYEES}` : priced === null ? 'empty' : String(band)
+	);
 
 	const year = $derived(annualPrice(picked, band));
 	const month = $derived(
@@ -77,7 +83,6 @@
 
 	const sameSet = (keys: ModuleKey[]) =>
 		keys.length === picked.length && keys.every((key) => picked.includes(key));
-
 
 	/** What this module adds, at the chosen team size and way of paying. */
 	const priceNow = (mod: CatalogModule) => {
@@ -160,7 +165,7 @@
 						inputmode="numeric"
 						min="1"
 						bind:value={employees}
-						onchange={() => track('pricing_change', { change: 'employees', value: String(band) })}
+						onchange={() => track('pricing_change', { change: 'employees', value: teamForReport })}
 						aria-describedby="employees-hint"
 					/>
 					<p id="employees-hint" class="hint">
@@ -277,9 +282,9 @@
 						<span>{mod.summary}</span>
 					</div>
 					<span class="cost">
-						{#if mod.key === 'ai'}{mod.priceNote}{:else}<a href="/contact"
-								>Ask us<span class="fv-sr-only"> for a price for {mod.name}</span></a
-							>{/if}
+						<a href="/contact"
+							>Ask us<span class="fv-sr-only"> for a price for {mod.name}</span></a
+						>{#if mod.key === 'ai'}, plus credits{/if}
 					</span>
 				</li>
 			{/each}

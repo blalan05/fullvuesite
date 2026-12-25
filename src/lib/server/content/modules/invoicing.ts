@@ -8,7 +8,7 @@ export default {
 	metaDescription:
 		'Turn logged time and materials into an invoice, email it with a payment link, and see who still owes you. Works on the same job record your crew uses.',
 	h1: 'Invoicing software that starts from the work, not a blank page',
-	lead: 'The hours, parts, and mileage are already on the job. Pull them into an invoice, email it with a payment link, and see who still owes you.',
+	lead: 'The hours and parts are already on the job. Pull them into an invoice, email it with a payment link, and see who still owes you.',
 	heroShot: { slug: 'invoicing', alt: 'The FullVue invoices page with totals by how late they are' },
 	sections: [
 		{
@@ -21,7 +21,7 @@ export default {
 		{
 			heading: 'Bill in stages',
 			body: [
-				'With the [Sales](/modules/sales) module, bill a deposit, a percentage, or the balance from the payment schedule on the quote. The last invoice takes off what was billed before.'
+				'With the [Sales](/modules/sales) module, bill a deposit, a percentage, or the balance from the payment schedule on the quote. The last invoice takes off the earlier payments on that schedule. If you billed a different amount, change that line before you send it.'
 			]
 		},
 		{
@@ -38,7 +38,7 @@ export default {
 		}
 	],
 	limits: [
-		'Every invoice belongs to a job.',
+		'Every invoice you write here belongs to a job. Only rental invoices do not need one.',
 		'It does not chase late payers with reminders, and it does not add late fees.',
 		'Card payments need an approved FoundTech Payments account first. Stripe and Square are not supported.',
 		'Repeating invoices and customer statements are in the [Accounting](/modules/accounting) module.'

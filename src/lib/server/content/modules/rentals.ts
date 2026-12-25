@@ -34,7 +34,7 @@ export default {
 		{
 			heading: 'What about cranes and lifting equipment?',
 			body: [
-				'Crane and rigging companies can use Rentals to keep a crane, a lift, or rigging gear from being booked twice, and [Assets](/modules/assets) to keep inspections and service dates with each machine. FullVue does not make lift plans, track operator tickets, or dispatch cranes.'
+				'Crane and rigging companies can use Rentals to keep a crane, a lift, or rigging gear from being booked twice, and [Assets](/modules/assets) to keep inspection papers and service dates with each machine. The walk-around inspection form also needs [Field](/modules/field). FullVue does not make lift plans, track operator tickets, or dispatch cranes.'
 			]
 		}
 	],

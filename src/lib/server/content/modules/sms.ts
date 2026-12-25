@@ -14,7 +14,7 @@ export default {
 		{
 			heading: 'Your own wording, ready to send',
 			body: [
-				'The office writes the messages once, such as “on the way.” On a tablet or a computer they show as buttons on the job, and sending one can start the technician’s travel time. On a phone, the technician opens “Message customer” and picks one from the list.'
+				'The office writes the messages once, such as “on the way.” On a tablet or a computer they show as buttons on the job, and sending one can start the technician’s travel time. On a phone, the technician opens “Message customer” and picks one from the list. An admin has to allow that first, because the standard technician role can only use the buttons.'
 			]
 		},
 		{

@@ -81,7 +81,7 @@ export default {
 				'**Getting your lists in.** Customers, vendors, parts, and employees load from spreadsheets. You match the columns on screen. Cleaning up the spreadsheets first takes longer than loading them.',
 				'**Agreeing on how you work.** Decide which steps a job goes through and who may see prices.',
 				'**A few weeks of habits.** Pick one crew or one kind of job and start there.',
-				'**Card fees**, if you take cards. Your card processor charges those, not the software price.'
+				'**Card fees**, if you take cards. Online payments run on FoundTech Payments, our card service, which charges a fee on each one.'
 			]
 		},
 		{

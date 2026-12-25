@@ -42,7 +42,7 @@ export default {
 		{
 			heading: 'What it costs',
 			body: [
-				'You pay with credits. One credit is one cent, and 1,000 credits a month are included. Answers that fail are free.'
+				'The module has no list price yet, so [ask us](/contact). Using it takes credits. One credit is one cent, and 1,000 credits a month are included. If an answer fails, you do not pay for the question, only for what it had already looked up.'
 			],
 			table: {
 				caption: 'Typical costs',
@@ -61,9 +61,9 @@ export default {
 	],
 	limits: [
 		'**It cannot look up jobs, quotes, schedules, or hours yet.** You can open the job list and ask about the rows on screen.',
-		'It answers from the modules you have. Most money questions, and what your stock is worth, need [Accounting](/modules/accounting). Low stock needs [Products](/modules/products), and open orders need [Purchasing](/modules/purchasing).',
+		'It answers from the modules you have. Most money questions, and what your stock is worth, need [Accounting](/modules/accounting). Low stock needs [Products](/modules/products), and open orders and scanning bills need [Purchasing](/modules/purchasing).',
 		'One part of it can write to customers by itself: the after-hours text assistant. It is off until you turn it on, and it needs the [SMS](/modules/sms) module.',
-		'It can be wrong. Every answer shows its source, so check before you act on it.',
+		'It can be wrong. Answers from your records show their source, so check before you act on them.',
 		'The question and the data needed to answer it are sent to our AI providers. You can turn it off for the company, for one feature, or for one person.',
 		'Attendance, HR, and hiring records are left out unless an administrator includes them.'
 	],
@@ -88,7 +88,7 @@ export default {
 		},
 		{
 			q: 'Is it always right?',
-			a: 'No. Every answer names its source so you can check it.'
+			a: 'No. Answers from your records name their source, so you can check them.'
 		},
 		{
 			q: 'Can I turn it off?',

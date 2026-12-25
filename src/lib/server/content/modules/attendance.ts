@@ -56,7 +56,7 @@ export default {
 		{ href: '/modules/hiring', label: 'Hiring', why: 'From applicant to employee without retyping.' },
 		{ href: '/modules/field', label: 'Field', why: 'Schedule the work itself, not only the people.' },
 		{ href: '/features/job-costing', label: 'Job costing', why: 'Why hours on a job and hours at work are two things.' },
-		{ href: '/industries/machine-shop', label: 'Machine and fab shops', why: 'One tablet by the door, and time on each job.' }
+		{ href: '/industries/machine-shop', label: 'Machine and fab shops', why: 'Punched hours beside the time on each job.' }
 	],
 	faq: [
 		{

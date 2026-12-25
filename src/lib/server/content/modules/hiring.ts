@@ -41,7 +41,7 @@ export default {
 		'It does not post to Indeed or any other job board.',
 		'The W-4 and I-9 answers are collected and signed, but you still complete the official forms. FullVue does not show the full Social Security number afterwards, so your payroll person has to ask for it.',
 		'It does not send calendar invites, run background checks, or email rejections.',
-		'It needs the [HR](/modules/hr) module, which holds your list of positions.',
+		'It needs the [HR](/modules/hr) module, which holds your list of positions. The onboarding checklist needs [To-Dos](/modules/to-dos), which is free.',
 		'In a trial, the hiring board starts empty. Pick HR too, then add a position and a made-up candidate to try it.'
 	],
 	related: [

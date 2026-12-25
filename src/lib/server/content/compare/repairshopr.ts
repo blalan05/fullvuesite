@@ -84,7 +84,7 @@ export default {
 		{ href: '/industries/computer-repair', label: 'Computer repair', why: 'A repair from drop-off to pickup in FullVue.' },
 		{ href: '/modules/counter', label: 'Counter', why: 'What the register does and does not do.' },
 		{ href: '/modules/support', label: 'Customer Support', why: 'How tickets work.' },
-		{ href: '/features/inventory', label: 'Inventory', why: 'Serial numbers, shelves, and trucks.' }
+		{ href: '/features/inventory', label: 'Inventory', why: 'Serial numbers, warehouses, and trucks.' }
 	],
 	faq: [
 		{

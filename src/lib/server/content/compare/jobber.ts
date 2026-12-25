@@ -26,7 +26,7 @@ export default {
 					['Phone apps', 'Runs in the browser. No iPhone app', 'iPhone and Android'],
 					['Customers book online', 'They [ask for a day and a window](/features/online-booking)', 'They book a time'],
 					['Two-way texting', '[An add-on we quote](/modules/sms)', 'On the Grow and Plus plans'],
-					['Stock on trucks and shelves', '[Yes, in Core](/features/inventory)', 'Through partner apps'],
+					['Stock by truck and warehouse', '[Yes, in Core](/features/inventory)', 'Through partner apps'],
 					['Purchase orders and vendor bills', '[Yes](/modules/purchasing)', 'Through partner apps'],
 					['Counter register', '[Yes](/modules/counter), but it does not charge cards', 'We did not find one. It takes cards by phone and card reader'],
 					['Renting out equipment', '[Yes](/modules/rentals)', 'We did not find it'],
@@ -52,7 +52,7 @@ export default {
 					['10', yearlyPlan(set, 10), '$229', '$299'],
 					['15', yearlyPlan(set, 15), '$299', '$399']
 				],
-				note: `Regular prices before tax, read on December 24, 2026. First-year offers are left out, and paying by the month costs more with both. The two do not include the same things. Ours has purchasing and stock. Theirs has booking, routes, and a time clock. Our time clock, counter register, rentals, and ledger are extra modules. With the time clock, FullVue is ${yearlyPlan(withClock, 10)} for 10 people and ${yearlyPlan(withClock, 15)} for 15.`
+				note: `Regular prices before tax, read on December 24, 2026. First-year offers are left out, and paying by the month costs more with both. The two do not include the same things. Ours has purchasing and stock. Theirs has booking, routes, and a time clock. Our time clock, counter register, rentals, machine hours, and ledger are extra modules. With the time clock, FullVue is ${yearlyPlan(withClock, 10)} for 10 people and ${yearlyPlan(withClock, 15)} for 15.`
 			}
 		},
 		{

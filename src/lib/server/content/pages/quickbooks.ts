@@ -50,7 +50,7 @@ export default {
 			steps: [
 				'Write to us and we switch the connection on for your workspace.',
 				'You sign in to QuickBooks Online and approve it.',
-				'You choose four accounts: one for sales, one for expenses, one for deposits, and one for paying bills.',
+				'You choose one sales item for invoices, and three accounts: one for expenses, one for deposits, and one for paying bills.',
 				'Send one invoice and check it with your accountant before you rely on it.'
 			]
 		},
@@ -88,7 +88,7 @@ export default {
 		},
 		{
 			q: 'Is there an extra charge for it?',
-			a: 'It is not on the price list as a module. You need [Invoicing](/modules/invoicing) for invoices and [Purchasing](/modules/purchasing) for bills.'
+			a: 'It is not on the price list as a module. You need [Invoicing](/modules/invoicing) for invoices, and [Purchasing](/modules/purchasing) or [Accounting](/modules/accounting) for bills.'
 		},
 		{
 			q: 'Do I need the Accounting module as well?',

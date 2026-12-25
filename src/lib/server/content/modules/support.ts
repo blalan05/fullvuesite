@@ -40,12 +40,13 @@ export default {
 		'Tickets do not email the customer, and customer emails do not become tickets.',
 		'No alert goes out when a ticket runs late. You see the label.',
 		'Due times count nights and weekends.',
+		'Naming the exact unit on a ticket needs the [Products](/modules/products) module.',
 		'There is no live chat, help center, or customer rating.'
 	],
 	related: [
 		{ href: '/modules/products', label: 'Products', why: 'The unit each ticket is about.' },
 		{ href: '/modules/sms', label: 'SMS', why: 'Text the customer from the job.' },
-		{ href: '/modules/email', label: 'Email', why: 'Keep their emails with the record.' },
+		{ href: '/modules/email', label: 'Email', why: 'Keep their emails with the job, quote, or invoice.' },
 		{ href: '/industries/computer-repair', label: 'Computer repair', why: 'How tickets fit a repair bench.' },
 		{ href: '/industries/manufacturing', label: 'Small manufacturers', why: 'Support what you build.' }
 	],

@@ -36,7 +36,7 @@ export default {
 		{
 			heading: 'Keep the customer posted',
 			body: [
-				'Write your own messages once, such as “technician on the way.” The crew picks one, checks it, and sends it by email, or by text with the [SMS](/modules/sms) module. After the work, FullVue can ask for a Google review.'
+				'Write your own messages once, such as “technician on the way.” The crew picks one, checks it, and sends it by email, or by text with the [SMS](/modules/sms) module. On a phone, an admin has to allow it first. After the work, FullVue can ask for a Google review.'
 			]
 		}
 	],

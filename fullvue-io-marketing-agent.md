@@ -91,4 +91,4 @@ Every product picture comes from the sample company on a developer's own compute
 
 The price calculator keeps its picks in the address, such as `/pricing?modules=core,sales&team=15&pay=monthly`, so a price can be sent to someone as a link. `/trial?modules=…` opens the form with exactly that set, and `/trial?with=…` adds to the usual one.
 
-`generate_lead` is the event to mark as a key event.
+`generate_lead` is the event to mark as a key event. In Google Analytics, keep "Page changes based on browser history events" off (Data streams, Enhanced measurement, Page views). The site sends its own page views, so that setting would count them twice.

@@ -48,6 +48,7 @@ export default {
 		'**No payroll and no tax filing.** It tracks sales tax and prepares 1099 forms, but it does not file them.',
 		'It does not move money. Checks are printed; bank payments are made at your bank.',
 		'The books are on an accrual basis. Cash-basis profit shows as one total, not account by account.',
+		'To write, review, or send customer invoices you also need [Invoicing](/modules/invoicing). Vendor bills can be entered here.',
 		'The value of your stock does not post to the ledger until we set that up with you.'
 	],
 	related: [
@@ -68,7 +69,7 @@ export default {
 		},
 		{
 			q: 'Can my accountant get in?',
-			a: 'Yes. Invite them with full or read-only access.'
+			a: 'Yes. Add them as a user with their email first, then invite them with full or read-only access.'
 		},
 		{
 			q: 'Can I bring my books over?',

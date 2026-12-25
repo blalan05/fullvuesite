@@ -6,10 +6,20 @@ import { FOUNDTECH_DASH_API_KEY, FOUNDTECH_DASH_URL } from '$app/env/private';
  * .env.example.
  */
 export class ConsoleError extends Error {
-	constructor(readonly reason: 'not-configured' | 'timeout' | 'unreachable') {
+	/** With 'timeout' and 'dropped' the Console may still have done what was asked. */
+	constructor(readonly reason: 'not-configured' | 'timeout' | 'unreachable' | 'dropped') {
 		super(reason);
 	}
 }
+
+/** The call never got as far as the Console. */
+const neverSent = (error: unknown): boolean =>
+	error instanceof Error &&
+	(/^(ECONNREFUSED|ENOTFOUND|EAI_AGAIN|UND_ERR_CONNECT_TIMEOUT)$/.test(
+		String((error as { code?: unknown }).code)
+	) ||
+		neverSent(error.cause) ||
+		(error instanceof AggregateError && error.errors.some(neverSent)));
 
 const isTimeout = (error: unknown): boolean =>
 	error instanceof Error && (error.name === 'TimeoutError' || isTimeout(error.cause));
@@ -27,6 +37,7 @@ export async function callConsole(
 			signal: AbortSignal.timeout(timeout)
 		});
 	} catch (error) {
-		throw new ConsoleError(isTimeout(error) ? 'timeout' : 'unreachable');
+		if (neverSent(error)) throw new ConsoleError('unreachable');
+		throw new ConsoleError(isTimeout(error) ? 'timeout' : 'dropped');
 	}
 }

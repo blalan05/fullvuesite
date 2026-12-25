@@ -5,7 +5,7 @@ export default {
 	crumb: 'Cabinet shops',
 	metaTitle: 'Cabinet Shop Management Software | FullVue',
 	metaDescription:
-		'The business side of a cabinet shop: quotes, sheet goods and hardware, shop hours, install dates, and what each kitchen cost. Works with any design tool.',
+		'The business side of a cabinet shop: quotes, sheet goods and hardware, shop hours, install dates, and each kitchen’s cost. Keep the design program you have.',
 	h1: 'Cabinet shop software for everything after the drawing',
 	lead: 'You already have a design program. What it does not tell you is whether the last kitchen made money. FullVue handles the quote, the sheet goods, the shop hours, the finish, and the install.',
 	heroShot: { slug: 'job', alt: 'A FullVue job split into sales, manufacturing, and welding, with tasks and notes' },
@@ -49,7 +49,7 @@ export default {
 	],
 	limits: [
 		'It does not design cabinets, make cut lists, or run a CNC. Keep your design program.',
-		'Nothing imports from design programs. You enter the materials or load them from a spreadsheet.',
+		'Nothing imports from design programs. Your parts list and prices can come from a spreadsheet, but you enter each kitchen’s materials yourself, or add them from a kit.',
 		'It does not track offcuts.',
 		'Kits are one level deep.'
 	],
@@ -69,7 +69,7 @@ export default {
 	faq: [
 		{
 			q: 'Does it work with my design program?',
-			a: 'It works beside it. FullVue does not read files from design programs, so you enter the materials or load them from a spreadsheet.'
+			a: 'It works beside it. FullVue does not read files from design programs, so you enter each kitchen’s materials yourself, or add them from a kit.'
 		},
 		{
 			q: 'Can I see what the finish work costs me?',

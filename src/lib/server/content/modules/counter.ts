@@ -47,7 +47,7 @@ export default {
 	limits: [
 		'**It does not charge cards.** Run the card on your own terminal and record the payment. For invoices, customers can [pay by card online](/features/card-payments).',
 		'Your barcode scanner works if it types like a keyboard. The code has to match the part number or the maker’s part number in FullVue.',
-		'**You also need the [Invoicing](/modules/invoicing) module** to print or email a receipt and to open a sale as an invoice. Receipts print as the invoice, through your computer. A receipt-printer layout is not finished.',
+		'**You also need the Invoicing module** to print or email a receipt and to open a sale as an invoice. See [Invoicing](/modules/invoicing). Receipts print as the invoice, through your computer. A receipt-printer layout is not finished.',
 		'Each sale is new. The register cannot open a job that is already under way and ring it up.',
 		'A return makes a credit, but FullVue does not record the cash you hand back. Note refunds when you count the drawer.',
 		'It needs an internet connection. There is no offline selling.',
@@ -67,7 +67,7 @@ export default {
 		},
 		{
 			q: 'Does stock go down when I sell?',
-			a: 'Yes, from the location that register sells from. If the count was wrong, the sale still goes through and the shortage is flagged for the office.'
+			a: 'Yes, from the location that register sells from. If the count was wrong, the sale still goes through and the shortage is flagged for the office. A part tracked by serial number has to be in stock.'
 		},
 		{
 			q: 'Can I sell gift cards?',
@@ -75,7 +75,7 @@ export default {
 		},
 		{
 			q: 'How do I close out at night?',
-			a: 'Run the close-out report: sales, tax, returns, and money taken for each cashier that day.'
+			a: 'A manager runs the close-out report: sales, tax, returns, and money taken for each cashier that day.'
 		}
 	]
 } satisfies ModuleContent;

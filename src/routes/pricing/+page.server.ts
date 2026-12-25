@@ -15,7 +15,7 @@ const faq: Faq[] = [
 	},
 	{
 		q: 'Are there other charges?',
-		a: 'Three that depend on use. Asking the AI uses credits: 1,000 a month are included, and a pack of 2,500 is $25. Texting is quoted when you ask. If you take cards, your card processor charges its own fees. Prices are before sales tax, which is added where the law requires it.'
+		a: 'Three that depend on use. Asking the AI uses credits: 1,000 a month come with the module, and a pack of 2,500 is $25. Texting is quoted when you ask. Card payments online run on FoundTech Payments, our card service, which charges a fee on each one. Ask us for the rate. Prices are before sales tax, which is added where the law requires it.'
 	},
 	{
 		q: 'Is moving my data included?',

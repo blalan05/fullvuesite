@@ -79,7 +79,7 @@ html[data-theme='dark'] {
   --fv-page-glow-2: rgba(120, 90, 180, 0.07);
 }
 
-html[data-theme='light'] {
+@mixin light {
   --fv-bg-page: #f0f3f7;
   --fv-bg-elevated: #ffffff;
   --fv-bg-card: #ffffff;
@@ -105,6 +105,17 @@ html[data-theme='light'] {
   --fv-card-shadow: 0 16px 40px rgba(30, 45, 70, 0.1);
   --fv-page-glow-1: rgba(65, 106, 152, 0.1);
   --fv-page-glow-2: rgba(120, 90, 180, 0.04);
+}
+
+html[data-theme='light'] {
+  @include light;
+}
+
+/* Scripts are off, so nothing picked a theme. The pictures follow the device too. */
+@media (prefers-color-scheme: light) {
+  html:not([data-theme]) {
+    @include light;
+  }
 }
 
 *,

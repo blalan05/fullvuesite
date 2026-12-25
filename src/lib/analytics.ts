@@ -64,8 +64,11 @@ function gtag(...args: unknown[]) {
 
 let started = false;
 
-/** Loads Google Analytics once the page has settled, so it never delays a visitor. */
-export function startAnalytics() {
+/**
+ * Loads Google Analytics once the page has settled, so it never delays a visitor.
+ * With `atOnce` it does not wait, for a page people may close right away.
+ */
+export function startAnalytics({ atOnce = false } = {}) {
 	if (started || !isLiveSite()) return;
 	started = true;
 	gtag('js', new Date());
@@ -77,7 +80,8 @@ export function startAnalytics() {
 		script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
 		document.head.append(script);
 	};
-	if (document.readyState === 'complete') setTimeout(load, 1500);
+	if (atOnce) load();
+	else if (document.readyState === 'complete') setTimeout(load, 1500);
 	else window.addEventListener('load', () => setTimeout(load, 1500), { once: true });
 }
 

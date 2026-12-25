@@ -58,7 +58,7 @@ export default {
 					['8', yearlyPlan(set, 8), monthlyPlan(set, 8), '$299', '$599'],
 					['10', yearlyPlan(set, 10), monthlyPlan(set, 10), '$369', '$799']
 				],
-				note: `FullVue is Core, Field, Sales, Invoicing, and Purchasing. Customer equipment records, the counter register, rentals, and the ledger are extra modules, and all of them bring it to ${yearlyPlan(withExtras, 10)} for 10 people, paid yearly. Housecall Pro is the lowest plan that covers the team: Basic for 1, Essentials for 5, and MAX after that on the standard plans; Basic, then Essentials with extra users, in the trade package. Regular prices before tax, read on December 24, 2026. Special offers are left out.`
+				note: `FullVue is Core, Field, Sales, Invoicing, and Purchasing. Customer equipment records, the counter register, rentals with the Assets module they need, and the ledger are extra modules, and all of them bring it to ${yearlyPlan(withExtras, 10)} for 10 people, paid yearly. Housecall Pro is the lowest plan that covers the team: Basic for 1, Essentials for 5, and MAX after that on the standard plans; Basic, then Essentials with extra users, in the trade package. Regular prices before tax, read on December 24, 2026. Special offers are left out.`
 			}
 		},
 		{

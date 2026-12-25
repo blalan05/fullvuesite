@@ -39,7 +39,7 @@
 		<h2>What is different about FullVue</h2>
 		<ul>
 			<li>
-				<strong>Stock and buying are built in.</strong> Parts sit on a shelf or a truck, go out on a
+				<strong>Stock and buying are built in.</strong> Parts sit in a warehouse or on a truck, go out on a
 				job, and show up on the bill. See <a href="/features/inventory">inventory</a>.
 			</li>
 			<li>
@@ -52,7 +52,7 @@
 				<a href="/integrations/quickbooks">QuickBooks Online</a>.
 			</li>
 			<li>
-				<strong>It is weaker at repeat visits and routes.</strong> If that is most of your week, one of
+				<strong>It has no repeat visits and no route planning.</strong> If that is most of your week, one of
 				the others will suit you better.
 			</li>
 		</ul>

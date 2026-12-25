@@ -52,14 +52,14 @@ export default {
 	limits: [
 		'Quotes, invoices, and the crew schedule are separate modules: [Sales](/modules/sales), [Invoicing](/modules/invoicing), and [Field](/modules/field).',
 		'Jobs do not repeat by themselves. If most of your work is the same stop every week, FullVue is not the best fit.',
-		'Old jobs, quotes, and invoices cannot be imported. Customers, vendors, parts, and stock counts can.',
+		'Old jobs, quotes, and paid invoices cannot be imported. Customers, vendors, parts, and stock counts can, and open invoices can if you have [Accounting](/modules/accounting).',
 		'You can filter and save report views, but not design your own report.',
 		'There is no two-step sign-in or single sign-on yet.'
 	],
 	video: { id: 'S18ptA8cySc', title: 'Jobs and core workflows in FullVue' },
 	related: [
 		{ href: '/features/job-costing', label: 'Job costing', why: 'What goes into the cost, with a worked example.' },
-		{ href: '/features/inventory', label: 'Inventory', why: 'Trucks, shelves, serial numbers, and lots.' },
+		{ href: '/features/inventory', label: 'Inventory', why: 'Trucks, warehouses, serial numbers, and lots.' },
 		{ href: '/modules/field', label: 'Field', why: 'Schedules, daily records, and closeout.' },
 		{ href: '/modules/sales', label: 'Sales', why: 'Quotes your customers sign online.' },
 		{ href: '/modules/invoicing', label: 'Invoicing', why: 'Bill from the time and parts on the job.' },

@@ -14,7 +14,7 @@ export default {
 		{
 			heading: 'Block time for real work',
 			body: [
-				'Click an empty slot and give it a title. Tie the block to a job, a task, a quote, or a to-do, and open it from there when the time comes.'
+				'Click an empty slot and give it a title. Tie the block to a job, a task, a quote, or a to-do. Jobs and to-dos open from the block with one click.'
 			]
 		},
 		{

@@ -74,10 +74,11 @@ export const POST: RequestHandler = async ({ request, getClientAddress }) => {
 			}
 		});
 	} catch (error) {
-		const reason = error instanceof ConsoleError ? error.reason : 'unreachable';
+		const reason = error instanceof ConsoleError ? error.reason : 'dropped';
 		// Visitors get a general message. This line is for whoever reads the log.
 		console.error(`[start-trial] no answer from the Console: ${reason}`);
-		return reason === 'timeout' ? refuse(504, 'timeout') : refuse(503, 'unavailable');
+		const maybeCreated = reason === 'timeout' || reason === 'dropped';
+		return maybeCreated ? refuse(504, 'unsure') : refuse(503, 'unavailable');
 	}
 
 	const reply: ConsoleReply = (await response.json().catch(() => null)) ?? {};
@@ -93,6 +94,10 @@ export const POST: RequestHandler = async ({ request, getClientAddress }) => {
 			provisioning: text(reply.provisioning),
 			emailQueued: reply.emailQueued === true
 		});
+	}
+	if (response.status === 201) {
+		console.error('[start-trial] the Console created a trial but its answer had no address');
+		return refuse(502, 'unsure');
 	}
 	if (response.status === 429) {
 		const seconds = Number(response.headers.get('retry-after'));

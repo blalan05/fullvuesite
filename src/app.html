@@ -31,6 +31,40 @@
 				});
 			})();
 		</script>
+		<noscript>
+			<style>
+				/* Without scripts the menu button cannot work, so show the links. */
+				@media (max-width: 1019px) {
+					.site-header {
+						position: static !important;
+					}
+					.bar {
+						flex-wrap: wrap;
+						height: auto !important;
+					}
+					#site-menu {
+						position: static !important;
+						order: 2;
+						visibility: visible !important;
+						opacity: 1 !important;
+						box-shadow: none !important;
+					}
+					#site-menu ul {
+						display: flex;
+						flex-wrap: wrap;
+						padding: 0 !important;
+						column-gap: 1rem;
+					}
+					#site-menu a {
+						padding: 0.5rem 0 !important;
+						border: 0 !important;
+					}
+					.menu-button {
+						display: none !important;
+					}
+				}
+			</style>
+		</noscript>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">

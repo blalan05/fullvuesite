@@ -54,7 +54,7 @@ export default {
 	],
 	related: [
 		{ href: '/modules/assets', label: 'Assets', why: 'One list of everything you own.' },
-		{ href: '/modules/rentals', label: 'Rentals', why: 'Bookings that cannot collide.' },
+		{ href: '/modules/rentals', label: 'Rentals', why: 'Dates are checked before you book.' },
 		{ href: '/modules/sales', label: 'Sales', why: 'Quotes and signatures.' },
 		{ href: '/modules/attendance', label: 'Attendance', why: 'Hours for staff, ready for payroll.' }
 	],

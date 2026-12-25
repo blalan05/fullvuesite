@@ -33,7 +33,7 @@ export default {
 		},
 		{
 			heading: 'Reports on the whole team',
-			body: ['Headcount and tenure, absences, reviews and write-ups, and who has access to what.']
+			body: ['Headcount and tenure, reviews and write-ups, and who has access to what. Absences too, with [Attendance](/modules/attendance).']
 		}
 	],
 	limits: [
