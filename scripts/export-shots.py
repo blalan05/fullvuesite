@@ -21,7 +21,7 @@ OUT = ROOT / "static" / "shots"
 
 # Full size, then the narrower copies.
 SIZES = {
-    "desktop": ((1920, 1200), (1120, 640)),
+    "desktop": ((1920, 1200), (1120, 800, 640)),
     "phone": ((780, 1560), (390,)),
 }
 QUALITY = 82

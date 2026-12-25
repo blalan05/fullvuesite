@@ -19,7 +19,7 @@ export const SHOT_SIZES: Record<ShotDevice, ShotSize> = {
 	desktop: {
 		width: 1920,
 		height: 1200,
-		smaller: [640, 1120],
+		smaller: [640, 800, 1120],
 		sizes: '(min-width: 1120px) 1072px, 92vw'
 	},
 	phone: { width: 780, height: 1560, smaller: [390], sizes: '260px' }

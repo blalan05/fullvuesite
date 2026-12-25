@@ -48,6 +48,6 @@
 		class={className}
 		loading={priority ? 'eager' : 'lazy'}
 		fetchpriority={priority ? 'high' : undefined}
-		decoding="async"
+		decoding={priority ? 'sync' : 'async'}
 	/>
 </picture>

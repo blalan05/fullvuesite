@@ -47,11 +47,16 @@ It is not for companies whose work is mostly repeat visits on a route. FullVue h
 - The price is for the company and depends on how many employees it has, not on logins. 10 or fewer pay the same. Above that it goes up in steps of 5, to 50. Above 50 people ask us.
 - Email, SMS, 3D Printing, Signage and Fittings have no list price yet. The site says "Ask us" and leaves them out of the total. AI is paid for with credits.
 - Paying every month costs 12.5% more over a year.
+- When a page names a price for a set of modules, count every module the page's story needs. Machine hours need Assets. A register needs Counter and Invoicing. The comparison pages work their prices out from the price list, so do not type them in.
 
 **The trial**
 - 14 days, no card, and it never becomes a paid plan by itself. After that it is read-only, and it is kept for 30 days.
 - It opens as a made-up trailer shop. The sample records cannot be cleared all at once.
 - The customer cannot switch modules on. We do it when they ask.
+
+**Leaving**
+- An admin can download the main records at any time. Hiring, pay history, and serial and lot lists are not in that download.
+- After a paid plan ends, people ask us for their data within 30 days. The agreement says "upon request", so do not promise a button.
 
 **QuickBooks Online**
 - One way: invoices, credit memos, bills and payments go from FullVue to QuickBooks. Nothing comes back. Jobs, purchase orders and stock are not sent.
@@ -60,14 +65,15 @@ It is not for companies whose work is mostly repeat visits on a route. FullVue h
 **AI**
 - Ask FullVue answers from the company's own records and shows only what that person may see.
 - It can fill in a form for you. A person must read it and press the button before anything is saved. The admin has to switch that on. It is off at first.
-- It uses credits. Do not say that it stops when they run out.
+- One credit is one cent. 1,000 a month are included. A question costs 5 credits plus the lookups it needs. The label "1 credit per question" on the full Ask FullVue page is out of date.
+- Do not say that it stops when the credits run out.
 
 **Payments**
 - Customers can pay an invoice by link. That needs a merchant account, which takes an application.
 - The counter register does not charge cards.
 
 **Phones**
-- FullVue runs in the browser and can be put on the home screen. There is no iPhone app.
+- FullVue runs in the browser and can be put on the home screen. There is no iPhone app. Do not mention an Android app until its Google Play page is public. It was not on December 24, 2026.
 - Field work can be saved with no signal and is sent later. Not everything works offline: see `/features/offline-field-app`.
 
 **Names**
@@ -81,4 +87,8 @@ Every product picture comes from the sample company on a developer's own compute
 
 ## What the site counts
 
-`src/lib/analytics.ts` lists every event sent to Google Analytics. Never put anything a visitor typed into one. `generate_lead` is the event to mark as a key event.
+`src/lib/analytics.ts` lists every event sent to Google Analytics. Never put anything a visitor typed into one. Only the campaign parts of an address (`utm_…` and the Google Ads ids) are reported.
+
+The price calculator keeps its picks in the address, such as `/pricing?modules=core,sales&team=15&pay=monthly`, so a price can be sent to someone as a link. `/trial?modules=…` opens the form with exactly that set, and `/trial?with=…` adds to the usual one.
+
+`generate_lead` is the event to mark as a key event.
