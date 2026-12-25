@@ -198,7 +198,7 @@
 			}
 			case 'exists':
 				return fail(
-					'That email already has a FullVue workspace. Check your inbox for the address, or contact us and we will get you back in.',
+					'That email already has a FullVue workspace. Check your inbox for the address.',
 					'exists'
 				);
 			case 'throttled': {
@@ -212,12 +212,12 @@
 				// It may have worked after we stopped waiting. A second try would be
 				// refused as a duplicate, so point to the inbox first.
 				return fail(
-					'That took too long, and we cannot tell if it worked. Check your email in a few minutes. If nothing comes, try again or contact us.',
+					'That took too long, and we cannot tell if it worked. Check your email in a few minutes. If nothing comes, try again.',
 					'timeout'
 				);
 			default:
 				return fail(
-					'We could not start your trial just now. Try again in a minute, or contact us and we will set it up for you.',
+					'We could not start your trial just now. Try again in a minute.',
 					'unavailable'
 				);
 		}
@@ -481,7 +481,7 @@
 					{#if problem}
 						<p id="trial-problem" class="problem">
 							{problem}
-							{#if !badField}<a href="/contact">Contact us</a>{/if}
+							{#if !badField}<a href="/contact">Contact us</a> if you are stuck.{/if}
 						</p>
 					{/if}
 				</div>
@@ -546,7 +546,12 @@
 
 	.fields {
 		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: var(--fv-space-4);
+	}
+
+	.wide {
+		grid-column: 1 / -1;
 	}
 
 	.fields label {
@@ -645,6 +650,7 @@
 		grid-template-columns: auto minmax(0, 1fr);
 		gap: var(--fv-space-3);
 		align-items: start;
+		line-height: 1.5;
 		cursor: pointer;
 	}
 
@@ -731,16 +737,6 @@
 	.small {
 		color: var(--fv-text-muted);
 		font-size: 0.93rem;
-	}
-
-	@media (min-width: 560px) {
-		.fields {
-			grid-template-columns: 1fr 1fr;
-		}
-
-		.wide {
-			grid-column: 1 / -1;
-		}
 	}
 
 	@media (min-width: 980px) {

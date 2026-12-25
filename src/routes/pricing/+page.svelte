@@ -494,6 +494,8 @@
 			grid-template-columns: minmax(0, 1fr) auto;
 			gap: var(--fv-space-3);
 			align-items: center;
+			/* The list scrolls under this bar, so nothing may show through. */
+			background: var(--fv-bg-card);
 		}
 
 		.total .fv-btn {

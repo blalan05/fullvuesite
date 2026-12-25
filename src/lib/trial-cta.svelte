@@ -48,4 +48,11 @@
 		color: var(--fv-text-muted);
 		font-size: 0.9rem;
 	}
+
+	/* Both buttons fit on one line of a phone. */
+	@media (max-width: 420px) {
+		a {
+			padding-inline: 1rem;
+		}
+	}
 </style>

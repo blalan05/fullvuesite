@@ -175,8 +175,7 @@ h2,
 h3,
 h4,
 button,
-input,
-label {
+input {
   line-height: 1.15;
 }
 
@@ -203,16 +202,17 @@ h3 {
   font-size: clamp(1.2rem, 2.2vw, 1.45rem);
 }
 
-a:not([class]) {
+/* :where() so that any class, Svelte's own included, can still change it. */
+:where(a) {
   text-decoration-skip-ink: auto;
   color: var(--fv-accent-hover);
 }
 
-a:not([class]):hover {
+:where(a:hover) {
   color: var(--fv-accent);
 }
 
-html[data-theme='dark'] a:not([class]):hover {
+:where(html[data-theme='dark'] a:hover) {
   color: #c5daf4;
 }
 

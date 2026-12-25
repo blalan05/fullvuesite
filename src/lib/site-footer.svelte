@@ -6,6 +6,11 @@
 		{ label: 'All modules', href: '/modules' },
 		{ label: 'Pricing', href: '/pricing' },
 		{ label: 'Free trial', href: '/trial' },
+		{ label: 'Job costing', href: '/features/job-costing' },
+		{ label: 'Inventory', href: '/features/inventory' },
+		{ label: 'Working offline', href: '/features/offline-field-app' },
+		{ label: 'Card payments', href: '/features/card-payments' },
+		{ label: 'Online requests', href: '/features/online-booking' },
 		{ label: 'QuickBooks Online', href: '/integrations/quickbooks' },
 		{ label: 'What is ERP?', href: '/erp' },
 		{ label: 'Log in', href: LOGIN_URL }
@@ -14,7 +19,9 @@
 	const COMPANY: NavLink[] = [
 		{ label: 'About us', href: '/company' },
 		{ label: 'Contact', href: '/contact' },
+		{ label: 'All comparisons', href: '/compare' },
 		{ label: 'FullVue vs Jobber', href: '/compare/jobber' },
+		{ label: 'FullVue vs Housecall Pro', href: '/compare/housecall-pro' },
 		{ label: 'FullVue vs RepairShopr', href: '/compare/repairshopr' }
 	];
 
