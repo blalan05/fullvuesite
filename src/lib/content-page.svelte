@@ -3,6 +3,7 @@
 	import { moduleByKey, type ModuleKey } from '#lib/catalog.ts';
 	import type { PageContent } from '#lib/content.ts';
 	import FaqList from '#lib/faq-list.svelte';
+	import LinkCards from '#lib/link-cards.svelte';
 	import ModulePrices from '#lib/module-prices.svelte';
 	import { BASE_EMPLOYEES, dollars } from '#lib/pricing.ts';
 	import RichText from '#lib/rich-text.svelte';
@@ -139,18 +140,9 @@
 		<FaqList faqs={content.faq} />
 	{/if}
 
-	<section class="related">
+	<section>
 		<h2>Read next</h2>
-		<ul>
-			{#each content.related as link (link.href)}
-				<li>
-					<a class="card" href={link.href}>
-						<strong>{link.label}</strong>
-						<span>{link.why}</span>
-					</a>
-				</li>
-			{/each}
-		</ul>
+		<LinkCards items={content.related} />
 	</section>
 
 	<section class="closing fv-card">
@@ -298,47 +290,6 @@
 	.limits {
 		padding: var(--fv-space-5);
 		max-width: 820px;
-	}
-
-	.related ul {
-		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
-		gap: var(--fv-space-3);
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-
-	.related li {
-		margin: 0;
-	}
-
-	.card {
-		display: flex;
-		flex-direction: column;
-		gap: 0.35rem;
-		height: 100%;
-		padding: var(--fv-space-4);
-		border: 1px solid var(--fv-border-strong);
-		border-radius: var(--fv-radius-md);
-		background: var(--fv-bg-card);
-		color: var(--fv-text);
-		text-decoration: none;
-		transition: border-color 0.15s ease;
-	}
-
-	.card:hover {
-		border-color: var(--fv-accent-hover);
-	}
-
-	.card strong {
-		font-family: var(--fv-font-display);
-		font-weight: 550;
-	}
-
-	.card span {
-		color: var(--fv-text-muted);
-		font-size: 0.93rem;
 	}
 
 	.closing {

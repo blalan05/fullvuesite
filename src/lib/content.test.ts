@@ -14,10 +14,10 @@ async function load(folder: string): Promise<PageContent[]> {
 	);
 }
 
-const [modules, industries, features, compare] = await Promise.all(
-	['modules', 'industries', 'features', 'compare'].map((folder) => load(folder).catch(() => []))
+const [modules, industries, ...others] = await Promise.all(
+	['modules', 'industries', 'features', 'compare', 'pages'].map(load)
 );
-const all = [modules!, industries!, features!, compare!].flat();
+const all = [modules!, industries!, ...others].flat();
 
 test('every module has a page, at the address the catalog gives', () => {
 	const pages = modules as ModuleContent[];

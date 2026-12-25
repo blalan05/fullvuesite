@@ -27,6 +27,7 @@ export function siteGraph(): JsonLd[] {
 			logo: `${SITE_URL}/icons/icon-512x512.png`,
 			parentOrganization: {
 				'@type': 'Organization',
+				'@id': 'https://foundtechsolutions.com/#org',
 				name: 'Foundational Technologies, LLC',
 				url: 'https://foundtechsolutions.com'
 			}

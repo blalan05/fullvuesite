@@ -1,0 +1,49 @@
+import type { ModuleKey } from '#lib/catalog.ts';
+import { FIELD_SERVICE_BUNDLE } from '#lib/pricing.ts';
+import type { Faq } from '#lib/structured-data.ts';
+
+const starts: { title: string; why: string; keys: ModuleKey[] }[] = [
+	{
+		title: 'Crews that go to the customer',
+		why: 'Quote it, schedule it, do the work with or without a signal, and bill it.',
+		keys: FIELD_SERVICE_BUNDLE.keys
+	},
+	{
+		title: 'A shop that builds things',
+		why: 'Quote it, buy the material, see what will be late, and bill it.',
+		keys: ['core', 'sales', 'purchasing', 'forecasting', 'invoicing']
+	},
+	{
+		title: 'A parts or repair counter',
+		why: 'Ring up walk-ins, keep a record of each unit, and reorder what sold.',
+		keys: ['core', 'counter', 'products', 'purchasing', 'invoicing']
+	}
+];
+
+const faq: Faq[] = [
+	{
+		q: 'Which modules do I need to start?',
+		a: 'Core is always included: jobs, customers, vendors, stock, and employees. Most companies add Sales for quotes and Invoicing for bills. Core has no quoting or invoicing of its own.'
+	},
+	{
+		q: 'Can I add or drop modules later?',
+		a: 'Yes. Adding one does not mean starting over, because it works from the same jobs and customers.'
+	},
+	{
+		q: 'Why do some modules have no price?',
+		a: 'We have not set one yet. Email, SMS, 3D Printing, Signage, and Fittings are quoted when you ask. AI is paid for with credits, and 1,000 a month are included.'
+	},
+	{
+		q: 'Can I see them all in the trial?',
+		a: 'You pick modules when you [start a trial](/trial). 3D Printing, Signage, and Fittings are not in the list yet, so [ask us](/contact) about those.'
+	}
+];
+
+export const load = () => ({
+	metaTitle: 'FullVue Modules: Jobs, Field, Stock, Books and More',
+	metaDescription:
+		'See every FullVue module, from Core, Field and Sales to Counter, Purchasing, Rentals and 3D Printing. Start with Core and add only the ones you will use.',
+	crumb: 'Modules',
+	starts,
+	faq
+});

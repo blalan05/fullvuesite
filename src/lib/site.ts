@@ -28,7 +28,8 @@ export const MODULE_LINKS: NavLink[] = MODULES.map((mod) => ({
 /** Sections with a page of their own, which sit between Home and a page in breadcrumbs. */
 export const SECTIONS: Record<string, string> = {
 	modules: 'Modules',
-	industries: 'Industries'
+	industries: 'Industries',
+	compare: 'Compare'
 };
 
 export interface Crumb {
