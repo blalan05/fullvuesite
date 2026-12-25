@@ -1,0 +1,364 @@
+<script lang="ts">
+	import Breadcrumb from '#lib/breadcrumb.svelte';
+	import { moduleByKey, type ModuleKey } from '#lib/catalog.ts';
+	import type { PageContent } from '#lib/content.ts';
+	import FaqList from '#lib/faq-list.svelte';
+	import ModulePrices from '#lib/module-prices.svelte';
+	import { BASE_EMPLOYEES, dollars } from '#lib/pricing.ts';
+	import RichText from '#lib/rich-text.svelte';
+	import ShotFigure from '#lib/shot-figure.svelte';
+	import TrialCta from '#lib/trial-cta.svelte';
+	import VideoEmbed from '#lib/video-embed.svelte';
+
+	interface Props {
+		content: PageContent;
+		/** Where the trial button was clicked, for the counts. */
+		location: string;
+		/** Set on a module's own page: shows its price under the opening. */
+		moduleKey?: ModuleKey;
+	}
+
+	let { content, location, moduleKey }: Props = $props();
+
+	const mod = $derived(moduleKey ? moduleByKey(moduleKey) : undefined);
+
+	const priceLine = $derived.by(() => {
+		if (!mod) return '';
+		if (!mod.price) {
+			return mod.key === 'ai'
+				? 'Paid for with credits. 1,000 a month are included.'
+				: 'No list price yet. [Ask us](/contact) and we will quote it.';
+		}
+		if (mod.price.perYear === 0) return 'Free with Core.';
+		const amount = `**${dollars(mod.price.perYear)} a year** for up to ${BASE_EMPLOYEES} employees`;
+		return mod.key === 'core' ? `${amount}. Every other module adds to it.` : `${amount}, on top of Core.`;
+	});
+
+	/** Tick these for the visitor when they go on to the trial or the calculator. */
+	const picks = $derived(
+		(moduleKey ? [moduleKey] : (content.modules ?? []).map((entry) => entry.key)).filter(
+			(key) => key !== 'core' && moduleByKey(key).inTrial
+		)
+	);
+</script>
+
+<article class="page">
+	<header class={['hero', content.heroShot && 'has-shot']}>
+		<div class="hero-copy">
+			<Breadcrumb />
+			<h1>{content.h1}</h1>
+			<p class="lead"><RichText text={content.lead} /></p>
+			{#if priceLine}<p class="price"><RichText text={priceLine} /></p>{/if}
+			<TrialCta {location} modules={picks} />
+		</div>
+		{#if content.heroShot}
+			<ShotFigure
+				shot={content.heroShot}
+				priority
+				sizes={content.heroShot.device === 'phone' ? '260px' : '(min-width: 980px) 600px, 92vw'}
+			/>
+		{/if}
+	</header>
+
+	{#each content.sections as section (section.heading)}
+		<section class={['block', section.shot && 'has-shot']}>
+			<div class={['copy', section.table && 'is-wide']}>
+				<h2>{section.heading}</h2>
+				{#each section.body ?? [] as paragraph}
+					<p><RichText text={paragraph} /></p>
+				{/each}
+				{#if section.steps}
+					<ol>
+						{#each section.steps as step}<li><RichText text={step} /></li>{/each}
+					</ol>
+				{/if}
+				{#if section.bullets}
+					<ul>
+						{#each section.bullets as bullet}<li><RichText text={bullet} /></li>{/each}
+					</ul>
+				{/if}
+				{#if section.table}
+					<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+					<div class="table-wrap" tabindex="0" role="region" aria-label={section.table.caption}>
+						<table>
+							<caption>{section.table.caption}</caption>
+							<thead>
+								<tr>{#each section.table.head as cell}<th scope="col">{cell}</th>{/each}</tr>
+							</thead>
+							<tbody>
+								{#each section.table.rows as [first = '', ...rest]}
+									<tr>
+										<th scope="row"><RichText text={first} /></th>
+										{#each rest as cell}<td><RichText text={cell} /></td>{/each}
+									</tr>
+								{/each}
+							</tbody>
+						</table>
+					</div>
+					{#if section.table.note}
+						<p class="note"><RichText text={section.table.note} /></p>
+					{/if}
+				{/if}
+			</div>
+			{#if section.shot}
+				<ShotFigure
+					shot={section.shot}
+					sizes={section.shot.device === 'phone' ? '260px' : '(min-width: 980px) 560px, 92vw'}
+				/>
+			{/if}
+		</section>
+	{/each}
+
+	{#if content.video}
+		<section class="block">
+			<div class="video">
+				<h2>See it working</h2>
+				<VideoEmbed
+					id={content.video.id}
+					title={content.video.title}
+					poster={content.heroShot?.slug ?? 'jobs'}
+				/>
+			</div>
+		</section>
+	{/if}
+
+	{#if content.limits?.length}
+		<section class="limits fv-card">
+			<h2>{content.limitsHeading ?? 'Good to know before you start'}</h2>
+			<ul>
+				{#each content.limits as limit}<li><RichText text={limit} /></li>{/each}
+			</ul>
+		</section>
+	{/if}
+
+	{#if content.modules?.length}
+		<ModulePrices modules={content.modules} />
+	{/if}
+
+	{#if content.faq.length}
+		<FaqList faqs={content.faq} />
+	{/if}
+
+	<section class="related">
+		<h2>Read next</h2>
+		<ul>
+			{#each content.related as link (link.href)}
+				<li>
+					<a class="card" href={link.href}>
+						<strong>{link.label}</strong>
+						<span>{link.why}</span>
+					</a>
+				</li>
+			{/each}
+		</ul>
+	</section>
+
+	<section class="closing fv-card">
+		<h2>Try it with sample data in it</h2>
+		<p>
+			A trial opens as a small working company, so you can look around before you type in anything of
+			your own. Would you rather talk it through first? <a href="/contact">Ask us</a>.
+		</p>
+		<TrialCta location={`${location}-end`} modules={picks} />
+	</section>
+</article>
+
+<style>
+	.page {
+		display: flex;
+		flex-direction: column;
+		gap: clamp(2.75rem, 6vw, 4.5rem);
+	}
+
+	.hero {
+		display: grid;
+		gap: var(--fv-space-6);
+		padding-top: var(--fv-space-2);
+	}
+
+	.hero-copy {
+		max-width: 720px;
+	}
+
+	h1 {
+		margin: 0 0 var(--fv-space-4);
+		line-height: 1.12;
+	}
+
+	.lead {
+		margin: 0 0 var(--fv-space-4);
+		max-width: 62ch;
+		color: var(--fv-text-muted);
+		font-size: 1.12rem;
+	}
+
+	.price {
+		margin: 0 0 var(--fv-space-4);
+	}
+
+	.block {
+		display: grid;
+		gap: var(--fv-space-5);
+		align-items: center;
+	}
+
+	.copy {
+		min-width: 0;
+		max-width: 720px;
+	}
+
+	.copy.is-wide {
+		max-width: none;
+	}
+
+	h2 {
+		margin: 0 0 var(--fv-space-3);
+		font-size: clamp(1.35rem, 2.6vw, 1.75rem);
+		line-height: 1.2;
+	}
+
+	.copy p,
+	.copy li,
+	.limits li {
+		max-width: 68ch;
+	}
+
+	.copy p {
+		margin: 0 0 var(--fv-space-3);
+	}
+
+	.copy ul,
+	.copy ol,
+	.limits ul {
+		margin: 0;
+		padding-left: 1.2rem;
+	}
+
+	li + li {
+		margin-top: 0.55rem;
+	}
+
+	li::marker {
+		color: var(--fv-accent-hover);
+	}
+
+	.table-wrap {
+		overflow-x: auto;
+		margin-top: var(--fv-space-3);
+		border: 1px solid var(--fv-border-strong);
+		border-radius: var(--fv-radius-md);
+	}
+
+	table {
+		width: 100%;
+		min-width: 560px;
+		border-collapse: collapse;
+		background: var(--fv-bg-card);
+		font-size: 0.95rem;
+	}
+
+	caption {
+		padding: var(--fv-space-3) var(--fv-space-4) 0;
+		background: var(--fv-bg-card);
+		color: var(--fv-text-muted);
+		font-size: 0.88rem;
+		text-align: left;
+	}
+
+	th,
+	td {
+		padding: 0.75rem var(--fv-space-4);
+		border-top: 1px solid var(--fv-border);
+		text-align: left;
+		vertical-align: top;
+	}
+
+	thead th {
+		border-top: 0;
+		font-family: var(--fv-font-display);
+		font-weight: 550;
+	}
+
+	tbody th {
+		font-weight: 600;
+	}
+
+	.copy .note {
+		margin-top: var(--fv-space-3);
+		max-width: 80ch;
+		color: var(--fv-text-muted);
+		font-size: 0.88rem;
+	}
+
+	.video {
+		width: 100%;
+		max-width: 780px;
+	}
+
+	.limits {
+		padding: var(--fv-space-5);
+		max-width: 820px;
+	}
+
+	.related ul {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+		gap: var(--fv-space-3);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.related li {
+		margin: 0;
+	}
+
+	.card {
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+		height: 100%;
+		padding: var(--fv-space-4);
+		border: 1px solid var(--fv-border-strong);
+		border-radius: var(--fv-radius-md);
+		background: var(--fv-bg-card);
+		color: var(--fv-text);
+		text-decoration: none;
+		transition: border-color 0.15s ease;
+	}
+
+	.card:hover {
+		border-color: var(--fv-accent-hover);
+	}
+
+	.card strong {
+		font-family: var(--fv-font-display);
+		font-weight: 550;
+	}
+
+	.card span {
+		color: var(--fv-text-muted);
+		font-size: 0.93rem;
+	}
+
+	.closing {
+		padding: var(--fv-space-6) var(--fv-space-5);
+	}
+
+	.closing p {
+		margin: 0 0 var(--fv-space-4);
+		max-width: 62ch;
+	}
+
+	@media (min-width: 980px) {
+		.hero.has-shot {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+			align-items: center;
+		}
+
+		.block.has-shot {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+			gap: var(--fv-space-7);
+		}
+	}
+</style>
