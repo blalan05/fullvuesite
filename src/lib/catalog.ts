@@ -55,6 +55,8 @@ export interface CatalogModule {
 	priceNote?: string;
 	/** False = described on the site but not offered in the trial picker. */
 	inTrial: boolean;
+	/** A module this one does not work without. Core is always there. */
+	needs?: ModuleKey;
 }
 
 export interface ModuleGroup {
@@ -180,13 +182,16 @@ export const MODULE_GROUPS: ModuleGroup[] = [
 				'Time clock, staff schedules, time off, and pay-period reports.'
 			),
 			sold('hr', 'Human Resources', 200, 0.1, 'Positions, benefits, employee records, and HR reports.'),
-			sold(
-				'hiring',
-				'Hiring',
-				150,
-				0.05,
-				'Job openings, candidates, interviews, and offers signed by link. Needs Human Resources.'
-			)
+			{
+				...sold(
+					'hiring',
+					'Hiring',
+					150,
+					0.05,
+					'Job openings, candidates, interviews, and offers signed by link. Needs Human Resources.'
+				),
+				needs: 'hr'
+			}
 		]
 	},
 	{
@@ -200,7 +205,10 @@ export const MODULE_GROUPS: ModuleGroup[] = [
 				0.05,
 				'One list of the equipment, vehicles, devices, and software you own.'
 			),
-			sold('rentals', 'Rentals', 150, 0.04, 'Equipment reservations, checkout, and returns. Needs Assets.'),
+			{
+				...sold('rentals', 'Rentals', 150, 0.04, 'Equipment reservations, checkout, and returns. Needs Assets.'),
+				needs: 'assets'
+			},
 			sold('sds', 'SDS', 50, 0.1, 'A searchable library of safety data sheets.')
 		]
 	},

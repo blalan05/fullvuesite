@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Breadcrumb from '#lib/breadcrumb.svelte';
-	import { moduleByKey, type ModuleKey } from '#lib/catalog.ts';
+	import { moduleByKey, modulePath, type ModuleKey } from '#lib/catalog.ts';
 	import type { PageContent } from '#lib/content.ts';
 	import FaqList from '#lib/faq-list.svelte';
 	import LinkCards from '#lib/link-cards.svelte';
@@ -32,7 +32,11 @@
 		}
 		if (mod.price.perYear === 0) return 'Free with Core.';
 		const amount = `**${dollars(mod.price.perYear)} a year** for up to ${BASE_EMPLOYEES} employees`;
-		return mod.key === 'core' ? `${amount}. Every other module adds to it.` : `${amount}, on top of Core.`;
+		if (mod.key === 'core') return `${amount}. Every other module adds to it.`;
+		const need = mod.needs && moduleByKey(mod.needs);
+		return need
+			? `${amount}, on top of Core and [${need.name}](${modulePath(need)}), which it needs.`
+			: `${amount}, on top of Core.`;
 	});
 
 	/** Tick these for the visitor when they go on to the trial or the calculator. */
@@ -81,20 +85,29 @@
 				{#if section.table}
 					<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 					<div class="table-wrap" tabindex="0" role="region" aria-label={section.table.caption}>
-						<table>
+						<!-- On phones the rows are stacked, and a browser stops calling that a
+						     table. The roles keep it one for screen readers. -->
+						<!-- svelte-ignore a11y_no_redundant_roles -->
+						<table role="table" class={[section.table.head.length > 2 && 'stacks']}>
 							<caption>{section.table.caption}</caption>
-							<thead>
-								<tr>
+							<thead role="rowgroup">
+								<tr role="row">
 									{#each section.table.head as cell}
-										{#if cell}<th scope="col">{cell}</th>{:else}<td></td>{/if}
+										{#if cell}<th scope="col" role="columnheader">{cell}</th>{:else}<td role="cell"
+											></td>{/if}
 									{/each}
 								</tr>
 							</thead>
-							<tbody>
+							<tbody role="rowgroup">
 								{#each section.table.rows as [first = '', ...rest]}
-									<tr>
-										<th scope="row"><RichText text={first} /></th>
-										{#each rest as cell}<td><RichText text={cell} /></td>{/each}
+									<tr role="row">
+										<th scope="row" role="rowheader"><RichText text={first} /></th>
+										{#each rest as cell, column}
+											<td role="cell">
+												<span class="column" aria-hidden="true">{section.table.head[column + 1]}</span>
+												<span><RichText text={cell} /></span>
+											</td>
+										{/each}
 									</tr>
 								{/each}
 							</tbody>
@@ -247,7 +260,6 @@
 
 	table {
 		width: 100%;
-		min-width: 560px;
 		border-collapse: collapse;
 		background: var(--fv-bg-card);
 		font-size: 0.95rem;
@@ -277,6 +289,58 @@
 
 	tbody th {
 		font-weight: 600;
+	}
+
+	.column {
+		display: none;
+	}
+
+	/* A phone is too narrow for three columns side by side: the last ones would be
+	   out of sight. Each row becomes a small block with the column names in it. */
+	@media (max-width: 640px) {
+		.stacks,
+		.stacks caption,
+		.stacks tbody,
+		.stacks tr,
+		.stacks tbody th {
+			display: block;
+		}
+
+		.stacks caption {
+			padding-bottom: var(--fv-space-3);
+		}
+
+		.stacks thead {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+			white-space: nowrap;
+		}
+
+		.stacks tbody tr {
+			padding: var(--fv-space-3) var(--fv-space-4);
+			border-top: 1px solid var(--fv-border-strong);
+		}
+
+		.stacks tbody th,
+		.stacks tbody td {
+			padding: 0;
+			border: 0;
+		}
+
+		.stacks tbody td {
+			display: grid;
+			grid-template-columns: 6.5rem minmax(0, 1fr);
+			gap: var(--fv-space-3);
+			margin-top: var(--fv-space-2);
+		}
+
+		.stacks .column {
+			display: block;
+			color: var(--fv-text-muted);
+		}
 	}
 
 	.copy .note {

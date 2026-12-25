@@ -1,6 +1,16 @@
 const WINDOW_MS = 60_000;
 const MAX_VISITORS = 5000;
 
+/** The visitor's address, or '' when the server cannot tell. */
+export function visitorAddress(getClientAddress: () => string): string {
+	try {
+		return getClientAddress();
+	} catch {
+		// Local tools may have no address to give.
+		return '';
+	}
+}
+
 /**
  * Counts requests for each visitor over a minute. It is kept in memory by each
  * copy of the function, so it slows a burst down; it is not a guarantee.
@@ -10,12 +20,7 @@ export function throttle(maxPerMinute: number) {
 
 	/** True when this visitor has asked too often. */
 	return function tooMany(getClientAddress: () => string): boolean {
-		let visitor = 'unknown';
-		try {
-			visitor = getClientAddress();
-		} catch {
-			// Local tools may have no address to give.
-		}
+		const visitor = visitorAddress(getClientAddress) || 'unknown';
 		const now = Date.now();
 		const entry = seen.get(visitor);
 		if (!entry || now - entry.start > WINDOW_MS) {

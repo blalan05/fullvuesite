@@ -12,7 +12,7 @@
 	} from '#lib/catalog.ts';
 	import FaqList from '#lib/faq-list.svelte';
 	import { carried } from '#lib/carried.svelte.ts';
-	import { modulesInQuery } from '#lib/picks.ts';
+	import { modulesInQuery, neededBy, settlePicks } from '#lib/picks.ts';
 	import {
 		annualPrice,
 		BASE_EMPLOYEES,
@@ -66,6 +66,14 @@
 		if (says('team')) employees = Number(query.get('team')) || BASE_EMPLOYEES;
 		if (says('pay')) billing = query.get('pay') === 'monthly' ? 'monthly' : 'annual';
 		ready = true;
+	});
+
+	// A module that needs another one brings it along.
+	let settled: ModuleKey[] = ['core'];
+	$effect(() => {
+		const next = settlePicks(settled, picked) as ModuleKey[];
+		settled = next;
+		if (next.length !== picked.length || next.some((key) => !picked.includes(key))) picked = next;
 	});
 
 	const team = $derived(employees && employees >= 1 ? Math.ceil(employees) : null);
@@ -215,6 +223,9 @@
 									<span class="what">
 										<strong>{mod.name}</strong>
 										<span>{mod.summary}</span>
+										{#if neededBy(mod.key, picked)}
+											<span class="needed">In your price because {neededBy(mod.key, picked)} needs it.</span>
+										{/if}
 									</span>
 									<span class="cost">{priceNow(mod)}</span>
 								</label>
@@ -466,6 +477,10 @@
 	.quoted li span {
 		color: var(--fv-text-muted);
 		font-size: 0.93rem;
+	}
+
+	.what .needed {
+		color: var(--fv-accent-hover);
 	}
 
 	.cost {

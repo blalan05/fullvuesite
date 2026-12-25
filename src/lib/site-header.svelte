@@ -192,6 +192,28 @@
 		cursor: pointer;
 	}
 
+	/* The narrowest phones: keep the theme button off the name. */
+	@media (max-width: 359px) {
+		.bar {
+			gap: var(--fv-space-1);
+			padding-inline: var(--fv-space-3);
+		}
+
+		.brand {
+			flex: none;
+			gap: 0.35rem;
+			font-size: 1.1rem;
+		}
+
+		.actions {
+			gap: 0;
+		}
+
+		.trial {
+			padding-inline: 0.7rem;
+		}
+	}
+
 	/* Small screens: the links open under the bar. */
 	@media (max-width: 1019px) {
 		.login,

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import '../app.scss';
-	import { afterNavigate } from '$app/navigation';
+	import { afterNavigate, beforeNavigate } from '$app/navigation';
 	import { page } from '$app/state';
 	import { startAnalytics, trackPageView } from '#lib/analytics.ts';
 	import SeoHead from '#lib/seo-head.svelte';
@@ -16,6 +16,16 @@
 	let { children }: Props = $props();
 
 	onMount(() => theme.start());
+
+	// Links within a page scroll smoothly. A new page starts at its top at once,
+	// not from where the last one was left.
+	beforeNavigate(({ from, to }) => {
+		if (!to || from?.url.pathname === to.url.pathname) return;
+		document.documentElement.style.scrollBehavior = 'auto';
+	});
+	afterNavigate(() => {
+		requestAnimationFrame(() => document.documentElement.style.removeProperty('scroll-behavior'));
+	});
 
 	let lastPath = '';
 

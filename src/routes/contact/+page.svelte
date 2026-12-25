@@ -2,6 +2,15 @@
 	import { CONTACT_SENT_KEY } from '#lib/analytics.ts';
 	import Breadcrumb from '#lib/breadcrumb.svelte';
 
+	let sending = $state(false);
+
+	/** Sends once, however often the button is pressed. */
+	function send(event: SubmitEvent) {
+		if (sending) return event.preventDefault();
+		sending = true;
+		markSent();
+	}
+
 	/** Tells the thank-you page that a message really was sent, so it counts once. */
 	function markSent() {
 		try {
@@ -11,6 +20,9 @@
 		}
 	}
 </script>
+
+<!-- Back from the next page, or from an error: the form can be sent again. -->
+<svelte:window onpageshow={() => (sending = false)} />
 
 <article class="page narrow">
 	<header>
@@ -32,7 +44,7 @@
 		data-netlify="true"
 		{...{ 'netlify-honeypot': 'bot-field' }}
 		class="fv-card"
-		onsubmit={markSent}
+		onsubmit={send}
 	>
 		<input type="hidden" name="form-name" value="contact" />
 		<p class="trap" aria-hidden="true">
@@ -71,7 +83,9 @@
 				</p>
 			</div>
 		</div>
-		<button class="fv-btn fv-btn--primary fv-btn--lg">Send message</button>
+		<button class="fv-btn fv-btn--primary fv-btn--lg" aria-disabled={sending}>
+			{sending ? 'Sending…' : 'Send message'}
+		</button>
 	</form>
 
 	<p class="more">

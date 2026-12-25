@@ -26,13 +26,17 @@ const isTimeout = (error: unknown): boolean =>
 
 export async function callConsole(
 	path: string,
-	{ timeout, body }: { timeout: number; body?: unknown }
+	{ timeout, body, visitor }: { timeout: number; body?: unknown; visitor?: string }
 ): Promise<Response> {
 	if (!FOUNDTECH_DASH_URL || !FOUNDTECH_DASH_API_KEY) throw new ConsoleError('not-configured');
 	try {
 		return await fetch(`${FOUNDTECH_DASH_URL}/api/public${path}`, {
 			method: body === undefined ? 'GET' : 'POST',
-			headers: { 'Content-Type': 'application/json', 'X-API-Key': FOUNDTECH_DASH_API_KEY },
+			headers: {
+				'Content-Type': 'application/json',
+				'X-API-Key': FOUNDTECH_DASH_API_KEY,
+				...(visitor ? { 'X-Visitor-IP': visitor } : {})
+			},
 			body: body === undefined ? undefined : JSON.stringify(body),
 			signal: AbortSignal.timeout(timeout)
 		});

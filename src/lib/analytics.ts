@@ -71,6 +71,13 @@ let started = false;
 export function startAnalytics({ atOnce = false } = {}) {
 	if (started || !isLiveSite()) return;
 	started = true;
+	// The privacy policy says there are no advertising cookies. Without this,
+	// Google leaves one after a click on an ad, and tells its ad network.
+	gtag('consent', 'default', {
+		ad_storage: 'denied',
+		ad_user_data: 'denied',
+		ad_personalization: 'denied'
+	});
 	gtag('js', new Date());
 	gtag('config', GA_ID, { send_page_view: false });
 

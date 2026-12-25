@@ -1,7 +1,7 @@
 import { json } from '@sveltejs/kit';
 import { LEGAL } from '#lib/legal.js';
 import { callConsole, ConsoleError } from '#lib/server/console.ts';
-import { throttle } from '#lib/server/throttle.ts';
+import { throttle, visitorAddress } from '#lib/server/throttle.ts';
 import {
 	FIELD_MESSAGES,
 	readTrial,
@@ -56,6 +56,9 @@ export const POST: RequestHandler = async ({ request, getClientAddress }) => {
 	try {
 		response = await callConsole('/signups', {
 			timeout: TIMEOUT_MS,
+			// The Console counts tries for each visitor. Without this, everyone who
+			// comes through this server shares one count.
+			visitor: visitorAddress(getClientAddress),
 			body: {
 				appSlug: 'fullvue',
 				...trial,

@@ -1,10 +1,11 @@
 <script lang="ts">
+	import { browser } from '$app/env';
 	import { onMount, tick } from 'svelte';
 	import { track } from '#lib/analytics.ts';
 	import Breadcrumb from '#lib/breadcrumb.svelte';
 	import { isModuleKey, moduleByKey, MODULE_GROUPS, PRICED_MODULES } from '#lib/catalog.ts';
 	import { LEGAL } from '#lib/legal.js';
-	import { modulesInQuery } from '#lib/picks.ts';
+	import { modulesInQuery, neededBy, settlePicks } from '#lib/picks.ts';
 	import { FIELD_SERVICE_BUNDLE } from '#lib/pricing.ts';
 	import {
 		COMPANY_SIZES,
@@ -42,7 +43,10 @@
 	let lastName = $state('');
 	let contactEmail = $state('');
 	let phone = $state('');
-	let companySize = $state('');
+	// On a slow connection people pick a size before the scripts arrive. The other
+	// fields keep what was typed by themselves; a list does not.
+	const sizeSoFar = browser && document.querySelector<HTMLSelectElement>('#trial-size')?.value;
+	let companySize = $state(sizeSoFar || '');
 	// Starts empty on purpose: agreeing has to be something the visitor does.
 	let termsAccepted = $state(false);
 	let website = $state('');
@@ -69,6 +73,14 @@
 	const label = (mod: TrialModule) => (isModuleKey(mod.key) ? moduleByKey(mod.key).name : mod.label);
 	const describe = (mod: TrialModule) =>
 		isModuleKey(mod.key) ? moduleByKey(mod.key).summary : mod.description;
+
+	// A module that needs another one brings it along.
+	let settled: string[] = [];
+	$effect(() => {
+		const next = settlePicks(settled, picked, (key) => offered.some((mod) => mod.key === key));
+		settled = next;
+		if (next.length !== picked.length || next.some((key) => !picked.includes(key))) picked = next;
+	});
 
 	const chosen = $derived(offered.filter((mod) => mod.required || picked.includes(mod.key)));
 
@@ -213,9 +225,8 @@
 					'exists'
 				);
 			case 'throttled': {
-				const minutes = Math.max(1, Math.ceil((answer.retryAfter ?? 60) / 60));
 				return fail(
-					`We have had a lot of requests. Wait ${minutes === 1 ? 'a minute' : `${minutes} minutes`} and try again. What you typed is still here.`,
+					`There have been too many tries. Wait ${waitFor(answer.retryAfter ?? 60)} and try again.`,
 					'throttled'
 				);
 			}
@@ -250,6 +261,14 @@
 		if (first instanceof HTMLElement) first.focus();
 	}
 
+	/** "a minute", "20 minutes", "about 3 hours". */
+	function waitFor(seconds: number): string {
+		const minutes = Math.max(1, Math.ceil(seconds / 60));
+		if (minutes === 1) return 'a minute';
+		if (minutes <= 90) return `${minutes} minutes`;
+		return `about ${Math.ceil(minutes / 60)} hours`;
+	}
+
 	const list = (names: string[]) => new Intl.ListFormat('en-US').format(names);
 
 	function longDate(iso: string | null): string {
@@ -262,6 +281,12 @@
 
 	const errorId = (field: TrialField) => (badField === field ? 'trial-problem' : undefined);
 </script>
+
+<!-- Right under the field it is about, so it is on the screen with it. The field
+     takes the focus and names this as its description, so it is read out too. -->
+{#snippet fieldProblem(field: TrialField)}
+	{#if badField === field}<p id="trial-problem" class="field-problem">{problem}</p>{/if}
+{/snippet}
 
 <article class="page">
 	{#if created}
@@ -360,6 +385,7 @@
 							aria-describedby={errorId('companyName')}
 							bind:value={companyName}
 						/>
+						{@render fieldProblem('companyName')}
 					</div>
 					<div>
 						<label for="trial-first">First name</label>
@@ -374,6 +400,7 @@
 							aria-describedby={errorId('firstName')}
 							bind:value={firstName}
 						/>
+						{@render fieldProblem('firstName')}
 					</div>
 					<div>
 						<label for="trial-last">Last name</label>
@@ -388,6 +415,7 @@
 							aria-describedby={errorId('lastName')}
 							bind:value={lastName}
 						/>
+						{@render fieldProblem('lastName')}
 					</div>
 					<div class="wide">
 						<label for="trial-email">Work email</label>
@@ -402,6 +430,7 @@
 							aria-describedby={errorId('contactEmail') ?? 'trial-email-hint'}
 							bind:value={contactEmail}
 						/>
+						{@render fieldProblem('contactEmail')}
 						<p id="trial-email-hint" class="hint">We send your login here.</p>
 					</div>
 				</div>
@@ -442,6 +471,9 @@
 											<span>
 												<strong>{label(mod)}</strong>
 												<span class="hint">{describe(mod)}</span>
+												{#if neededBy(mod.key, picked)}
+													<span class="hint needed">Included because {neededBy(mod.key, picked)} needs it.</span>
+												{/if}
 											</span>
 										</label>
 									</li>
@@ -479,15 +511,24 @@
 								aria-describedby={errorId('phone')}
 								bind:value={phone}
 							/>
+							{@render fieldProblem('phone')}
 						</div>
 						<div>
 							<label for="trial-size">Company size</label>
-							<select id="trial-size" name="companySize" class="fv-field" bind:value={companySize}>
+							<select
+								id="trial-size"
+								name="companySize"
+								class="fv-field"
+								aria-invalid={badField === 'companySize'}
+								aria-describedby={errorId('companySize')}
+								bind:value={companySize}
+							>
 								<option value="">Rather not say</option>
 								{#each COMPANY_SIZES as size (size.key)}
 									<option value={size.key}>{size.label}</option>
 								{/each}
 							</select>
+							{@render fieldProblem('companySize')}
 						</div>
 					</div>
 				</details>
@@ -509,12 +550,13 @@
 						<a href="/privacypolicy" target="_blank" rel="noopener">Privacy Policy</a>.
 					</span>
 				</label>
+				{@render fieldProblem('termsAccepted')}
 
 				<div role="alert">
-					{#if problem}
+					{#if problem && !badField}
 						<p id="trial-problem" class="problem">
 							{problem}
-							{#if !badField}<a href="/contact">Contact us</a> if you are stuck.{/if}
+							<a href="/contact">Contact us</a> if you are stuck.
 						</p>
 					{/if}
 				</div>
@@ -715,6 +757,21 @@
 	.agree [aria-invalid='true'] {
 		outline: 2px solid #d9534f;
 		outline-offset: 2px;
+	}
+
+	.field-problem {
+		margin: 0.4rem 0 0;
+		color: var(--fv-danger-text);
+		font-size: 0.95rem;
+		font-weight: 600;
+	}
+
+	.agree + .field-problem {
+		margin-top: calc(-1 * var(--fv-space-3));
+	}
+
+	fieldset .needed {
+		color: var(--fv-accent-hover);
 	}
 
 	.problem {
