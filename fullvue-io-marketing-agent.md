@@ -59,7 +59,7 @@ It is not for companies whose work is mostly repeat visits on a route. FullVue h
 - After a paid plan ends, people ask us for their data within 30 days. The agreement says "upon request", so do not promise a button.
 
 **QuickBooks Online**
-- One way: invoices, credit memos, bills and payments go from FullVue to QuickBooks. Nothing comes back. Jobs, purchase orders and stock are not sent.
+- One way: invoices, returns taken at the counter, vendor bills, customer payments and bills paid from a Purchasing pay list go by themselves. Nothing comes back. Jobs, purchase orders and stock are not sent. In the Accounting module, credit memos and customer deposits never go, and bills paid there go only when someone presses the send button.
 - It works with QuickBooks Online. For QuickBooks Desktop there is a file to import.
 
 **AI**

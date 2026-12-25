@@ -6,7 +6,7 @@ export default {
 	crumb: 'Sales',
 	metaTitle: 'Quoting Software With E-Signature | FullVue Sales',
 	metaDescription:
-		'Track opportunities, build quotes from labor, materials and equipment, and send a link customers sign without a login. A signed quote can start the job.',
+		'Track opportunities, build quotes from labor, materials and equipment, and send a link customers sign without a login. Then make the job from the quote.',
 	h1: 'Quoting software with e-signature, built on your real costs',
 	lead: 'Know who wants what, price it from the hours, parts, and machine time it will take, and send a link the customer signs on a phone. When the job is done, see how close you were.',
 	heroShot: { slug: 'sales', alt: 'The FullVue opportunities list with quotes sent and signed' },

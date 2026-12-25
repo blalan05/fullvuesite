@@ -7,7 +7,7 @@ export default {
 	metaDescription:
 		'Run jobs, stock and purchasing in FullVue and send invoices, bills and payments one way to QuickBooks Online. See what is sent, what stays put, and why.',
 	h1: 'Run the work in FullVue. Keep the books in QuickBooks Online.',
-	lead: 'Your crew works in FullVue and your accountant stays in QuickBooks. Invoices, bills, and payments go across by themselves, one way, so nobody types them twice.',
+	lead: 'Your crew works in FullVue and your accountant stays in QuickBooks. Invoices, vendor bills, and customer payments go across by themselves, one way, so nobody types them twice.',
 	heroShot: { slug: 'invoice', alt: 'A FullVue invoice with labor and materials lines and a part payment' },
 	sections: [
 		{
@@ -19,7 +19,7 @@ export default {
 					['Invoices', 'When you send one or mark it sent. You can choose to send them as soon as they are made.'],
 					['Customer payments', 'When a payment is recorded, or when a customer pays online by card.'],
 					['Counter sales', 'At checkout, as an invoice and its payment.'],
-					['Credit memos', 'When a return is taken.'],
+					['Returns at the counter', 'When the return is taken, as a credit memo.'],
 					['Vendor bills', 'When the bill is saved.'],
 					['Bill payments', 'When a bill on a Purchasing pay list is marked paid. Bills paid in the Accounting module go when you press the send button.'],
 					['Customers and vendors', 'Only when a document needs one. If the same name is already in QuickBooks, FullVue uses that one.']
@@ -29,7 +29,7 @@ export default {
 		{
 			heading: 'What stays in FullVue',
 			body: [
-				'Jobs, quotes, purchase orders, stock, time, expenses, checks, deposits, and journal entries are not sent. QuickBooks gets the bills and invoices your accountant needs. The detail behind them stays with the job, where you use it.'
+				'Jobs, quotes, purchase orders, stock, time, expenses, checks, bank deposits, and journal entries are not sent. With the Accounting module, credit memos and customer deposits you enter there stay in FullVue too. QuickBooks gets the bills and invoices your accountant needs. The detail behind them stays with the job, where you use it.'
 			]
 		},
 		{

@@ -169,7 +169,7 @@
 			<div class="fv-card">
 				<h2>Keep your accountant in QuickBooks</h2>
 				<p>
-					Invoices, bills, and payments go to QuickBooks Online by themselves. It only goes one way,
+					Invoices, vendor bills, and customer payments go to QuickBooks Online by themselves. It only goes one way,
 					so nothing in QuickBooks can change your jobs. If you would rather keep your books in FullVue,
 					add the Accounting module.
 				</p>
