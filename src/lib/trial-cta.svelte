@@ -12,18 +12,22 @@
 
 	let { location, modules = [], showPricing = true }: Props = $props();
 
-	const query = $derived(modules.length ? `?modules=${modules.join(',')}` : '');
+	const list = $derived(modules.join(','));
+	// One module is an interest, so the trial adds it to its usual set. Several
+	// are a whole set, so the trial opens with exactly those.
+	const trialQuery = $derived(list && `?${modules.length === 1 ? 'with' : 'modules'}=${list}`);
+	const pricingQuery = $derived(list && `?modules=${list}`);
 	const clicked = (cta: string) => () => track('cta_click', { cta, location });
 </script>
 
 <div class="cta">
-	<a class="fv-btn fv-btn--primary fv-btn--lg" href={`/trial${query}`} onclick={clicked('trial')}>
+	<a class="fv-btn fv-btn--primary fv-btn--lg" href={`/trial${trialQuery}`} onclick={clicked('trial')}>
 		Start free trial
 	</a>
 	{#if showPricing}
 		<a
 			class="fv-btn fv-btn--ghost fv-btn--lg"
-			href={`/pricing${query}`}
+			href={`/pricing${pricingQuery}`}
 			onclick={clicked('pricing')}>See pricing</a
 		>
 	{/if}

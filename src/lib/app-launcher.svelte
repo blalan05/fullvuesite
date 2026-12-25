@@ -27,6 +27,13 @@
 	let stripSignedOutQueued = $state(false);
 	let offline = $state(false);
 
+	const LOOKUP_MESSAGES = {
+		'not-found': 'We could not find that company. Check the address with whoever runs FullVue for you.',
+		throttled: 'That was a lot of tries. Wait a minute, then try again.',
+		unavailable:
+			'We cannot look that up right now. Try again in a minute, or type your full address, such as your-company.fullvue.io, in the browser.'
+	};
+
 	const canContinue = $derived(subdomain.trim().length > 0 && !submitting);
 
 	function lastTenantHost(): string | null {
@@ -84,8 +91,7 @@
 		try {
 			const host = hostFromSlug(subdomain);
 			if (!host) {
-				errorMessage =
-					"We couldn't find that company. Check the subdomain with your administrator.";
+				errorMessage = LOOKUP_MESSAGES['not-found'];
 				return;
 			}
 
@@ -102,16 +108,15 @@
 				return;
 			}
 
-			const tenant = await resolveTenant(subdomain);
+			const found = await resolveTenant(subdomain);
 
-			if (!tenant) {
-				errorMessage =
-					"We couldn't find that company. Check the subdomain with your administrator.";
+			if (!found.ok) {
+				errorMessage = LOOKUP_MESSAGES[found.reason];
 				return;
 			}
 
-			rememberTenant(tenant.slug, tenant.name);
-			goToTenant(tenant.slug);
+			rememberTenant(found.slug);
+			goToTenant(found.slug);
 		} catch {
 			errorMessage = navigator.onLine
 				? 'Something went wrong. Please try again.'
