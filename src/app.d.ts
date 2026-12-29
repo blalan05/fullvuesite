@@ -1,10 +1,10 @@
-// See https://kit.svelte.dev/docs/types#app
+// See https://svelte.dev/docs/kit/types#app
 // for information about these interfaces
+import type { Faq } from '#lib/structured-data.ts';
 
 declare global {
 	interface Window {
 		dataLayer?: unknown[];
-		gtag?: (...args: unknown[]) => void;
 	}
 
 	namespace App {
@@ -14,10 +14,12 @@ declare global {
 		}
 		interface PageData {
 			isAppLauncher?: boolean;
-			pageTitle?: string | null;
 			metaTitle?: string;
 			metaDescription?: string;
-			metaKeywords?: string;
+			/** This page's name in the breadcrumb. */
+			crumb?: string;
+			/** Questions shown on the page; also published as structured data. */
+			faq?: Faq[];
 		}
 		// interface Platform {}
 	}

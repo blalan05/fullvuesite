@@ -1,0 +1,44 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { MODULES, PRICED_MODULES } from './catalog.ts';
+import {
+	FIELD_SERVICE_BUNDLE,
+	FULL_SUITE_BUNDLE,
+	annualPrice,
+	employeeBand,
+	perMonthBilledAnnually,
+	perMonthBilledMonthly
+} from './pricing.ts';
+
+const cents = (amount: number) => Math.round(amount * 100) / 100;
+
+test('the catalog has every FullVue module once', () => {
+	assert.equal(MODULES.length, 26);
+	assert.equal(new Set(MODULES.map((mod) => mod.key)).size, 26);
+	assert.equal(new Set(MODULES.map((mod) => mod.slug)).size, 26);
+	assert.equal(PRICED_MODULES.length, 20);
+});
+
+test('prices match the published examples at ten employees', () => {
+	const examples: [Parameters<typeof annualPrice>[0], number, number, number][] = [
+		[['core'], 1500, 125, 140.63],
+		[FIELD_SERVICE_BUNDLE.keys, 2900, 241.67, 271.88],
+		[FULL_SUITE_BUNDLE.keys, 5500, 458.33, 515.63]
+	];
+	for (const [keys, year, monthOnAnnual, monthOnMonthly] of examples) {
+		assert.equal(annualPrice(keys), year);
+		assert.equal(cents(perMonthBilledAnnually(year)), monthOnAnnual);
+		assert.equal(cents(perMonthBilledMonthly(year)), monthOnMonthly);
+	}
+});
+
+test('employees round up to the next five, and ten or fewer pay the listed price', () => {
+	assert.deepEqual([1, 10, 11, 15, 16, 50].map(employeeBand), [10, 10, 15, 15, 20, 50]);
+	assert.equal(annualPrice(['core'], 1), 1500);
+	assert.equal(annualPrice(['core'], 12), 1500 * 1.15);
+	assert.equal(annualPrice(['core', 'sds'], 20), 1500 * 1.3 + 50 * 2);
+});
+
+test('a module without a price never adds to a total', () => {
+	assert.equal(annualPrice(['core', 'printing', 'signage', 'fittings', 'ai', 'sms', 'email']), 1500);
+});

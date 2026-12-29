@@ -7,30 +7,64 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<script>
 			(function () {
+				var root = document.documentElement;
+				var device = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+				var theme = device;
 				try {
 					var stored = localStorage.getItem('fv-site-theme');
-					var theme =
-						stored === 'light' || stored === 'dark'
-							? stored
-							: window.matchMedia('(prefers-color-scheme: dark)').matches
-								? 'dark'
-								: 'light';
-					document.documentElement.dataset.theme = theme;
-					document.documentElement.style.colorScheme = theme;
+					if (stored === 'light' || stored === 'dark') theme = stored;
 				} catch (e) {
-					document.documentElement.dataset.theme = 'dark';
+					// Storage is blocked, so the page follows the device.
 				}
+				root.dataset.theme = theme;
+				root.style.colorScheme = theme;
+				if (theme === device) return;
+				// The visitor picked the other theme: point the pictures at it as they arrive.
+				var watcher = new MutationObserver(function () {
+					document.querySelectorAll('source[media*="prefers"]').forEach(function (source) {
+						source.media = source.media.indexOf(theme) > 0 ? 'all' : 'not all';
+					});
+				});
+				watcher.observe(root, { childList: true, subtree: true });
+				addEventListener('DOMContentLoaded', function () {
+					watcher.disconnect();
+				});
 			})();
 		</script>
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link
-			href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Lexend:wght@450;550;650&display=swap"
-			rel="stylesheet"
-		/>
-		<link rel="stylesheet" href="%sveltekit.assets%/root.css" />
-		<link rel="preconnect" href="https://www.youtube.com" />
-		<link rel="preconnect" href="https://i.ytimg.com" />
+		<noscript>
+			<style>
+				/* Without scripts the menu button cannot work, so show the links. */
+				@media (max-width: 1019px) {
+					.site-header {
+						position: static !important;
+					}
+					.bar {
+						flex-wrap: wrap;
+						height: auto !important;
+					}
+					#site-menu {
+						position: static !important;
+						order: 2;
+						visibility: visible !important;
+						opacity: 1 !important;
+						box-shadow: none !important;
+					}
+					#site-menu ul {
+						display: flex;
+						flex-wrap: wrap;
+						padding: 0 !important;
+						column-gap: 1rem;
+					}
+					#site-menu a {
+						padding: 0.5rem 0 !important;
+						border: 0 !important;
+					}
+					.menu-button {
+						display: none !important;
+					}
+				}
+			</style>
+		</noscript>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">

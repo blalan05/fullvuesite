@@ -1,2 +1,41 @@
 # Canonical host: apex only
 https://www.fullvue.io/* https://fullvue.io/:splat 301!
+
+# app.fullvue.io is the app launcher, which lives at "/" only. Marketing pages
+# are plain files, and Netlify serves files before hooks.server.js runs, so the
+# app host needs these rules to stay the launcher. Add a line for each new
+# top-level section.
+https://app.fullvue.io/company/* https://app.fullvue.io/ 302!
+https://app.fullvue.io/compare/* https://app.fullvue.io/ 302!
+https://app.fullvue.io/contact/* https://app.fullvue.io/ 302!
+https://app.fullvue.io/erp/* https://app.fullvue.io/ 302!
+https://app.fullvue.io/features/* https://app.fullvue.io/ 302!
+https://app.fullvue.io/industries/* https://app.fullvue.io/ 302!
+https://app.fullvue.io/integrations/* https://app.fullvue.io/ 302!
+https://app.fullvue.io/modules/* https://app.fullvue.io/ 302!
+https://app.fullvue.io/pricing/* https://app.fullvue.io/ 302!
+https://app.fullvue.io/privacypolicy/* https://app.fullvue.io/ 302!
+https://app.fullvue.io/subscription-agreement/* https://app.fullvue.io/ 302!
+https://app.fullvue.io/termsofuse/* https://app.fullvue.io/ 302!
+https://app.fullvue.io/thank-you/* https://app.fullvue.io/ 302!
+https://app.fullvue.io/trial/* https://app.fullvue.io/ 302!
+
+# Old module addresses.
+/ai /modules/ai 301
+/modules/payroll /modules/attendance 301
+/modules/equipment /modules/assets 301
+/modules/it-database /modules/assets 301
+
+# Trades that share a page. Each target has a section for the old page's trade.
+# Keep these for at least a year.
+/industries/carpentry /industries/remodeling 301
+/industries/painting /industries/remodeling 301
+/industries/roofing /industries/remodeling 301
+/industries/handyman /industries/remodeling 301
+/industries/chimney-maintenance /industries/fireplace 301
+/industries/lawn-care /industries/landscaping 301
+/industries/plowing /industries/landscaping 301
+/industries/crane-and-rigging /modules/rentals 301
+/industries/home-cleaning /industries 301
+/industries/window-cleaning /industries 301
+/industries/pest-control /industries 301

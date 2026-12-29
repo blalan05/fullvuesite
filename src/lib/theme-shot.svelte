@@ -1,15 +1,17 @@
 <script lang="ts">
-	import { browser } from '$app/env';
-	import type { SiteTheme } from '#lib/theme.svelte.ts';
+	import { SHOT_SIZES, shotSrcset, type ShotDevice } from '#lib/shots.ts';
+	import { theme, type SiteTheme } from '#lib/theme.svelte.ts';
 
 	interface Props {
-		/** Folder under /shots, e.g. landing, jobs, ai */
+		/** Folder under /shots, such as landing, jobs or ai. */
 		slug: string;
 		alt: string;
-		/** Prefer desktop for galleries; phone for mobile hero stacks */
-		device?: 'desktop' | 'tablet' | 'phone';
+		device?: ShotDevice;
 		class?: string;
-		loading?: 'lazy' | 'eager';
+		/** Set on the one picture a visitor sees first. */
+		priority?: boolean;
+		/** How wide the picture is drawn, as an HTML `sizes` value. */
+		sizes?: string;
 	}
 
 	let {
@@ -17,65 +19,35 @@
 		alt,
 		device = 'desktop',
 		class: className = '',
-		loading = 'lazy'
+		priority = false,
+		sizes
 	}: Props = $props();
 
-	function readPainted(): SiteTheme {
-		if (!browser) return 'dark';
-		const t = document.documentElement.dataset.theme;
-		return t === 'light' || t === 'dark' ? t : 'dark';
-	}
+	const size = $derived(SHOT_SIZES[device]);
 
-	let painted: SiteTheme = $state(readPainted());
-
-	$effect(() => {
-		if (!browser) return;
-
-		const sync = () => {
-			painted = readPainted();
-		};
-		sync();
-
-		const obs = new MutationObserver(sync);
-		obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-		return () => obs.disconnect();
-	});
-
-	const preferredSrc = $derived(`/shots/${slug}/${device}-${painted}.webp`);
-	const fallbackSrc = $derived(
-		`/shots/${slug}/${device}-${painted === 'dark' ? 'light' : 'dark'}.webp`
-	);
-
-	let activeSrc = $state('');
-
-	$effect(() => {
-		const preferred = preferredSrc;
-		const fallback = fallbackSrc;
-
-		if (!browser) {
-			activeSrc = preferred;
-			return;
-		}
-
-		let cancelled = false;
-		activeSrc = preferred;
-
-		const probe = new Image();
-		probe.onload = () => {
-			if (!cancelled) activeSrc = preferred;
-		};
-		probe.onerror = () => {
-			if (!cancelled) activeSrc = fallback;
-		};
-		// Cache-bust the probe only — display URL stays clean.
-		probe.src = `${preferred}?probe=1`;
-
-		return () => {
-			cancelled = true;
-		};
-	});
+	// The device's setting picks the picture, until the visitor picks a theme.
+	const mediaFor = (value: SiteTheme) => {
+		if (theme.override === null) return `(prefers-color-scheme: ${value})`;
+		return theme.override === value ? 'all' : 'not all';
+	};
 </script>
 
-{#if activeSrc}
-	<img src={activeSrc} {alt} {loading} class={className} data-theme-shot={painted} />
-{/if}
+<picture>
+	<source
+		media={mediaFor('light')}
+		srcset={shotSrcset(slug, device, 'light')}
+		sizes={sizes ?? size.sizes}
+	/>
+	<img
+		src={`/shots/${slug}/${device}-dark-${size.smaller[0]}.webp`}
+		srcset={shotSrcset(slug, device, 'dark')}
+		sizes={sizes ?? size.sizes}
+		width={size.width}
+		height={size.height}
+		{alt}
+		class={className}
+		loading={priority ? 'eager' : 'lazy'}
+		fetchpriority={priority ? 'high' : undefined}
+		decoding={priority ? 'sync' : 'async'}
+	/>
+</picture>

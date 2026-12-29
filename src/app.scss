@@ -1,0 +1,418 @@
+/* Fonts are served from this site: no third-party request before the first
+   paint. The two "Fallback" faces are Arial stretched to the web fonts' width
+   and line height, so text does not move when the real font arrives. */
+@font-face {
+  font-family: 'IBM Plex Sans Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 700;
+  src: url('@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2')
+    format('woff2');
+}
+
+@font-face {
+  font-family: 'Lexend Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource-variable/lexend/files/lexend-latin-wght-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Plex Fallback';
+  src: local('Arial'), local('Liberation Sans'), local('Roboto');
+  size-adjust: 101.2%;
+  ascent-override: 101.28%;
+  descent-override: 27.17%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Lexend Fallback';
+  src: local('Arial'), local('Liberation Sans'), local('Roboto');
+  size-adjust: 110.6%;
+  ascent-override: 90.41%;
+  descent-override: 22.6%;
+  line-gap-override: 0%;
+}
+
+:root,
+html[data-theme='dark'] {
+  --fv-bg-page: #171a1f;
+  --fv-bg-elevated: #1e232b;
+  --fv-bg-card: #262c36;
+  --fv-bg-card-shine: linear-gradient(
+    155deg,
+    rgba(90, 140, 195, 0.12) 0%,
+    rgba(38, 44, 54, 0.98) 38%,
+    rgba(38, 44, 54, 0.98) 62%,
+    rgba(65, 106, 152, 0.08) 100%
+  );
+  --fv-border: rgba(255, 255, 255, 0.085);
+  --fv-border-strong: rgba(255, 255, 255, 0.16);
+  --fv-text: #f4f6f8;
+  --fv-text-muted: #b0b8c4;
+  --fv-accent: #416a98;
+  --fv-accent-hover: #74a5da;
+  --fv-accent-muted: rgba(65, 106, 152, 0.42);
+  --fv-glow-accent: rgba(92, 142, 196, 0.22);
+  --fv-focus-ring: #9ec0e8;
+  --fv-danger-text: #ff9d97;
+  --fv-nav-bg: rgba(23, 26, 31, 0.78);
+  --fv-field-bg: rgba(12, 14, 18, 0.55);
+  --fv-field-bg-focus: rgba(12, 14, 18, 0.75);
+  --fv-card-shadow: 0 16px 48px rgba(0, 0, 0, 0.42);
+  --fv-radius-sm: 6px;
+  --fv-radius-md: 10px;
+  --fv-radius-lg: 14px;
+  --fv-space-1: 4px;
+  --fv-space-2: 8px;
+  --fv-space-3: 12px;
+  --fv-space-4: 16px;
+  --fv-space-5: 24px;
+  --fv-space-6: 32px;
+  --fv-space-7: 48px;
+  --fv-max-content: 1120px;
+  --fv-font-body: 'IBM Plex Sans Variable', 'Plex Fallback', system-ui, sans-serif;
+  --fv-font-display: 'Lexend Variable', 'Lexend Fallback', var(--fv-font-body);
+  --fv-header-height: 60px;
+  --fv-page-glow-1: rgba(65, 106, 152, 0.18);
+  --fv-page-glow-2: rgba(120, 90, 180, 0.07);
+}
+
+@mixin light {
+  --fv-bg-page: #f0f3f7;
+  --fv-bg-elevated: #ffffff;
+  --fv-bg-card: #ffffff;
+  --fv-bg-card-shine: linear-gradient(
+    155deg,
+    rgba(65, 106, 152, 0.08) 0%,
+    rgba(255, 255, 255, 0.98) 38%,
+    rgba(255, 255, 255, 0.98) 62%,
+    rgba(65, 106, 152, 0.05) 100%
+  );
+  --fv-border: rgba(20, 30, 45, 0.08);
+  --fv-border-strong: rgba(20, 30, 45, 0.16);
+  --fv-text: #1a2330;
+  --fv-text-muted: #5a6678;
+  --fv-accent: #3a6290;
+  --fv-accent-hover: #2f5a8c;
+  --fv-accent-muted: rgba(65, 106, 152, 0.2);
+  --fv-glow-accent: rgba(65, 106, 152, 0.12);
+  --fv-focus-ring: #416a98;
+  --fv-danger-text: #b3261e;
+  --fv-nav-bg: rgba(255, 255, 255, 0.86);
+  --fv-field-bg: rgba(255, 255, 255, 0.9);
+  --fv-field-bg-focus: #ffffff;
+  --fv-card-shadow: 0 16px 40px rgba(30, 45, 70, 0.1);
+  --fv-page-glow-1: rgba(65, 106, 152, 0.1);
+  --fv-page-glow-2: rgba(120, 90, 180, 0.04);
+}
+
+html[data-theme='light'] {
+  @include light;
+}
+
+/* Scripts are off, so nothing picked a theme. The pictures follow the device too. */
+@media (prefers-color-scheme: light) {
+  html:not([data-theme]) {
+    @include light;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -moz-text-size-adjust: none;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--fv-header-height) + 16px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background-color: var(--fv-bg-page);
+  background-image:
+    radial-gradient(ellipse 85% 55% at 15% -5%, var(--fv-page-glow-1), transparent 45%),
+    radial-gradient(ellipse 70% 50% at 95% 15%, var(--fv-page-glow-2), transparent 42%),
+    radial-gradient(
+      ellipse 120% 80% at 50% -20%,
+      var(--fv-accent-muted),
+      transparent 55%
+    );
+  color: var(--fv-text);
+  font-family: var(--fv-font-body);
+  font-size: 16px;
+  min-height: 100vh;
+  line-height: 1.55;
+  margin: 0;
+}
+
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+blockquote,
+dl,
+dd {
+  margin-block-end: 0;
+}
+
+ul[role='list'],
+ol[role='list'] {
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+button,
+input {
+  line-height: 1.15;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--fv-font-display);
+  font-weight: 550;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(1.85rem, 4vw, 2.6rem);
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  letter-spacing: -0.015em;
+}
+
+h3 {
+  font-size: clamp(1.2rem, 2.2vw, 1.45rem);
+}
+
+/* :where() so that any class, Svelte's own included, can still change it. */
+:where(a) {
+  text-decoration-skip-ink: auto;
+  color: var(--fv-accent-hover);
+}
+
+:where(a:hover) {
+  color: var(--fv-accent);
+}
+
+:where(html[data-theme='dark'] a:hover) {
+  color: #c5daf4;
+}
+
+:focus-visible {
+  outline: 2px solid var(--fv-focus-ring);
+  outline-offset: 3px;
+}
+
+img,
+picture {
+  max-width: 100%;
+  display: block;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+textarea:not([rows]) {
+  min-height: 10em;
+}
+
+:target {
+  scroll-margin-block: 5ex;
+}
+
+main.site-main {
+  max-width: var(--fv-max-content);
+  margin: 0 auto;
+  padding: var(--fv-space-5) var(--fv-space-4) calc(var(--fv-space-7) + 48px);
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  main.site-main {
+    padding-left: var(--fv-space-5);
+    padding-right: var(--fv-space-5);
+  }
+}
+
+.fv-muted {
+  color: var(--fv-text-muted);
+}
+
+.fv-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.fv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--fv-space-2);
+  padding: 0.55rem 1.15rem;
+  font-family: var(--fv-font-display);
+  font-weight: 550;
+  font-size: 0.95rem;
+  border-radius: var(--fv-radius-sm);
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.fv-btn--lg {
+  padding: 0.75rem 1.4rem;
+  font-size: 1.02rem;
+}
+
+.fv-btn--primary {
+  background: linear-gradient(180deg, #4873a4 0%, var(--fv-accent) 100%);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.12) inset,
+    0 4px 14px rgba(0, 0, 0, 0.35),
+    0 0 24px rgba(65, 106, 152, 0.35);
+}
+
+.fv-btn--primary:hover {
+  background: linear-gradient(180deg, #4a78ac 0%, #40699a 100%);
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.14) inset,
+    0 8px 22px rgba(0, 0, 0, 0.4),
+    0 0 32px rgba(65, 106, 152, 0.45);
+}
+
+.fv-btn--primary:active {
+  transform: translateY(0);
+}
+
+.fv-btn--ghost {
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--fv-text);
+  border-color: var(--fv-border-strong);
+  backdrop-filter: blur(8px);
+}
+
+.fv-btn--ghost:hover {
+  border-color: var(--fv-accent-hover);
+  color: var(--fv-text);
+  background: rgba(65, 106, 152, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fv-btn--primary:hover {
+    transform: none;
+  }
+}
+
+.fv-card {
+  position: relative;
+  background: var(--fv-bg-card-shine);
+  border: 1px solid var(--fv-border);
+  border-radius: var(--fv-radius-lg);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+    var(--fv-card-shadow),
+    0 0 100px -40px var(--fv-glow-accent);
+}
+
+html[data-theme='light'] .fv-card {
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.65) inset,
+    var(--fv-card-shadow),
+    0 0 80px -48px var(--fv-glow-accent);
+}
+
+/* Subtle top edge light */
+.fv-card::after {
+  content: '';
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 0;
+  height: 1px;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(140, 180, 228, 0.45),
+    transparent
+  );
+  pointer-events: none;
+}
+
+.fv-field {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--fv-radius-sm);
+  background: var(--fv-field-bg);
+  border: 1px solid var(--fv-border-strong);
+  color: var(--fv-text);
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    background 0.15s ease;
+}
+
+.fv-field::placeholder {
+  color: color-mix(in srgb, var(--fv-text-muted) 70%, transparent);
+}
+
+.fv-field:hover {
+  border-color: color-mix(in srgb, var(--fv-text) 22%, transparent);
+}
+
+.fv-field:focus {
+  outline: none;
+  border-color: var(--fv-accent-hover);
+  box-shadow: 0 0 0 3px rgba(65, 106, 152, 0.28);
+  background: var(--fv-field-bg-focus);
+}

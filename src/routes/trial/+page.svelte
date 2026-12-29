@@ -1,659 +1,854 @@
-<script>
-	import { onMount } from 'svelte';
+<script lang="ts">
+	import { browser } from '$app/env';
+	import { onMount, tick } from 'svelte';
+	import { track } from '#lib/analytics.ts';
+	import Breadcrumb from '#lib/breadcrumb.svelte';
+	import { isModuleKey, moduleByKey, MODULE_GROUPS, PRICED_MODULES } from '#lib/catalog.ts';
 	import { LEGAL } from '#lib/legal.js';
+	import { modulesInQuery, neededBy, settlePicks } from '#lib/picks.ts';
+	import { FIELD_SERVICE_BUNDLE } from '#lib/pricing.ts';
+	import {
+		COMPANY_SIZES,
+		FIELD_MESSAGES,
+		MAX_LENGTH,
+		readTrial,
+		type TrialAnswer,
+		type TrialCreated,
+		type TrialField,
+		type TrialModule,
+		type TrialModulesAnswer
+	} from '#lib/trial.ts';
 
-	// The same six bands the control plane validates. Deliberately denser at the
-	// small end — two bands at or below ten people. Optional: a blank answer is
-	// fine, because trials run without a seat cap.
-	const COMPANY_SIZES = [
-		{ key: '1-5', label: '1 – 5 employees' },
-		{ key: '6-10', label: '6 – 10 employees' },
-		{ key: '11-20', label: '11 – 20 employees' },
-		{ key: '21-50', label: '21 – 50 employees' },
-		{ key: '51-250', label: '51 – 250 employees' },
-		{ key: '250+', label: 'More than 250' }
-	];
+	/** Kept for this browser tab, so a refresh does not lose the address. */
+	const SAVED_KEY = 'fv-trial-result';
+	const GIVE_UP_MS = 25_000;
+	const SLOW_MS = 5_000;
 
-	// Mirrors the control plane's phone guard so a bad number is caught by the
-	// browser rather than coming back as a generic error. Parens are escaped
-	// because browsers compile `pattern` with the RegExp `v` flag.
-	const PHONE_PATTERN = '[0-9+\\(\\)\\-.\\s]{7,40}';
+	interface Created extends TrialCreated {
+		email: string;
+		modules: string[];
+	}
+
+	// The site's own list: what the form shows until the Console answers, and if
+	// it does not. Modules without a price wait for the Console to offer them.
+	const OWN_LIST: TrialModule[] = PRICED_MODULES.map((mod) => ({
+		key: mod.key,
+		label: mod.name,
+		description: mod.summary,
+		required: mod.key === 'core'
+	}));
 
 	let companyName = $state('');
 	let firstName = $state('');
 	let lastName = $state('');
 	let contactEmail = $state('');
 	let phone = $state('');
-	let companySize = $state('');
-	// Clickwrap: starts unchecked and must be affirmatively ticked. The server
-	// refuses signups without it and stamps the accepted document versions into
-	// the control-plane record, so keep this a real checkbox — not pre-checked.
-	let acceptedTerms = $state(false);
-	let website = $state(''); // honeypot
+	// On a slow connection people pick a size before the scripts arrive. The other
+	// fields keep what was typed by themselves; a list does not.
+	const sizeSoFar = browser && document.querySelector<HTMLSelectElement>('#trial-size')?.value;
+	let companySize = $state(sizeSoFar || '');
+	// Starts empty on purpose: agreeing has to be something the visitor does.
+	let termsAccepted = $state(false);
+	let website = $state('');
 
-	/** @type {{ key: string, label: string, description: string, required: boolean }[]} */
-	let modules = $state([]);
-	/** @type {Record<string, boolean>} */
-	let selected = $state({});
-	let modulesLoading = $state(true);
-	let modulesFailed = $state(false);
-	// True when the list came from the hardcoded fallback instead of the control
-	// plane — the picker still works, but the visitor deserves to know.
-	let modulesFallback = $state(false);
+	let offered: TrialModule[] = $state(OWN_LIST);
+	let picked: string[] = $state([...FIELD_SERVICE_BUNDLE.keys]);
 
-	// The success payload survives a refresh: without it, a reload of this page
-	// loses the workspace address the visitor was just told to bookmark.
-	const RESULT_STORAGE_KEY = 'fv-trial-result';
+	/** Names of modules the visitor asked for that cannot be tried online. */
+	let leftOut: string[] = $state([]);
+	let ownPicks = $state(false);
 
-	let submitting = $state(false);
-	/** @type {{ slug?: string, instanceUrl?: string, trialEndsAt?: string, provisioning?: string | null, emailQueued?: boolean } | null} */
-	let result = $state(null);
-	/** @type {string[]} */
-	let chosenLabels = $state([]);
-	let errorMessage = $state('');
+	// The button waits for the scripts, or an early press would lose what was typed.
+	let ready = $state(false);
+	let sending = $state(false);
+	let slow = $state(false);
+	let badField: TrialField | null = $state(null);
+	let problem = $state('');
+	let created = $state<Created | null>(null);
 
-	// Required modules are switched on for every workspace; the control plane
-	// adds them back regardless, but send them so the request says what we showed.
-	const chosenKeys = $derived(
-		modules.filter((mod) => mod.required || selected[mod.key]).map((mod) => mod.key)
-	);
+	let started = false;
+	let form: HTMLFormElement | undefined = $state();
+	let successHeading: HTMLHeadingElement | undefined = $state();
 
-	onMount(async () => {
-		try {
-			const saved = sessionStorage.getItem(RESULT_STORAGE_KEY);
-			if (saved) {
-				const parsed = JSON.parse(saved);
-				if (parsed?.result?.slug) {
-					result = parsed.result;
-					chosenLabels = Array.isArray(parsed.chosenLabels) ? parsed.chosenLabels : [];
-				}
-			}
-		} catch {
-			// Storage blocked or the payload rotted — the form just renders fresh.
-		}
-		try {
-			const response = await fetch('/api/trial-modules');
-			const data = await response.json();
-			if (!response.ok || !Array.isArray(data?.modules) || data.modules.length === 0) {
-				throw new Error('no modules');
-			}
-			modules = data.modules;
-			modulesFallback = data.fallback === true;
-			selected = Object.fromEntries(modules.map((mod) => [mod.key, mod.required === true]));
-		} catch {
-			modulesFailed = true;
-		} finally {
-			modulesLoading = false;
-		}
+	const label = (mod: TrialModule) => (isModuleKey(mod.key) ? moduleByKey(mod.key).name : mod.label);
+	const describe = (mod: TrialModule) =>
+		isModuleKey(mod.key) ? moduleByKey(mod.key).summary : mod.description;
+
+	// A module that needs another one brings it along.
+	let settled: string[] = [];
+	$effect(() => {
+		const next = settlePicks(settled, picked, (key) => offered.some((mod) => mod.key === key));
+		settled = next;
+		if (next.length !== picked.length || next.some((key) => !picked.includes(key))) picked = next;
 	});
 
-	/** @param {SubmitEvent} event */
-	async function startTrial(event) {
+	const chosen = $derived(offered.filter((mod) => mod.required || picked.includes(mod.key)));
+
+	const groups = $derived.by(() => {
+		const known = MODULE_GROUPS.map((group) => ({
+			title: group.title,
+			modules: group.modules.flatMap((mod) => offered.find((entry) => entry.key === mod.key) ?? [])
+		}));
+		const other = offered.filter((entry) => !isModuleKey(entry.key));
+		return [...known, { title: 'More', modules: other }].filter((group) => group.modules.length);
+	});
+
+	/** Takes the Console's list, and leaves out any picked module that is not on it. */
+	async function loadOffered() {
+		try {
+			const response = await fetch('/api/trial-modules', { cache: 'no-store' });
+			const { modules } = (await response.json()) as TrialModulesAnswer;
+			if (modules?.length) offered = modules;
+		} catch {
+			// The form already has a list to work with.
+		}
+		const keys = new Set(offered.map((mod) => mod.key));
+		const missing = picked.filter((key) => !keys.has(key));
+		picked = picked.filter((key) => keys.has(key));
+		leftOut = missing.map((key) => (isModuleKey(key) ? moduleByKey(key).name : key));
+	}
+
+	onMount(() => {
+		try {
+			const saved = JSON.parse(sessionStorage.getItem(SAVED_KEY) ?? 'null');
+			if (saved?.slug && saved.email) created = saved;
+		} catch {
+			// Storage is blocked, or an older version wrote it. Start fresh.
+		}
+
+		const exact = modulesInQuery(location.search);
+		const extra = modulesInQuery(location.search, 'with');
+		if (exact.length) picked = exact;
+		else if (extra.length) picked = [...new Set([...picked, ...extra])];
+		ownPicks = exact.length > 0;
+
+		ready = true;
+		void loadOffered();
+	});
+
+	function begin() {
+		if (started) return;
+		started = true;
+		const query = new URLSearchParams(location.search);
+		const cameWithPicks = query.has('modules') || query.has('with');
+		track('trial_form_start', { from: cameWithPicks ? 'picked-modules' : 'plain' });
+	}
+
+	async function fail(message: string, reason: string, field: TrialField | null = null) {
+		problem = message;
+		badField = field;
+		track('trial_error', { reason: field ? `field:${field}` : reason });
+		if (!field) return;
+		await tick();
+		const input = form?.elements.namedItem(field);
+		if (input instanceof HTMLElement) {
+			const box = input.closest('details');
+			if (box) box.open = true;
+			input.focus();
+		}
+	}
+
+	async function send(event: SubmitEvent) {
 		event.preventDefault();
-		errorMessage = '';
-		// The browser blocks an incomplete form first; this is the fallback for
-		// anything that submits anyway, using the same error treatment.
-		if (!firstName.trim() || !lastName.trim()) {
-			errorMessage = 'Add your first and last name so we know whose workspace this is.';
-			return;
-		}
-		if (!contactEmail.trim()) {
-			errorMessage = 'Add a work email — that’s where your login details go.';
-			return;
-		}
-		if (!acceptedTerms) {
-			errorMessage =
-				'Please review and accept the Subscription Agreement and Privacy Policy to start your trial.';
-			return;
-		}
-		submitting = true;
-		const submittedKeys = chosenKeys;
+		if (sending) return;
+		problem = '';
+		badField = null;
+
+		const names = chosen.map(label);
+		const read = readTrial({
+			companyName,
+			firstName,
+			lastName,
+			contactEmail,
+			phone,
+			companySize,
+			modules: chosen.map((mod) => mod.key),
+			termsAccepted
+		});
+		if (!read.ok) return fail(FIELD_MESSAGES[read.field], 'field', read.field);
+
+		sending = true;
+		const slowTimer = setTimeout(() => (slow = true), SLOW_MS);
+		track('trial_submit', { modules: names.length });
 		try {
 			const response = await fetch('/api/start-trial', {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({
-					companyName,
-					firstName,
-					lastName,
-					contactEmail,
-					phone,
-					companySize,
-					modules: submittedKeys,
-					termsAccepted: acceptedTerms,
-					website
-				})
+				body: JSON.stringify({ ...read.trial, website }),
+				signal: AbortSignal.timeout(GIVE_UP_MS)
 			});
-			const data = await response.json().catch(() => ({}));
-
-			if (response.ok && data.ok) {
-				chosenLabels = modules
-					.filter((mod) => submittedKeys.includes(mod.key))
-					.map((mod) => mod.label);
-				result = data;
-				try {
-					sessionStorage.setItem(RESULT_STORAGE_KEY, JSON.stringify({ result: data, chosenLabels }));
-				} catch {
-					// Storage blocked — the card still renders for this visit.
-				}
-				if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
-					window.gtag('event', 'generate_lead', { form: 'trial' });
-				}
-			} else if (response.status === 409) {
-				errorMessage =
-					'That email already has a FullVue workspace. Contact us and we’ll get you back into it.';
-			} else if (response.status === 429) {
-				errorMessage = 'Too many attempts — give it a minute and try again.';
-			} else if (response.status === 400 && data.reason === 'invalid') {
-				errorMessage =
-					'One of the selected modules is no longer available. Reload the page and try again.';
-			} else if (response.status === 400 && data.reason === 'bad-request') {
-				errorMessage =
-					'Check your details — company, first and last name, and work email are required, and the agreement box must be checked.';
-			} else if (response.status === 504 || data.reason === 'upstream-timeout') {
-				// The request may have landed after our wait gave up: a retry would
-				// hit the duplicate-email guard, so steer to the inbox instead.
-				errorMessage =
-					'That took longer than expected. If a welcome email arrives in the next few minutes, your workspace was created — don’t submit again. Otherwise, try once more or contact us.';
-			} else {
-				errorMessage = 'Something went wrong starting your trial. Try again, or contact us.';
-			}
+			const answer = (await response.json()) as TrialAnswer;
+			if (answer.ok) await succeed({ ...answer, email: read.trial.contactEmail, modules: names });
+			else await explain(answer);
 		} catch {
-			errorMessage = 'Something went wrong starting your trial. Try again, or contact us.';
+			// Too slow, the signal dropped, or the answer made no sense.
+			await explain({ ok: false, reason: 'unsure' });
 		} finally {
-			submitting = false;
+			clearTimeout(slowTimer);
+			slow = false;
+			sending = false;
 		}
 	}
 
-	/** @param {string} iso */
-	function trialEndDate(iso) {
+	async function succeed(result: Created) {
+		created = result;
+		track('generate_lead', { form: 'trial' });
 		try {
-			return new Date(iso).toLocaleDateString(undefined, {
-				month: 'long',
-				day: 'numeric',
-				year: 'numeric'
-			});
+			sessionStorage.setItem(SAVED_KEY, JSON.stringify(result));
 		} catch {
-			return '';
+			// Storage is blocked. The address still shows on this visit.
+		}
+		await tick();
+		successHeading?.focus();
+	}
+
+	async function explain(answer: Extract<TrialAnswer, { ok: false }>) {
+		switch (answer.reason) {
+			case 'field': {
+				const field = answer.field ?? 'contactEmail';
+				return fail(FIELD_MESSAGES[field], 'field', field);
+			}
+			case 'modules': {
+				await loadOffered();
+				const names = list(leftOut);
+				leftOut = [];
+				return fail(
+					names
+						? `We left out ${names}, which cannot be tried right now. Press the button again.`
+						: 'One of those modules cannot be tried right now. Open the list, uncheck any you can do without, and try again.',
+					'modules'
+				);
+			}
+			case 'exists':
+				return fail(
+					'That email already has a FullVue workspace. Check your inbox for the address.',
+					'exists'
+				);
+			case 'throttled': {
+				return fail(
+					`There have been too many tries. Wait ${waitFor(answer.retryAfter ?? 60)} and try again.`,
+					'throttled'
+				);
+			}
+			case 'unsure':
+				// It may have worked without the answer reaching us. A second try would
+				// be refused as a duplicate, so point to the inbox first.
+				return fail(
+					'We did not get an answer, so we cannot tell if it worked. Check your email in a few minutes. If nothing comes, try again.',
+					'unsure'
+				);
+			default:
+				return fail(
+					'We could not start your trial just now. Try again in a minute.',
+					'unavailable'
+				);
 		}
 	}
+
+	async function startOver() {
+		created = null;
+		started = false;
+		termsAccepted = false;
+		// The Console allows one workspace for each email, so the same one would be refused.
+		contactEmail = '';
+		try {
+			sessionStorage.removeItem(SAVED_KEY);
+		} catch {
+			// Nothing was saved.
+		}
+		await tick();
+		const first = form?.elements.namedItem('companyName');
+		if (first instanceof HTMLElement) first.focus();
+	}
+
+	/** "a minute", "20 minutes", "about 3 hours". */
+	function waitFor(seconds: number): string {
+		const minutes = Math.max(1, Math.ceil(seconds / 60));
+		if (minutes === 1) return 'a minute';
+		if (minutes <= 90) return `${minutes} minutes`;
+		return `about ${Math.ceil(minutes / 60)} hours`;
+	}
+
+	const list = (names: string[]) => new Intl.ListFormat('en-US').format(names);
+
+	function longDate(iso: string | null): string {
+		const date = new Date(iso ?? '');
+		if (Number.isNaN(date.getTime())) return '';
+		return date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+	}
+
+	const lastDay = $derived(longDate(created?.trialEndsAt ?? null));
+
+	const errorId = (field: TrialField) => (badField === field ? 'trial-problem' : undefined);
 </script>
 
-<article class="trial-page">
-	<header class="trial-hero fv-card">
-		<p class="eyebrow">14 days · your modules · no credit card</p>
-		<h1>Start your FullVue trial</h1>
-		<p class="lead fv-muted">
-			You get your own private FullVue workspace pre-loaded with realistic sample data, so you can
-			see quoting, dispatch, payroll, and invoicing working on day one. Keep it — your trial becomes
-			your production workspace when you subscribe.
-		</p>
-	</header>
+<!-- Right under the field it is about, so it is on the screen with it. The field
+     takes the focus and names this as its description, so it is read out too. -->
+{#snippet fieldProblem(field: TrialField)}
+	{#if badField === field}<p id="trial-problem" class="field-problem">{problem}</p>{/if}
+{/snippet}
 
-	{#if result}
-		<section class="trial-success fv-card" aria-live="polite">
-			<h2>You're in — we're building your workspace</h2>
-			<p class="fv-muted">
-				Your trial workspace address is
-				{#if result.instanceUrl}
-					<a href={result.instanceUrl} rel="external">{result.instanceUrl}</a>
+<article class="page">
+	{#if created}
+		<section class="done fv-card">
+			<h1 bind:this={successHeading} tabindex="-1">
+				{created.provisioning === 'queued'
+					? 'Your workspace is being built'
+					: 'Your workspace is reserved'}
+			</h1>
+			<p>Your address is</p>
+			<p class="address">
+				{#if created.instanceUrl}
+					<a href={created.instanceUrl} rel="external">{created.instanceUrl.replace(/^https?:\/\//, '')}</a>
 				{:else}
-					<strong>{result.slug}</strong>
+					{created.slug}.fullvue.io
 				{/if}
-				— save it now.
 			</p>
-			{#if result.provisioning === 'queued'}
-				<p class="fv-muted">
-					Setup is running: we create your database, load the sample data for the modules you picked,
-					and start your instance. That usually takes a few minutes, so the address won't answer
-					right away.
-				</p>
-			{:else}
-				<p class="fv-muted">
-					We've reserved your workspace and someone here is finishing the setup by hand. It will be
-					ready shortly — <a href="/contact">reach out</a> any time for a status.
-				</p>
-			{/if}
-			{#if result.emailQueued}
-				<p class="fv-muted">
-					We'll email <strong>{contactEmail}</strong> the moment it's live, with your login details.
-				</p>
-			{:else}
-				<p class="fv-muted">
-					Bookmark the address — it's the fastest way back in. If you lose it,
-					<a href="/contact">contact us</a> and we'll resend it.
-				</p>
-			{/if}
-			{#if chosenLabels.length > 0}
-				<p class="fv-muted small">Modules included: {chosenLabels.join(', ')}.</p>
-			{/if}
-			{#if result.trialEndsAt}
-				<p class="fv-muted">
-					Your free trial runs through <strong>{trialEndDate(result.trialEndsAt)}</strong>.
-				</p>
-			{/if}
-			<p class="fv-muted small">
-				Tip: the address is intentionally easy to remember. When you subscribe, it changes to your
-				company name.
+			<ol>
+				{#if created.provisioning === 'queued'}
+					<li>We are setting it up now. The address will not open until that is done.</li>
+				{:else}
+					<li>
+						Someone here has to finish the setup by hand, so it will not open right away. <a
+							href="/contact">Ask us</a
+						> if you need it by a certain time.
+					</li>
+				{/if}
+				{#if created.emailQueued}
+					<li>
+						We will email <strong>{created.email}</strong> with your username and a temporary password. Look
+						in spam if you do not see it.
+					</li>
+				{:else}
+					<li>
+						Your sign-in details did not go out by themselves. <a href="/contact">Send us a note</a> with
+						this address and we will get them to you.
+					</li>
+				{/if}
+				<li>
+					{lastDay ? `You can use everything until ${lastDay}.` : 'You can use everything for 14 days.'}
+					After that it is read-only, and you are not charged.
+				</li>
+			</ol>
+			<p class="small">Modules: {created.modules.join(', ')}.</p>
+			<button type="button" class="fv-btn fv-btn--ghost" onclick={startOver}>
+				Start a different trial
+			</button>
+			<p class="small">
+				A second trial needs a different email. To change the modules in this one,
+				<a href="/contact">ask us</a>.
 			</p>
 		</section>
 	{:else}
-		<section class="trial-form-wrap fv-card" aria-labelledby="trial-form-heading">
-			<h2 id="trial-form-heading" class="form-title">Create your workspace</h2>
-			<form class="trial-form" method="post" onsubmit={startTrial}>
-				<p class="hidden-field" aria-hidden="true">
-					<label>Don't fill this out if you're human: <input name="website" bind:value={website} tabindex="-1" autocomplete="off" /></label>
+		<div class="layout">
+			<header>
+				<Breadcrumb />
+				<h1>Try FullVue free for 14 days</h1>
+				<p class="lead">
+					You get your own private workspace, filled with a made-up trailer shop so there is something
+					to click on. No credit card.
 				</p>
-				<div class="field-grid">
-					<div class="field field--full">
+			</header>
+
+			<form
+				bind:this={form}
+				class="fv-card"
+				method="post"
+				novalidate
+				onsubmit={send}
+				oninput={begin}
+			>
+				<noscript>
+					<p class="problem">
+						This form needs JavaScript. You can <a href="/contact">contact us</a> instead and we will set
+						up your trial.
+					</p>
+				</noscript>
+				<p class="trap" aria-hidden="true">
+					<label>
+						Leave this empty
+						<input name="website" bind:value={website} tabindex="-1" autocomplete="off" />
+					</label>
+				</p>
+
+				<div class="fields">
+					<div class="wide">
 						<label for="trial-company">Company</label>
 						<input
-							type="text"
 							id="trial-company"
+							name="companyName"
 							class="fv-field"
 							required
+							maxlength={MAX_LENGTH.companyName}
 							autocomplete="organization"
-							placeholder="Business name"
+							aria-invalid={badField === 'companyName'}
+							aria-describedby={errorId('companyName')}
 							bind:value={companyName}
 						/>
+						{@render fieldProblem('companyName')}
 					</div>
-					<div class="field">
-						<label for="trial-first-name">First name</label>
+					<div>
+						<label for="trial-first">First name</label>
 						<input
-							type="text"
-							id="trial-first-name"
+							id="trial-first"
+							name="firstName"
 							class="fv-field"
 							required
-							maxlength="60"
+							maxlength={MAX_LENGTH.firstName}
 							autocomplete="given-name"
-							placeholder="Jane"
+							aria-invalid={badField === 'firstName'}
+							aria-describedby={errorId('firstName')}
 							bind:value={firstName}
 						/>
+						{@render fieldProblem('firstName')}
 					</div>
-					<div class="field">
-						<label for="trial-last-name">Last name</label>
+					<div>
+						<label for="trial-last">Last name</label>
 						<input
-							type="text"
-							id="trial-last-name"
+							id="trial-last"
+							name="lastName"
 							class="fv-field"
 							required
-							maxlength="60"
+							maxlength={MAX_LENGTH.lastName}
 							autocomplete="family-name"
-							placeholder="Doe"
+							aria-invalid={badField === 'lastName'}
+							aria-describedby={errorId('lastName')}
 							bind:value={lastName}
 						/>
+						{@render fieldProblem('lastName')}
 					</div>
-					<div class="field field--full">
+					<div class="wide">
 						<label for="trial-email">Work email</label>
 						<input
-							type="email"
 							id="trial-email"
+							name="contactEmail"
+							type="email"
 							class="fv-field"
 							required
 							autocomplete="email"
-							placeholder="you@company.com"
+							aria-invalid={badField === 'contactEmail'}
+							aria-describedby={errorId('contactEmail') ?? 'trial-email-hint'}
 							bind:value={contactEmail}
 						/>
-					</div>
-					<div class="field">
-						<label for="trial-phone">Phone number <span class="optional">(optional)</span></label>
-						<input
-							type="tel"
-							id="trial-phone"
-							class="fv-field"
-							maxlength="40"
-							autocomplete="tel"
-							placeholder="(555) 555-0123"
-							pattern={PHONE_PATTERN}
-							title="Digits, spaces and + ( ) - . only"
-							bind:value={phone}
-						/>
-					</div>
-					<div class="field">
-						<label for="trial-company-size">Company size <span class="optional">(optional)</span></label>
-						<select
-							id="trial-company-size"
-							class="fv-field size-select"
-							bind:value={companySize}
-						>
-							<!-- Company size is optional: trials run without a seat cap, so a
-							     blank answer costs the visitor nothing. A supplied band must
-							     still be one the control plane knows. -->
-							<option value="">Prefer not to say</option>
-							{#each COMPANY_SIZES as size (size.key)}
-								<option value={size.key}>{size.label}</option>
-							{/each}
-						</select>
+						{@render fieldProblem('contactEmail')}
+						<p id="trial-email-hint" class="hint">We send your login here.</p>
 					</div>
 				</div>
 
-				<fieldset class="modules" aria-busy={modulesLoading}>
-					<legend class="modules-legend">Modules to set up</legend>
-					<p class="modules-hint fv-muted">
-						Everything you tick is switched on in your workspace with matching sample data. Not sure?
-						Start with Core — we can turn more on while you're trialing.
+				<details>
+					<summary>
+						<span>
+							<strong>Modules to try</strong>
+							<span class="now">{chosen.map(label).join(', ')}</span>
+						</span>
+						<span class="change">Change</span>
+					</summary>
+					<p class="hint">
+						{ownPicks ? 'These are the modules you picked.' : 'We checked a useful set to start with.'}
+						You can ask us to switch on more during the trial.
 					</p>
-
-					{#if modulesLoading}
-						<p class="modules-status fv-muted" role="status">Loading modules…</p>
-					{:else if modulesFailed}
-						<p class="modules-status fv-muted" role="status">
-							We couldn't load the module list just now. We'll set you up with Core and can switch on
-							anything else once you're in.
-						</p>
-					{:else}
-						{#if modulesFallback}
-							<p class="modules-status fv-muted" role="status">
-								Showing our standard module list — the live one didn't load. If a module you picked
-								errors on submit, try again in a minute.
-							</p>
-						{/if}
-						<ul class="module-list" role="list">
-							{#each modules as mod (mod.key)}
-								<li class="module-item">
-									<input
-										type="checkbox"
-										id="module-{mod.key}"
-										class="module-check"
-										bind:checked={selected[mod.key]}
-										disabled={mod.required || submitting}
-									/>
-									<label class="module-label" for="module-{mod.key}">
-										<span class="module-name">
-											{mod.label}
+					{#each groups as group (group.title)}
+						<fieldset>
+							<legend>{group.title}</legend>
+							<ul>
+								{#each group.modules as mod (mod.key)}
+									<li>
+										<label>
 											{#if mod.required}
-												<span class="module-badge">Always included</span>
+												<input type="checkbox" checked disabled />
+											{:else}
+												<input
+													type="checkbox"
+													value={mod.key}
+													bind:group={picked}
+													onchange={(event) =>
+														track('trial_module_toggle', {
+															module: mod.key,
+															on: event.currentTarget.checked
+														})}
+												/>
 											{/if}
-										</span>
-										{#if mod.description}
-											<span class="module-desc fv-muted">{mod.description}</span>
-										{/if}
-									</label>
-								</li>
-							{/each}
-						</ul>
-					{/if}
-				</fieldset>
-
-				{#if errorMessage}
-					<p class="error" role="alert">{errorMessage}</p>
-				{/if}
-				<div class="submit-row">
-					<div class="accept-row">
-						<input
-							type="checkbox"
-							id="trial-accept-terms"
-							class="accept-check"
-							required
-							bind:checked={acceptedTerms}
-							disabled={submitting}
-						/>
-						<label class="accept-label" for="trial-accept-terms">
-							I have read and agree, on behalf of my company, to the FullVue
-							<a href="/subscription-agreement" target="_blank" rel="noopener"
-								>Subscription Agreement (v{LEGAL.subscriptionAgreement.version})</a
-							>, and I acknowledge the
-							<a href="/privacypolicy" target="_blank" rel="noopener">Privacy Policy</a>.
-						</label>
-					</div>
-					<button type="submit" class="fv-btn fv-btn--primary" disabled={submitting}>
-						{submitting ? 'Creating your workspace…' : 'Start free trial'}
-					</button>
-					<p class="legal fv-muted small">
-						Free for 14 days. No credit card, no automatic charge — your trial simply expires unless
-						you subscribe.
+											<span>
+												<strong>{label(mod)}</strong>
+												<span class="hint">{describe(mod)}</span>
+												{#if neededBy(mod.key, picked)}
+													<span class="hint needed">Included because {neededBy(mod.key, picked)} needs it.</span>
+												{/if}
+											</span>
+										</label>
+									</li>
+								{/each}
+							</ul>
+						</fieldset>
+					{/each}
+				</details>
+				{#if leftOut.length}
+					<p class="left-out" role="status">
+						We left out {list(leftOut)}, which cannot be tried online yet. <a href="/contact">Ask us</a> if
+						you want to see {leftOut.length === 1 ? 'it' : 'them'}.
 					</p>
+				{/if}
+
+				<details>
+					<summary>
+						<span>
+							<strong>Phone and company size</strong>
+							<span class="now">Optional</span>
+						</span>
+						<span class="change">Add</span>
+					</summary>
+					<div class="fields">
+						<div>
+							<label for="trial-phone">Phone</label>
+							<input
+								id="trial-phone"
+								name="phone"
+								type="tel"
+								class="fv-field"
+								maxlength={MAX_LENGTH.phone}
+								autocomplete="tel"
+								aria-invalid={badField === 'phone'}
+								aria-describedby={errorId('phone')}
+								bind:value={phone}
+							/>
+							{@render fieldProblem('phone')}
+						</div>
+						<div>
+							<label for="trial-size">Company size</label>
+							<select
+								id="trial-size"
+								name="companySize"
+								class="fv-field"
+								aria-invalid={badField === 'companySize'}
+								aria-describedby={errorId('companySize')}
+								bind:value={companySize}
+							>
+								<option value="">Rather not say</option>
+								{#each COMPANY_SIZES as size (size.key)}
+									<option value={size.key}>{size.label}</option>
+								{/each}
+							</select>
+							{@render fieldProblem('companySize')}
+						</div>
+					</div>
+				</details>
+
+				<label class="agree">
+					<input
+						type="checkbox"
+						name="termsAccepted"
+						required
+						aria-invalid={badField === 'termsAccepted'}
+						aria-describedby={errorId('termsAccepted')}
+						bind:checked={termsAccepted}
+					/>
+					<span>
+						I have read and agree, on behalf of my company, to the FullVue
+						<a href="/subscription-agreement" target="_blank" rel="noopener"
+							>Subscription Agreement (v{LEGAL.subscriptionAgreement.version})</a
+						>, and I acknowledge the
+						<a href="/privacypolicy" target="_blank" rel="noopener">Privacy Policy</a>.
+					</span>
+				</label>
+				{@render fieldProblem('termsAccepted')}
+
+				<div role="alert">
+					{#if problem && !badField}
+						<p id="trial-problem" class="problem">
+							{problem}
+							<a href="/contact">Contact us</a> if you are stuck.
+						</p>
+					{/if}
 				</div>
+
+				<button class="fv-btn fv-btn--primary fv-btn--lg" disabled={!ready} aria-disabled={sending}>
+					{sending ? 'Creating your workspace…' : 'Start free trial'}
+				</button>
+				<p class="hint" role="status">
+					{slow
+						? 'Still working. Please keep this page open.'
+						: 'No card, and no automatic charge. It simply ends unless you subscribe.'}
+				</p>
 			</form>
-		</section>
+
+			<aside>
+				<h2>What happens next</h2>
+				<ol>
+					<li>We build your workspace and email you the address, a username, and a password.</li>
+					<li>You sign in to a sample company with jobs, customers, stock, and invoices in it.</li>
+					<li>Add your own people and records whenever you like. There is no limit on logins.</li>
+					<li>On day 15 it becomes read-only. We keep it for 30 days in case you want it back.</li>
+				</ol>
+				<h2>Good to know</h2>
+				<ul>
+					<li>If you subscribe, you keep the same workspace and what you put in it.</li>
+					<li>
+						The sample records stay beside yours until you delete them. There is no button that clears
+						them all at once.
+					</li>
+					<li>Want to see prices first? <a href="/pricing">Work out yours</a>.</li>
+					<li>Would you rather talk? <a href="/contact">Write to us</a>.</li>
+				</ul>
+			</aside>
+		</div>
 	{/if}
 </article>
 
-<style lang="scss">
-	.trial-page {
-		width: 100%;
-		max-width: 640px;
-		margin: 0 auto;
-		display: flex;
-		flex-direction: column;
-		gap: var(--fv-space-5, 24px);
-		padding-bottom: var(--fv-space-5, 24px);
+<style>
+	.layout {
+		display: grid;
+		gap: var(--fv-space-5);
 	}
 
-	.trial-hero {
-		padding: var(--fv-space-6, 32px) var(--fv-space-5, 24px);
-		text-align: center;
+	header {
+		padding-top: var(--fv-space-2);
 	}
 
-	.eyebrow {
-		margin: 0 0 var(--fv-space-2, 8px);
-		font-size: 0.8rem;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-		font-weight: 600;
-		color: var(--fv-accent-hover, #5c8ec4);
-	}
-
-	.trial-hero h1 {
-		margin: 0 0 var(--fv-space-3, 12px);
+	h1 {
+		margin: 0 0 var(--fv-space-3);
+		line-height: 1.12;
 	}
 
 	.lead {
 		margin: 0;
-		max-width: 52ch;
-		margin-inline: auto;
-		font-size: 1.05rem;
+		max-width: 56ch;
+		color: var(--fv-text-muted);
+		font-size: 1.1rem;
 	}
 
-	.trial-form-wrap,
-	.trial-success {
-		padding: var(--fv-space-5, 24px);
-	}
-
-	.form-title {
-		margin: 0 0 var(--fv-space-4, 16px);
-		font-size: 1.25rem;
-	}
-
-	.field-grid {
+	form {
 		display: grid;
-		gap: var(--fv-space-4, 16px);
+		gap: var(--fv-space-4);
+		padding: clamp(1.1rem, 4vw, 2rem);
 	}
 
-	.field label {
-		display: block;
-		font-weight: 600;
-		font-size: 0.9rem;
-		margin-bottom: var(--fv-space-2, 8px);
-		color: var(--fv-text, #f4f6f8);
+	.fields {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--fv-space-4);
 	}
 
-	/* Everything except phone and company size is required, so marking the two
-	   optional ones is shorter than marking the rest. */
-	.field label .optional {
-		font-weight: 400;
-		opacity: 0.7;
-	}
-
-	.field--full {
+	.wide {
 		grid-column: 1 / -1;
 	}
 
-	.size-select {
-		cursor: pointer;
+	.fields label {
+		display: block;
+		margin-bottom: 0.35rem;
+		font-weight: 600;
 	}
 
-	.hidden-field {
+	.hint {
+		margin: 0.35rem 0 0;
+		color: var(--fv-text-muted);
+		font-size: 0.9rem;
+	}
+
+	[aria-invalid='true'] {
+		border-color: #d9534f;
+	}
+
+	.trap {
 		position: absolute;
 		left: -9999px;
-		height: 0;
-		width: 0;
+		width: 1px;
+		height: 1px;
+		margin: 0;
 		overflow: hidden;
 	}
 
-	.modules {
-		margin: var(--fv-space-5, 24px) 0 0;
+	details {
+		border: 1px solid var(--fv-border-strong);
+		border-radius: var(--fv-radius-md);
+		padding: 0 var(--fv-space-4);
+	}
+
+	summary {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--fv-space-4);
+		margin: 0 calc(-1 * var(--fv-space-4));
+		padding: var(--fv-space-3) var(--fv-space-4);
+		border-radius: var(--fv-radius-md);
+		cursor: pointer;
+		list-style: none;
+	}
+
+	summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.left-out {
+		margin: 0;
+		color: var(--fv-text-muted);
+		font-size: 0.93rem;
+	}
+
+	.now {
+		display: block;
+		color: var(--fv-text-muted);
+		font-size: 0.93rem;
+	}
+
+	.change {
+		flex: none;
+		color: var(--fv-accent-hover);
+		font-weight: 600;
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	details[open] > summary .change {
+		visibility: hidden;
+	}
+
+	details > .fields {
+		padding-bottom: var(--fv-space-4);
+	}
+
+	fieldset {
+		min-width: 0;
+		margin: var(--fv-space-4) 0;
 		padding: 0;
 		border: 0;
-		min-width: 0;
 	}
 
-	.modules-legend {
+	legend {
+		margin-bottom: var(--fv-space-1);
 		padding: 0;
+		color: var(--fv-text-muted);
+		font-size: 0.9rem;
 		font-weight: 600;
-		font-size: 0.9rem;
-		color: var(--fv-text, #f4f6f8);
 	}
 
-	.modules-hint {
-		margin: var(--fv-space-2, 8px) 0 var(--fv-space-3, 12px);
-		font-size: 0.9rem;
-		max-width: 52ch;
-	}
-
-	.modules-status {
+	fieldset ul {
 		margin: 0;
-		font-size: 0.9rem;
-	}
-
-	.module-list {
+		padding: 0;
 		list-style: none;
-		margin: 0;
-		padding: 0;
+	}
+
+	fieldset label,
+	.agree {
 		display: grid;
-		gap: var(--fv-space-2, 8px);
-	}
-
-	.module-item {
-		display: flex;
-		align-items: flex-start;
-		gap: var(--fv-space-3, 12px);
-		padding: var(--fv-space-3, 12px);
-		border: 1px solid var(--fv-border, rgba(255, 255, 255, 0.085));
-		border-radius: var(--fv-radius-sm, 6px);
-		background: rgba(12, 14, 18, 0.35);
-		transition: border-color 0.15s ease, background 0.15s ease;
-	}
-
-	.module-item:hover:has(.module-check:enabled) {
-		border-color: var(--fv-border-strong, rgba(255, 255, 255, 0.16));
-	}
-
-	.module-item:has(.module-check:checked) {
-		border-color: var(--fv-accent-muted, rgba(65, 106, 152, 0.42));
-		background: rgba(65, 106, 152, 0.1);
-	}
-
-	.module-check {
-		flex: none;
-		width: 1.15rem;
-		height: 1.15rem;
-		margin: 0.1rem 0 0;
-		accent-color: var(--fv-accent, #416a98);
-		cursor: pointer;
-	}
-
-	.module-check:disabled {
-		cursor: default;
-		opacity: 0.75;
-	}
-
-	.module-label {
-		display: block;
-		flex: 1;
-		min-width: 0;
-		cursor: pointer;
-	}
-
-	.module-check:disabled + .module-label {
-		cursor: default;
-	}
-
-	.module-name {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: var(--fv-space-2, 8px);
-		font-weight: 600;
-		font-size: 0.95rem;
-		color: var(--fv-text, #f4f6f8);
-	}
-
-	.module-badge {
-		font-size: 0.7rem;
-		font-weight: 600;
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
-		padding: 0.1rem 0.4rem;
-		border-radius: 999px;
-		border: 1px solid var(--fv-border-strong, rgba(255, 255, 255, 0.16));
-		color: var(--fv-text-muted, #b0b8c4);
-	}
-
-	.module-desc {
-		display: block;
-		margin-top: 0.15rem;
-		font-size: 0.85rem;
-		line-height: 1.4;
-	}
-
-	.error {
-		margin: var(--fv-space-4, 16px) 0 0;
-		color: #e57373;
-		font-size: 0.95rem;
-	}
-
-	.submit-row {
-		margin-top: var(--fv-space-5, 24px);
-	}
-
-	.accept-row {
-		display: flex;
-		align-items: flex-start;
-		gap: var(--fv-space-3, 12px);
-		margin-bottom: var(--fv-space-4, 16px);
-	}
-
-	.accept-check {
-		flex: none;
-		width: 1.15rem;
-		height: 1.15rem;
-		margin: 0.2rem 0 0;
-		accent-color: var(--fv-accent, #416a98);
-		cursor: pointer;
-	}
-
-	.accept-label {
-		font-size: 0.95rem;
+		grid-template-columns: auto minmax(0, 1fr);
+		gap: var(--fv-space-3);
+		align-items: start;
 		line-height: 1.5;
-		max-width: 52ch;
 		cursor: pointer;
 	}
 
-	.accept-label a {
-		text-decoration: underline;
+	fieldset label {
+		padding: 0.5rem 0;
 	}
 
-	.legal {
-		margin: var(--fv-space-3, 12px) 0 0;
-		max-width: 52ch;
+	fieldset .hint {
+		display: block;
+		margin: 0.1rem 0 0;
 	}
 
-	.trial-success h2 {
-		margin: 0 0 var(--fv-space-3, 12px);
+	input[type='checkbox'] {
+		width: 1.2rem;
+		height: 1.2rem;
+		margin: 0.15rem 0 0;
+		accent-color: var(--fv-accent);
 	}
 
-	.trial-success p {
-		margin: 0 0 var(--fv-space-3, 12px);
+	.agree [aria-invalid='true'] {
+		outline: 2px solid #d9534f;
+		outline-offset: 2px;
+	}
+
+	.field-problem {
+		margin: 0.4rem 0 0;
+		color: var(--fv-danger-text);
+		font-size: 0.95rem;
+		font-weight: 600;
+	}
+
+	.agree + .field-problem {
+		margin-top: calc(-1 * var(--fv-space-3));
+	}
+
+	fieldset .needed {
+		color: var(--fv-accent-hover);
+	}
+
+	.problem {
+		margin: 0;
+		padding: var(--fv-space-3) var(--fv-space-4);
+		border: 1px solid #d9534f;
+		border-radius: var(--fv-radius-md);
+		background: rgb(217 83 79 / 0.12);
+	}
+
+	button.fv-btn--primary {
+		width: 100%;
+	}
+
+	button[aria-disabled='true'] {
+		opacity: 0.7;
+		cursor: progress;
+	}
+
+	form > .hint {
+		margin: 0;
+		text-align: center;
+	}
+
+	aside h2 {
+		margin: 0 0 var(--fv-space-3);
+		font-size: 1.15rem;
+	}
+
+	aside ol,
+	aside ul,
+	.done ol {
+		margin: 0 0 var(--fv-space-5);
+		padding-left: 1.2rem;
+	}
+
+	aside li + li,
+	.done li + li {
+		margin-top: 0.55rem;
+	}
+
+	.done {
+		max-width: 680px;
+		margin: 0 auto;
+		padding: clamp(1.3rem, 5vw, 2.5rem);
+	}
+
+	.done h1:focus {
+		outline: none;
+	}
+
+	.done p {
+		margin: 0 0 var(--fv-space-3);
+	}
+
+	.address {
+		overflow-wrap: anywhere;
+		font-family: var(--fv-font-display);
+		font-size: clamp(1.2rem, 4.5vw, 1.6rem);
 	}
 
 	.small {
-		font-size: 0.9rem;
+		color: var(--fv-text-muted);
+		font-size: 0.93rem;
 	}
 
-	@media (min-width: 560px) {
-		.field-grid {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+	@media (min-width: 980px) {
+		.layout {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+			grid-template-rows: auto 1fr;
+			column-gap: var(--fv-space-7);
+		}
+
+		form {
+			grid-row: 1 / span 2;
+			grid-column: 2;
+			align-self: start;
 		}
 	}
 </style>

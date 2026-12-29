@@ -38,7 +38,7 @@
     font-size: 0.9rem;
     letter-spacing: 0.08em;
     font-weight: 600;
-    color: var(--fv-accent-hover, #5c8ec4);
+    color: var(--fv-accent-hover);
   }
 
   .error-card h1 {
