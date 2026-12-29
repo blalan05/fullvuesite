@@ -1,498 +1,472 @@
-<script>
-  import { page } from '$app/state';
-  import AppLauncher from '$lib/app-launcher.svelte';
-  import ShotCarousel from '$lib/shot-carousel.svelte';
-  import ThemeShot from '$lib/theme-shot.svelte';
+<script lang="ts">
+	import AppLauncher from '#lib/app-launcher.svelte';
+	import type { ShotRef } from '#lib/content.ts';
+	import FaqList from '#lib/faq-list.svelte';
+	import { INDUSTRY_GROUPS, industryPath } from '#lib/industries.ts';
+	import {
+		annualPrice,
+		BASE_EMPLOYEES,
+		dollars,
+		FIELD_SERVICE_BUNDLE,
+		FULL_SUITE_BUNDLE,
+		MAX_EMPLOYEES,
+		perMonthBilledAnnually
+	} from '#lib/pricing.ts';
+	import ShotFigure from '#lib/shot-figure.svelte';
+	import ThemeShot from '#lib/theme-shot.svelte';
+	import TrialCta from '#lib/trial-cta.svelte';
+	import VideoEmbed from '#lib/video-embed.svelte';
 
-  import logo from '$lib/logo.png';
+	let { data } = $props();
 
-  const demoVideos = [
-    { id: 'S18ptA8cySc', title: 'Jobs and core workflows' },
-    { id: 'dBojug0hTr8', title: 'Customers and CRM-style context' },
-    { id: 'jeWbM4vBzkE', title: 'Field service' },
-    { id: 'SYIZux4tCZU', title: 'Sales pipeline and quotes' }
-  ];
+	interface Step {
+		title: string;
+		text: string;
+		link: { href: string; label: string };
+		shot: ShotRef;
+	}
 
-  const screenshots = [
-    { slug: 'landing', alt: 'FullVue home dashboard with widgets for jobs, invoices, and AR', caption: 'Home' },
-    { slug: 'search', alt: 'FullVue global search open across jobs and records', caption: 'Search' },
-    { slug: 'jobs', alt: 'FullVue jobs dashboard listing active jobs with status and customer context', caption: 'Jobs' },
-    { slug: 'job', alt: 'FullVue job detail with tasks, time, and materials', caption: 'Job detail' },
-    { slug: 'customer', alt: 'FullVue customer record with jobs and contact context', caption: 'Customers' },
-    { slug: 'scheduling', alt: 'FullVue job schedule view for crew coordination', caption: 'Schedule' },
-    { slug: 'field', alt: 'FullVue field / road sheet for on-site work', caption: 'Field' },
-    { slug: 'sales', alt: 'FullVue sales pipeline with opportunities', caption: 'Sales' },
-    { slug: 'quotes', alt: 'FullVue quotes list for proposals and e-sign', caption: 'Quotes' },
-    { slug: 'customer-quote', alt: 'Customer-facing quote signing page', caption: 'Quote sign' },
-    { slug: 'purchasing', alt: 'FullVue purchasing workflow tied to vendors and stock', caption: 'Purchasing' },
-    { slug: 'purchase-request', alt: 'FullVue purchase request queue', caption: 'Purchase requests' },
-    { slug: 'purchasing-order', alt: 'FullVue purchase order with lines and totals', caption: 'Purchase orders' },
-    { slug: 'vendor', alt: 'FullVue vendor record with purchasing history', caption: 'Vendors' },
-    { slug: 'inventory', alt: 'FullVue inventory dashboard for parts and stock', caption: 'Inventory' },
-    { slug: 'products', alt: 'FullVue products catalog with serialized trailer units', caption: 'Products' },
-    { slug: 'counter', alt: 'FullVue counter / point of sale register', caption: 'Counter' },
-    { slug: 'assets', alt: 'FullVue assets register for equipment and assignments', caption: 'Assets' },
-    { slug: 'field-fleet-inspections', alt: 'FullVue fleet inspection checklist for a service truck', caption: 'Fleet inspections' },
-    { slug: 'attendance', alt: 'FullVue attendance and staff scheduling', caption: 'Attendance' },
-    { slug: 'tether', alt: 'FullVue Tether messaging channels', caption: 'Tether' },
-    { slug: 'sms-settings', alt: 'FullVue SMS settings for consented customer texting', caption: 'SMS' },
-    { slug: 'sds', alt: 'FullVue SDS library previewing a safety data sheet', caption: 'SDS' },
-    { slug: 'huddle', alt: 'FullVue production meeting huddle with jobs by department', caption: 'Production Meetings' },
-    { slug: 'todos', alt: 'FullVue to-do with tasks, notes, and owner', caption: 'To-Dos' },
-    { slug: 'accounting', alt: 'FullVue accounting dashboard with ledger, AR, AP, and reports', caption: 'Accounting' },
-    { slug: 'qbo', alt: 'FullVue QuickBooks Online connection with one-way push mappings', caption: 'QuickBooks Online' },
-    { slug: 'ai', alt: 'Ask FullVue answering a question about purchase orders', caption: 'AI' }
-  ];
+	const steps: Step[] = [
+		{
+			title: 'Quote it, and get it signed',
+			text: 'Build the quote from your own parts and labor. Your customer opens a link and signs on a phone, with no account to set up.',
+			link: { href: '/modules/sales', label: 'More on quotes' },
+			shot: {
+				slug: 'customer-quote',
+				alt: 'The page a customer sees to read and sign a FullVue quote'
+			}
+		},
+		{
+			title: 'Do the work, with or without a signal',
+			text: 'Everyone sees the same job: tasks, drawings, parts, and notes. Hours and parts go on it from the shop or the truck, and a phone keeps working in a basement with no bars.',
+			link: { href: '/features/offline-field-app', label: 'More on working offline' },
+			shot: {
+				slug: 'scheduling',
+				alt: 'The FullVue job schedule for the week, with late work in red'
+			}
+		},
+		{
+			title: 'Buy what is missing',
+			text: 'Order parts for the job, check them in when they land, and match the vendor’s bill to what came. Stock is counted in every warehouse and on every truck.',
+			link: { href: '/modules/purchasing', label: 'More on purchasing' },
+			shot: {
+				slug: 'purchase-order',
+				alt: 'A FullVue purchase order with three lines of bolts and nuts'
+			}
+		},
+		{
+			title: 'Bill all of it, and see what you made',
+			text: 'Pull the hours and parts into the invoice and send a link to pay. Then look at the job: what you quoted, what it cost, and what was left.',
+			link: { href: '/features/job-costing', label: 'More on job costing' },
+			shot: {
+				slug: 'invoice',
+				alt: 'A FullVue invoice with labor and materials lines and a part payment'
+			}
+		}
+	];
+
+	const videos = [
+		{ id: 'S18ptA8cySc', title: 'Jobs and everyday work', poster: 'jobs' },
+		{ id: 'dBojug0hTr8', title: 'Customers', poster: 'customer' },
+		{ id: 'jeWbM4vBzkE', title: 'Field service', poster: 'field-records' },
+		{ id: 'SYIZux4tCZU', title: 'Sales and quotes', poster: 'sales' }
+	];
+
+	const sets = [
+		{
+			name: 'Core',
+			what: 'Jobs, customers, vendors, parts, and employees. Every plan starts here.',
+			keys: ['core' as const]
+		},
+		{
+			name: FIELD_SERVICE_BUNDLE.name,
+			what: 'Core, Field, Sales, Invoicing, and Purchasing. The usual choice for crews.',
+			keys: FIELD_SERVICE_BUNDLE.keys
+		},
+		{
+			name: FULL_SUITE_BUNDLE.name,
+			what: `All ${FULL_SUITE_BUNDLE.keys.length} modules on the price list. Email, texting, AI, 3D Printing, Signage, and Fittings are quoted separately.`,
+			keys: FULL_SUITE_BUNDLE.keys
+		}
+	];
 </script>
 
-{#if page.data.isAppLauncher}
-  <AppLauncher />
+{#if data.isAppLauncher}
+	<AppLauncher />
 {:else}
-<article class="home">
-  <section class="hero fv-card">
-    <div class="hero-copy">
-      <p class="hero-eyebrow">Operations software for owners who run jobs, crews, and the books</p>
-      <h1>Run operations in FullVue. Close the books in QuickBooks. Ask AI about the rest.</h1>
-      <p class="hero-lead fv-muted">
-        FullVue connects sales, jobs, field work, purchasing, invoicing, and payments in one system—then pushes invoices,
-        bills, and payments one-way to
-        <strong><a href="/integrations/quickbooks">QuickBooks Online</a></strong>
-        for your accountant.
-        <strong><a href="/modules/ai">Ask FullVue</a></strong>
-        answers questions about your data without silently changing it.
-      </p>
-      <div class="hero-cta">
-        <a href="/trial" class="fv-btn fv-btn--primary">Start free trial</a>
-        <a href="/pricing" class="fv-btn fv-btn--ghost">See pricing</a>
-        <a href="/contact" class="fv-btn fv-btn--ghost">Contact us</a>
-      </div>
-      <ul class="hero-points" aria-label="What FullVue helps with">
-        <li>QuickBooks Online — one-way push, not two-way sync theater</li>
-        <li>Ask FullVue — permission-aware answers from your live data</li>
-        <li>Jobs, field, invoicing, and payments on the same record</li>
-        <li>Modules that match your business—not a suite you never use</li>
-      </ul>
-    </div>
-    <div class="hero-visual">
-      <img class="hero-logo" src={logo} alt="FullVue" width="280" />
-      <div class="device-stack">
-        <div class="pc_demo_container">
-          <ThemeShot
-            slug="landing"
-            device="desktop"
-            alt="FullVue home dashboard on desktop"
-            loading="eager"
-            class="hero-shot"
-          />
-        </div>
-        <div class="mobile_demo_container">
-          <ThemeShot
-            slug="jobs"
-            device="phone"
-            alt="FullVue jobs list on a phone"
-            loading="eager"
-            class="hero-shot"
-          />
-        </div>
-      </div>
-    </div>
-  </section>
+	<article class="home">
+		<section class="hero fv-card">
+			<div class="hero-copy">
+				<h1>Quotes, jobs, stock, and invoices in one place</h1>
+				<p class="lead">
+					FullVue is software for small companies that quote it, build it, or fix it. Pay only for the
+					modules you pick, from {dollars(annualPrice(['core']))} a year for up to {BASE_EMPLOYEES}
+					employees.
+				</p>
+				<TrialCta location="home-hero" />
+			</div>
+			<div class="hero-shots">
+				<div class="desktop">
+					<ThemeShot
+						slug="landing"
+						alt="The FullVue home page with shortcuts, announcements, and money owed by age"
+						priority
+						sizes="(min-width: 980px) 560px, 88vw"
+					/>
+				</div>
+				<div class="phone">
+					<ThemeShot slug="jobs" device="phone" alt="The FullVue jobs list on a phone" sizes="150px" />
+				</div>
+			</div>
+		</section>
 
-  <section class="strip">
-    <h2 class="strip-title">Too many tools, not enough truth</h2>
-    <p class="strip-text fv-muted">
-      When quotes live in one place, schedules in another, and invoices somewhere else, margin disappears in the gaps.
-      FullVue keeps the job as the spine—from opportunity to cash—and keeps your accountant and your team out of retyping hell.
-    </p>
-  </section>
+		<section class="steps">
+			<header>
+				<h2>One job, from the first call to the last payment</h2>
+				<p>Type it once. The next step picks it up from there.</p>
+			</header>
+			<ol>
+				{#each steps as step (step.title)}
+					<li>
+						<div class="copy">
+							<h3>{step.title}</h3>
+							<p>{step.text}</p>
+							<a href={step.link.href}>{step.link.label}</a>
+						</div>
+						<ShotFigure shot={step.shot} sizes="(min-width: 980px) 600px, 92vw" />
+					</li>
+				{/each}
+			</ol>
+		</section>
 
-  <section class="flagship-grid">
-    <article class="flagship fv-card flagship--shot">
-      <p class="flagship-eyebrow">Flagship</p>
-      <h2>Your accountant stays in QuickBooks. You stay in FullVue.</h2>
-      <p class="fv-muted">
-        Connect QuickBooks Online and push invoices, credit memos, bills, and payments one-way into QBO. Jobs, purchase
-        orders, and inventory stay where work happens. No two-way sync theater—just the cash documents your books need.
-      </p>
-      <div class="flagship-shot">
-        <ThemeShot slug="qbo" alt="FullVue QuickBooks Online connection with one-way push mappings" />
-      </div>
-      <a href="/integrations/quickbooks" class="fv-btn fv-btn--ghost">See how QuickBooks connects</a>
-    </article>
-    <article class="flagship fv-card flagship--shot">
-      <p class="flagship-eyebrow">Flagship</p>
-      <h2>Ask your business a question—get an answer from your data.</h2>
-      <p class="fv-muted">
-        Ask FullVue is a permission-aware assistant that helps owners and managers find what’s in FullVue—jobs, sales,
-        reports, and more—plus assist-tier polish and table explanations. It does not rewrite invoices or post behind your
-        back. Metered with AI credits.
-      </p>
-      <div class="flagship-shot">
-        <ThemeShot slug="ai" alt="Ask FullVue answering a materials purchasing question" />
-      </div>
-      <a href="/modules/ai" class="fv-btn fv-btn--ghost">See Ask FullVue</a>
-    </article>
-  </section>
+		<section class="prices" aria-labelledby="prices-heading">
+			<header>
+				<h2 id="prices-heading">The price is on the page</h2>
+				<p>
+					It is for the whole company, not for each user. More people cost a little more, up to
+					{MAX_EMPLOYEES}. Above that, ask us.
+				</p>
+			</header>
+			<ul>
+				{#each sets as set (set.name)}
+					<li class="fv-card">
+						<h3>{set.name}</h3>
+						<p class="amount">
+							<strong>{dollars(annualPrice(set.keys))}</strong> a year
+						</p>
+						<p class="month">
+							About {dollars(perMonthBilledAnnually(annualPrice(set.keys)))} a month, up to {BASE_EMPLOYEES}
+							employees
+						</p>
+						<p>{set.what}</p>
+					</li>
+				{/each}
+			</ul>
+			<p><a href="/pricing">Pick your own modules and team size</a></p>
+		</section>
 
-  <section class="pillars fv-card">
-    <h2>How it works</h2>
-    <ol class="pillar-list">
-      <li>
-        <strong>Sell and schedule.</strong>
-        Quotes, e-sign, job schedules, and field road sheets in the same workspace.
-      </li>
-      <li>
-        <strong>Execute and bill.</strong>
-        Time, materials, closeout, invoices, and card pay links tied to the work.
-      </li>
-      <li>
-        <strong>Close and understand.</strong>
-        One-way QuickBooks Online push for the accountant; Ask FullVue when you need answers fast.
-      </li>
-    </ol>
-  </section>
+		<section class="pair">
+			<div class="fv-card">
+				<h2>Keep your accountant in QuickBooks</h2>
+				<p>
+					Invoices, vendor bills, and customer payments go to QuickBooks Online by themselves. It only goes one way,
+					so nothing in QuickBooks can change your jobs. If you would rather keep your books in FullVue,
+					add the Accounting module.
+				</p>
+				<a href="/integrations/quickbooks">What goes to QuickBooks</a>
+			</div>
+			<div class="fv-card">
+				<h2>Ask it a question</h2>
+				<p>
+					“Which invoices are more than 30 days late?” Ask FullVue answers from your own records, shows
+					where the number came from, and only shows people what they are allowed to see.
+				</p>
+				<a href="/modules/ai">What you can ask</a>
+			</div>
+		</section>
 
-  <section class="demo_gallery">
-    <header class="gallery-head">
-      <h2>See the workflows your team lives in</h2>
-      <p class="fv-muted">
-        Product grabs from the demo tenant—toggle light/dark in the nav to match how your team runs the app.
-      </p>
-    </header>
+		<section class="trades">
+			<header>
+				<h2>Who uses it, and who should not</h2>
+				<p>
+					FullVue suits companies that sell time and parts together. If your week is mostly repeat
+					visits on a route, <a href="/industries">it is not the right fit</a>, and we say so.
+				</p>
+			</header>
+			<div class="trade-groups">
+				{#each INDUSTRY_GROUPS as group (group.title)}
+					<div>
+						<h3>{group.title}</h3>
+						<ul>
+							{#each group.industries as industry (industry.slug)}
+								<li><a href={industryPath(industry)}>{industry.name}</a></li>
+							{/each}
+						</ul>
+					</div>
+				{/each}
+			</div>
+		</section>
 
-    <div class="video-grid">
-      {#each demoVideos as v}
-        <div class="video-cell">
-          <iframe
-            width="100%"
-            height="100%"
-            src={'https://www.youtube.com/embed/' + v.id + '?rel=0'}
-            title={v.title}
-            frameborder="0"
-            loading="lazy"
-            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowfullscreen
-          ></iframe>
-        </div>
-      {/each}
-    </div>
+		<section class="videos">
+			<header>
+				<h2>Watch it work</h2>
+				<p>Four short walk-throughs. Nothing loads until you press play.</p>
+			</header>
+			<div class="video-grid">
+				{#each videos as video (video.id)}<VideoEmbed {...video} />{/each}
+			</div>
+		</section>
 
-    <ShotCarousel shots={screenshots} />
-  </section>
+		<section class="who fv-card">
+			<h2>Made in Appleton, Wisconsin</h2>
+			<p>
+				FullVue comes from a small, veteran-owned software company. A manufacturer with 27 people has
+				run on it since 2023. Write to us and the person who answers helped build it.
+				<a href="/company">More about us</a>
+			</p>
+		</section>
 
-  <section class="cta_bottom fv-card">
-    <h2>Ready to run it on your workflows?</h2>
-    <p class="fv-muted">
-      Start a 14-day free trial with auto-provisioned sample data for the modules you pick—no credit card. Prefer to talk first?
-      <a href="/contact">Contact us</a>.
-    </p>
-    <a href="/trial" class="fv-btn fv-btn--primary">Start free trial</a>
-  </section>
-</article>
+		<FaqList faqs={data.faq ?? []} />
+
+		<section class="closing fv-card">
+			<h2>See it with sample data in it</h2>
+			<p>
+				Your trial comes with a made-up company in it: jobs, customers, and stock. Pick the modules
+				you want to try, click around, break things, and decide later. You only pay for the ones you
+				keep.
+			</p>
+			<TrialCta location="home-end" short />
+		</section>
+	</article>
 {/if}
 
-<style lang="scss">
-  .home {
-    display: flex;
-    flex-direction: column;
-    gap: var(--fv-space-6, 32px);
-  }
+<style>
+	.home {
+		display: flex;
+		flex-direction: column;
+		gap: clamp(3rem, 7vw, 5.5rem);
+	}
 
-  .hero {
-    position: relative;
-    display: grid;
-    gap: var(--fv-space-5, 24px);
-    padding: var(--fv-space-5, 24px);
-    align-items: center;
-    overflow: hidden;
-    isolation: isolate;
-  }
+	h2 {
+		margin: 0 0 var(--fv-space-3);
+		font-size: clamp(1.45rem, 3vw, 2rem);
+		line-height: 1.18;
+	}
 
-  .hero::before {
-    content: '';
-    position: absolute;
-    inset: -8% -12% auto;
-    height: min(340px, 55%);
-    background: radial-gradient(ellipse at 72% 0%, rgba(92, 142, 196, 0.26), transparent 58%);
-    pointer-events: none;
-    z-index: 0;
-  }
+	section > header {
+		max-width: 640px;
+		margin-bottom: var(--fv-space-5);
+	}
 
-  .hero-copy,
-  .hero-visual {
-    position: relative;
-    z-index: 1;
-  }
+	section > header p {
+		margin: 0;
+		color: var(--fv-text-muted);
+		font-size: 1.05rem;
+	}
 
-  .hero-copy h1 {
-    margin: var(--fv-space-2, 8px) 0 var(--fv-space-3, 12px);
-  }
+	.hero {
+		display: grid;
+		gap: var(--fv-space-6);
+		padding: clamp(1.4rem, 4vw, 3rem);
+		overflow: hidden;
+	}
 
-  .hero-eyebrow {
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--fv-accent-hover, #5485b8);
-    margin: 0;
-    font-weight: 600;
-  }
+	h1 {
+		margin: 0 0 var(--fv-space-4);
+		font-size: clamp(1.95rem, 4.6vw, 3rem);
+		line-height: 1.08;
+		text-wrap: balance;
+	}
 
-  .hero-lead {
-    max-width: 52ch;
-    margin: 0 0 var(--fv-space-4, 16px);
-  }
+	.lead {
+		margin: 0 0 var(--fv-space-5);
+		max-width: 52ch;
+		color: var(--fv-text-muted);
+		font-size: 1.12rem;
+	}
 
-  .hero-lead strong {
-    color: var(--fv-text, #f4f6f8);
-    font-weight: 600;
-  }
+	.hero-shots {
+		position: relative;
+		padding: 0 0 var(--fv-space-5) 0;
+	}
 
-  .hero-cta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--fv-space-3, 12px);
-    margin-bottom: var(--fv-space-4, 16px);
-  }
+	.desktop,
+	.phone {
+		overflow: hidden;
+		border: 1px solid var(--fv-border-strong);
+		background: var(--fv-bg-elevated);
+		box-shadow: var(--fv-card-shadow);
+	}
 
-  .hero-points {
-    margin: 0;
-    padding-left: 1.15rem;
-    color: var(--fv-text-muted, #b8c0cc);
-    max-width: 52ch;
+	.desktop {
+		margin-right: 9%;
+		border-radius: var(--fv-radius-md);
+	}
 
-    li {
-      margin-bottom: 0.35rem;
-    }
-  }
+	.phone {
+		position: absolute;
+		right: 0;
+		bottom: 0;
+		width: 24%;
+		border-radius: 16px;
+	}
 
-  .hero-visual {
-    position: relative;
-    min-height: 200px;
-    text-align: center;
-  }
+	.hero-shots :global(img) {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
 
-  .hero-logo {
-    position: relative;
-    z-index: 2;
-    margin: 0 auto var(--fv-space-3, 12px);
-    width: min(240px, 70%);
-    height: auto;
-  }
+	.steps ol {
+		display: grid;
+		gap: clamp(2.5rem, 5vw, 4rem);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		counter-reset: step;
+	}
 
-  .device-stack {
-    position: relative;
-    min-height: 220px;
-    margin-top: var(--fv-space-4, 16px);
-  }
+	.steps li {
+		display: grid;
+		gap: var(--fv-space-5);
+		align-items: center;
+		counter-increment: step;
+	}
 
-  .pc_demo_container {
-    margin: 0 auto;
-    width: 88%;
-    max-width: 520px;
-    aspect-ratio: 16/10;
-    overflow: hidden;
-    border-radius: var(--fv-radius-md, 10px);
-    border: 1px solid var(--fv-border, rgba(255, 255, 255, 0.08));
-  }
+	.steps h3 {
+		display: flex;
+		align-items: center;
+		gap: var(--fv-space-3);
+		margin: 0 0 var(--fv-space-3);
+		font-size: 1.3rem;
+		line-height: 1.25;
+	}
 
-  .mobile_demo_container {
-    position: absolute;
-    right: 4%;
-    bottom: -10%;
-    height: 82%;
-    width: auto;
-    aspect-ratio: 9/16;
-    overflow: hidden;
-    border-radius: var(--fv-radius-md, 10px);
-    border: 1px solid var(--fv-border-strong, rgba(255, 255, 255, 0.14));
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-  }
+	.steps h3::before {
+		content: counter(step);
+		display: grid;
+		flex: none;
+		place-items: center;
+		width: 2rem;
+		height: 2rem;
+		border-radius: 50%;
+		background: var(--fv-accent);
+		color: #fff;
+		font-size: 1rem;
+	}
 
-  .pc_demo_container :global(.hero-shot),
-  .mobile_demo_container :global(.hero-shot),
-  .pc_demo_container :global(img),
-  .mobile_demo_container :global(img) {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top left;
-    display: block;
-  }
+	.copy p {
+		margin: 0 0 var(--fv-space-3);
+		max-width: 52ch;
+	}
 
-  .strip {
-    text-align: center;
-    padding: var(--fv-space-6, 32px) var(--fv-space-5, 24px);
-    border-radius: var(--fv-radius-lg, 14px);
-    border: 1px solid var(--fv-border-strong, rgba(255, 255, 255, 0.16));
-    background: linear-gradient(
-      165deg,
-      color-mix(in srgb, var(--fv-bg-elevated) 65%, transparent),
-      color-mix(in srgb, var(--fv-bg-page) 96%, transparent)
-    );
-    box-shadow:
-      0 0 0 1px rgba(255, 255, 255, 0.04) inset,
-      0 20px 50px rgba(0, 0, 0, 0.18);
-    position: relative;
-    overflow: hidden;
-  }
+	.prices ul {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+		gap: var(--fv-space-4);
+		margin: 0 0 var(--fv-space-4);
+		padding: 0;
+		list-style: none;
+	}
 
-  .strip-title {
-    margin: 0 0 var(--fv-space-2, 8px);
-  }
+	.prices li,
+	.pair > div,
+	.who,
+	.closing {
+		padding: var(--fv-space-5);
+	}
 
-  .strip-text {
-    margin: 0 auto;
-    max-width: 62ch;
-  }
+	.prices h3 {
+		margin: 0 0 var(--fv-space-2);
+		font-size: 1.1rem;
+	}
 
-  .flagship-grid {
-    display: grid;
-    gap: var(--fv-space-4, 16px);
+	.prices li p {
+		margin: 0;
+	}
 
-    @media (min-width: 800px) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
+	.prices .amount strong {
+		font-family: var(--fv-font-display);
+		font-size: 1.9rem;
+		font-weight: 600;
+	}
 
-  .flagship {
-    padding: var(--fv-space-5, 24px);
+	.prices li .month {
+		margin-bottom: var(--fv-space-3);
+		color: var(--fv-text-muted);
+		font-size: 0.93rem;
+	}
 
-    h2 {
-      margin: 0 0 var(--fv-space-3, 12px);
-      font-size: 1.25rem;
-    }
+	.pair {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+		gap: var(--fv-space-4);
+	}
 
-    p {
-      margin: 0 0 var(--fv-space-4, 16px);
-      max-width: 56ch;
-    }
-  }
+	.pair h2,
+	.who h2 {
+		font-size: 1.3rem;
+	}
 
-  .flagship-eyebrow {
-    margin: 0 0 var(--fv-space-2, 8px);
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    font-weight: 600;
-    color: var(--fv-accent-hover, #5485b8);
-  }
+	.pair p {
+		margin: 0 0 var(--fv-space-3);
+	}
 
-  .flagship-shot {
-    margin: 0 0 var(--fv-space-4, 16px);
-    border-radius: var(--fv-radius-md, 10px);
-    overflow: hidden;
-    border: 1px solid var(--fv-border);
+	.trade-groups {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+		gap: var(--fv-space-5);
+	}
 
-    :global(img) {
-      width: 100%;
-      aspect-ratio: 16/10;
-      object-fit: cover;
-      object-position: top center;
-    }
-  }
+	.trade-groups h3 {
+		margin: 0 0 var(--fv-space-2);
+		font-size: 1rem;
+	}
 
-  .pillars {
-    padding: var(--fv-space-5, 24px);
+	.trade-groups ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
 
-    h2 {
-      margin: 0 0 var(--fv-space-3, 12px);
-      text-align: center;
-    }
-  }
+	.trade-groups a {
+		display: inline-block;
+		padding: 0.3rem 0;
+	}
 
-  .pillar-list {
-    margin: 0 auto;
-    padding-left: 1.2rem;
-    max-width: 68ch;
-    display: flex;
-    flex-direction: column;
-    gap: var(--fv-space-3, 12px);
+	.video-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+		gap: var(--fv-space-4);
+	}
 
-    li {
-      color: var(--fv-text-muted, #b8c0cc);
-    }
+	.who p,
+	.closing p {
+		margin: 0;
+		max-width: 66ch;
+	}
 
-    strong {
-      color: var(--fv-text, #f4f6f8);
-    }
-  }
+	.closing p {
+		margin-bottom: var(--fv-space-4);
+	}
 
-  .demo_gallery {
-    position: relative;
-    padding-top: var(--fv-space-2, 8px);
+	@media (min-width: 980px) {
+		.hero {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+			align-items: center;
+		}
 
-    .gallery-head {
-      text-align: center;
-      max-width: 62ch;
-      margin: 0 auto var(--fv-space-4, 16px);
+		.steps li {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+			gap: var(--fv-space-7);
+		}
 
-      h2 {
-        margin-bottom: var(--fv-space-2, 8px);
-      }
+		.steps li:nth-child(even) .copy {
+			order: 2;
+		}
 
-      p {
-        margin: 0;
-      }
-    }
-
-    .video-grid {
-      display: grid;
-      gap: var(--fv-space-4, 16px);
-      margin-bottom: var(--fv-space-5, 24px);
-
-      @media (min-width: 720px) {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    .video-cell {
-      aspect-ratio: 16/9;
-      border-radius: var(--fv-radius-lg, 14px);
-      overflow: hidden;
-      border: 1px solid var(--fv-border-strong, rgba(255, 255, 255, 0.14));
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
-
-      iframe {
-        display: block;
-        width: 100%;
-        height: 100%;
-        border: 0;
-      }
-    }
-
-  }
-
-  .cta_bottom {
-    text-align: center;
-    padding: var(--fv-space-6, 32px) var(--fv-space-4, 16px);
-
-    h2 {
-      margin-bottom: var(--fv-space-2, 8px);
-    }
-
-    p {
-      margin: 0 auto var(--fv-space-4, 16px);
-      max-width: 54ch;
-    }
-  }
-
-  @media screen and (min-width: 900px) {
-    .hero {
-      grid-template-columns: 1fr minmax(280px, 1fr);
-      padding: var(--fv-space-6, 32px) var(--fv-space-6, 32px);
-      align-items: start;
-    }
-
-    .hero-visual {
-      padding-top: var(--fv-space-4, 16px);
-    }
-
-    .device-stack {
-      min-height: 280px;
-    }
-
-    .mobile_demo_container {
-      height: 84%;
-    }
-  }
+		.steps li:nth-child(even) {
+			grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+		}
+	}
 </style>

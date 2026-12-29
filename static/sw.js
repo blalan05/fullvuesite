@@ -1,8 +1,7 @@
-const CACHE_NAME = 'fv-launcher-v1';
+const CACHE_NAME = 'fv-launcher-v2';
 const PRECACHE_PATHS = [
 	'/',
 	'/manifest.webmanifest',
-	'/root.css',
 	'/favicon.ico',
 	'/favicon.png',
 	'/icons/icon-192x192.png',

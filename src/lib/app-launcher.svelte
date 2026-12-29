@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { onMount, tick } from 'svelte';
-	import { browser } from '$app/environment';
-	import { afterNavigate, replaceState } from '$app/navigation';
+	import { browser } from '$app/env';
+	import { afterNavigate, goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import logo from '$lib/logo.png';
+	import logo from '#lib/logo.png';
 	import {
 		clearTenant,
 		getLastTenantHost,
@@ -15,7 +15,7 @@
 		rememberTenant,
 		resolveTenant,
 		TENANT_DOMAIN
-	} from '$lib/app-launcher';
+	} from '#lib/app-launcher.ts';
 
 	type View = 'loading' | 'redirecting' | 'form';
 
@@ -26,6 +26,13 @@
 	let submitting = $state(false);
 	let stripSignedOutQueued = $state(false);
 	let offline = $state(false);
+
+	const LOOKUP_MESSAGES = {
+		'not-found': 'We could not find that company. Check the address with whoever runs FullVue for you.',
+		throttled: 'That was a lot of tries. Wait a minute, then try again.',
+		unavailable:
+			'We cannot look that up right now. Try again in a minute, or type your full address, such as your-company.fullvue.io, in the browser.'
+	};
 
 	const canContinue = $derived(subdomain.trim().length > 0 && !submitting);
 
@@ -42,7 +49,7 @@
 			return;
 		}
 
-		const url = new URL(page.url);
+		const url = new URL(page.url.href);
 		if (!url.searchParams.has('signedOut')) {
 			stripSignedOutQueued = false;
 			return;
@@ -52,7 +59,7 @@
 		url.searchParams.set('pick', '1');
 
 		try {
-			replaceState(url, {});
+			goto(url, { shallow: true, replace: true });
 			stripSignedOutQueued = false;
 		} catch {
 			// Router not ready yet; onMount/afterNavigate will retry.
@@ -66,12 +73,12 @@
 		signedOutNotice = false;
 		view = 'form';
 
-		const url = new URL(page.url);
+		const url = new URL(page.url.href);
 		url.searchParams.set('pick', '1');
 		url.searchParams.delete('signedOut');
 
 		try {
-			replaceState(url, {});
+			goto(url, { shallow: true, replace: true });
 		} catch {
 			// User-initiated; router should be ready, but avoid crashing if not.
 		}
@@ -84,8 +91,7 @@
 		try {
 			const host = hostFromSlug(subdomain);
 			if (!host) {
-				errorMessage =
-					"We couldn't find that company. Check the subdomain with your administrator.";
+				errorMessage = LOOKUP_MESSAGES['not-found'];
 				return;
 			}
 
@@ -102,16 +108,15 @@
 				return;
 			}
 
-			const tenant = await resolveTenant(subdomain);
+			const found = await resolveTenant(subdomain);
 
-			if (!tenant) {
-				errorMessage =
-					"We couldn't find that company. Check the subdomain with your administrator.";
+			if (!found.ok) {
+				errorMessage = LOOKUP_MESSAGES[found.reason];
 				return;
 			}
 
-			rememberTenant(tenant.slug, tenant.name);
-			goToTenant(tenant.slug);
+			rememberTenant(found.slug);
+			goToTenant(found.slug);
 		} catch {
 			errorMessage = navigator.onLine
 				? 'Something went wrong. Please try again.'
@@ -171,6 +176,16 @@
 	});
 
 	onMount(() => {
+		document.body.classList.add('app-launcher');
+		const host = location.hostname;
+		const canInstall =
+			host.startsWith('app.') || host === 'localhost' || host.endsWith('.localhost');
+		if (canInstall && 'serviceWorker' in navigator && navigator.onLine !== false) {
+			navigator.serviceWorker.register('/sw.js').catch(() => {
+				// Installing the app is a bonus; the launcher works without it.
+			});
+		}
+
 		const syncOnline = () => {
 			offline = navigator.onLine === false;
 		};
@@ -181,13 +196,28 @@
 		return () => {
 			window.removeEventListener('online', syncOnline);
 			window.removeEventListener('offline', syncOnline);
+			document.body.classList.remove('app-launcher');
 		};
 	});
 
-	afterNavigate(() => {
+	afterNavigate(({ shallow, type }) => {
+		if (shallow && type === 'goto') return;
+
 		stripSignedOutFromUrl();
 	});
 </script>
+
+<svelte:head>
+	<title>FullVue</title>
+	<meta name="description" content="Enter your company subdomain to open FullVue." />
+	<meta name="robots" content="noindex" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+	<meta name="theme-color" content="#417505" />
+	<meta name="mobile-web-app-capable" content="yes" />
+	<link rel="manifest" href="/manifest.webmanifest" />
+	<link rel="icon" href="/icons/icon-192x192.png" />
+	<link rel="apple-touch-icon" href="/icons/icon-192x192.png" />
+</svelte:head>
 
 <div class="launcher">
 	<header class="launcher-header">
@@ -262,6 +292,11 @@
 </div>
 
 <style lang="scss">
+	:global(body.app-launcher) {
+		background: #f8e71c;
+		color: #1a1f14;
+	}
+
 	.launcher {
 		min-height: 100vh;
 		min-height: 100dvh;

@@ -1,6 +1,5 @@
 export const TENANT_DOMAIN = 'fullvue.io';
 export const TENANT_SLUG_KEY = 'fv-tenant-slug';
-export const TENANT_NAME_KEY = 'fv-tenant-name';
 export const LAST_TENANT_COOKIE = 'fullvue_last_tenant';
 export const LAST_TENANT_HOST_KEY = 'fv-last-tenant-host';
 
@@ -58,7 +57,7 @@ export function tenantOriginUrl(host: string): string {
 	return `https://${parsed}/`;
 }
 
-/** Accept only a host like bosstables.fullvue.io. */
+/** Accept only a host like your-company.fullvue.io. */
 export function parseLastTenantHost(value: string | null | undefined): string | null {
 	if (!value) {
 		return null;
@@ -137,16 +136,12 @@ export function getLastTenantHost(cookieSource?: string): string | null {
 	return readLastTenantCookie(cookieSource) ?? getStoredLastTenantHost();
 }
 
-export function rememberTenant(slug: string, name?: string): void {
+export function rememberTenant(slug: string): void {
 	if (typeof localStorage === 'undefined') {
 		return;
 	}
 
 	localStorage.setItem(TENANT_SLUG_KEY, slug);
-	if (name) {
-		localStorage.setItem(TENANT_NAME_KEY, name);
-	}
-
 	rememberLastTenantHost(`${slug}.${TENANT_DOMAIN}`);
 }
 
@@ -156,49 +151,26 @@ export function clearTenant(): void {
 	}
 
 	localStorage.removeItem(TENANT_SLUG_KEY);
-	localStorage.removeItem(TENANT_NAME_KEY);
 	localStorage.removeItem(LAST_TENANT_HOST_KEY);
+	// FullVue sets this one for the whole domain. Left alone, it would win over
+	// the choice just made and send the person back to the old company.
+	const expired = `${LAST_TENANT_COOKIE}=; Max-Age=0; Path=/`;
+	document.cookie = expired;
+	document.cookie = `${expired}; Domain=.${TENANT_DOMAIN}`;
 }
 
-export function getRememberedTenant(): { slug: string; name: string | null } | null {
-	if (typeof localStorage === 'undefined') {
-		return null;
-	}
-	const slug = localStorage.getItem(TENANT_SLUG_KEY);
-	if (!slug) {
-		return null;
-	}
+export type LookupAnswer =
+	| { ok: true; slug: string }
+	| { ok: false; reason: 'not-found' | 'throttled' | 'unavailable' };
 
-	return {
-		slug,
-		name: localStorage.getItem(TENANT_NAME_KEY)
-	};
-}
-
-export function isValidTenantSlug(slug: string, tenants: Tenant[]): boolean {
-	return findTenant(slug, tenants) !== null;
-}
-
-export async function resolveTenant(
-	slug: string
-): Promise<{ slug: string; name: string } | null> {
+export async function resolveTenant(slug: string): Promise<LookupAnswer> {
 	const response = await fetch('/api/resolve-tenant', {
 		method: 'POST',
 		headers: { 'Content-Type': 'application/json' },
 		body: JSON.stringify({ slug })
 	});
-
-	if (!response.ok) {
-		return null;
-	}
-
-	const data = (await response.json()) as { ok: boolean; slug?: string; name?: string };
-
-	if (!data.ok || !data.slug) {
-		return null;
-	}
-
-	return { slug: data.slug, name: data.name ?? data.slug };
+	const answer = (await response.json().catch(() => null)) as LookupAnswer | null;
+	return answer ?? { ok: false, reason: 'unavailable' };
 }
 
 export function goToTenant(slug: string): void {

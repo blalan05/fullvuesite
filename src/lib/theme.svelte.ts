@@ -1,68 +1,55 @@
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 
 export type SiteTheme = 'light' | 'dark';
 
 const STORAGE_KEY = 'fv-site-theme';
 
+const isTheme = (value: unknown): value is SiteTheme => value === 'light' || value === 'dark';
+
 function readStored(): SiteTheme | null {
-	if (!browser) return null;
-	const raw = localStorage.getItem(STORAGE_KEY);
-	return raw === 'light' || raw === 'dark' ? raw : null;
-}
-
-function systemPrefersDark(): boolean {
-	if (!browser || !window.matchMedia) return true;
-	return window.matchMedia('(prefers-color-scheme: dark)').matches;
-}
-
-function applyDom(theme: SiteTheme) {
-	if (!browser) return;
-	document.documentElement.dataset.theme = theme;
-	document.documentElement.style.colorScheme = theme;
-}
-
-function resolveInitial(): SiteTheme {
-	if (browser) {
-		const painted = document.documentElement.dataset.theme;
-		if (painted === 'light' || painted === 'dark') return painted;
+	try {
+		const raw = localStorage.getItem(STORAGE_KEY);
+		return isTheme(raw) ? raw : null;
+	} catch {
+		// Storage can be blocked; the site then follows the device.
+		return null;
 	}
-	return readStored() ?? (systemPrefersDark() ? 'dark' : 'light');
 }
 
-/** Reactive site theme — screenshots and chrome follow this. */
+/**
+ * The page follows the device's light or dark setting until the visitor picks
+ * one. The inline script in app.html paints the right one before first paint;
+ * this keeps it right afterwards.
+ */
 class ThemeState {
-	current: SiteTheme = $state('dark');
+	/** What the visitor picked, or null while the page follows the device. */
+	override: SiteTheme | null = $state(browser ? readStored() : null);
 
-	constructor() {
-		if (browser) {
-			this.hydrate();
-		}
-	}
-
-	/** Align store with FOUC script / localStorage (SSR + HMR safe). */
-	hydrate() {
-		if (!browser) return;
-		const next = resolveInitial();
-		this.current = next;
-		applyDom(next);
-	}
-
-	set(theme: SiteTheme) {
-		this.current = theme;
-		if (browser) {
-			localStorage.setItem(STORAGE_KEY, theme);
-			applyDom(theme);
-		}
+	/** Call once from the root layout. Returns the clean-up. */
+	start(): () => void {
+		const device = window.matchMedia('(prefers-color-scheme: dark)');
+		const follow = () => this.#paint(this.override ?? (device.matches ? 'dark' : 'light'));
+		follow();
+		device.addEventListener('change', follow);
+		return () => device.removeEventListener('change', follow);
 	}
 
 	toggle() {
-		this.set(this.current === 'dark' ? 'light' : 'dark');
+		if (!browser) return;
+		const next: SiteTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+		this.override = next;
+		try {
+			localStorage.setItem(STORAGE_KEY, next);
+		} catch {
+			// Not remembered, but it still changes for this visit.
+		}
+		this.#paint(next);
+	}
+
+	#paint(theme: SiteTheme) {
+		document.documentElement.dataset.theme = theme;
+		document.documentElement.style.colorScheme = theme;
 	}
 }
 
-type ThemeGlobal = typeof globalThis & { __fvSiteTheme?: ThemeState };
-
-/** One shared instance across SSR/HMR module duplicates. */
-export const theme: ThemeState =
-	(globalThis as ThemeGlobal).__fvSiteTheme ??
-	((globalThis as ThemeGlobal).__fvSiteTheme = new ThemeState());
+export const theme = new ThemeState();
