@@ -16,14 +16,17 @@ test('the catalog has every FullVue module once', () => {
 	assert.equal(MODULES.length, 26);
 	assert.equal(new Set(MODULES.map((mod) => mod.key)).size, 26);
 	assert.equal(new Set(MODULES.map((mod) => mod.slug)).size, 26);
-	assert.equal(PRICED_MODULES.length, 20);
+	assert.equal(PRICED_MODULES.length, 22);
+	assert.equal(FULL_SUITE_BUNDLE.keys.length, 20);
 });
 
 test('prices match the published examples at ten employees', () => {
 	const examples: [Parameters<typeof annualPrice>[0], number, number, number][] = [
 		[['core'], 1500, 125, 140.63],
 		[FIELD_SERVICE_BUNDLE.keys, 2900, 241.67, 271.88],
-		[FULL_SUITE_BUNDLE.keys, 5500, 458.33, 515.63]
+		[FULL_SUITE_BUNDLE.keys, 5500, 458.33, 515.63],
+		[['core', 'signage'], 1650, 137.5, 154.69],
+		[['core', 'printing'], 1700, 141.67, 159.38]
 	];
 	for (const [keys, year, monthOnAnnual, monthOnMonthly] of examples) {
 		assert.equal(annualPrice(keys), year);
@@ -50,5 +53,5 @@ test('totals are whole cents, the same as on the Console', () => {
 });
 
 test('a module without a price never adds to a total', () => {
-	assert.equal(annualPrice(['core', 'printing', 'signage', 'fittings', 'ai', 'sms', 'email']), 1500);
+	assert.equal(annualPrice(['core', 'fittings', 'ai', 'sms', 'email']), 1500);
 });

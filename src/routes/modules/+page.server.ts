@@ -31,7 +31,7 @@ const faq: Faq[] = [
 	},
 	{
 		q: 'Why do some modules have no price?',
-		a: 'We have not set one yet. Email, SMS, AI, 3D Printing, Signage, and Fittings are quoted when you ask. Using AI also takes credits, and 1,000 a month come with the module.'
+		a: 'We have not set one yet. Email, SMS, AI, and Fittings are quoted when you ask. Using AI also takes credits, and 1,000 a month come with the module.'
 	},
 	{
 		q: 'Can I see them all in the trial?',

@@ -57,6 +57,8 @@ export interface CatalogModule {
 	inTrial: boolean;
 	/** A module this one does not work without. Core is always there. */
 	needs?: ModuleKey;
+	/** For one kind of shop. On the price list, but not part of the Full Suite. */
+	specialty?: true;
 }
 
 export interface ModuleGroup {
@@ -81,13 +83,15 @@ const byQuote = (
 	summary: string
 ): CatalogModule => ({ key, slug: key, name, summary, price: null, priceNote, inTrial: true });
 
-const unpriced = (
-	key: ModuleKey,
-	name: string,
-	summary: string,
-	slug: string = key,
-	inTrial = true
-): CatalogModule => ({ key, slug, name, summary, price: null, priceNote: 'Ask us', inTrial });
+const unpriced = (key: ModuleKey, name: string, summary: string): CatalogModule => ({
+	key,
+	slug: key,
+	name,
+	summary,
+	price: null,
+	priceNote: 'Ask us',
+	inTrial: false
+});
 
 export const MODULE_GROUPS: ModuleGroup[] = [
 	{
@@ -238,20 +242,28 @@ export const MODULE_GROUPS: ModuleGroup[] = [
 		title: 'Specialty shops',
 		blurb: 'New in FullVue, for shops with their own kind of work.',
 		modules: [
-			unpriced(
-				'printing',
-				'3D Printing',
-				'Printers, print queue, filament spools, and what each print costs.',
-				'3d-printing'
-			),
-			unpriced('signage', 'Signage', 'Menu boards, promo loops, and live data on the TVs you own.'),
-			unpriced(
-				'fittings',
-				'Fittings',
-				'Pipe and fitting layouts, cut lengths, and parts lists.',
-				'fittings',
-				false
-			)
+			{
+				...sold(
+					'printing',
+					'3D Printing',
+					200,
+					0.04,
+					'Printers, print queue, filament spools, and what each print costs.',
+					'3d-printing'
+				),
+				specialty: true
+			},
+			{
+				...sold(
+					'signage',
+					'Signage',
+					150,
+					0.04,
+					'Menu boards, promo loops, and live data on the TVs you own.'
+				),
+				specialty: true
+			},
+			unpriced('fittings', 'Fittings', 'Pipe and fitting layouts, cut lengths, and parts lists.')
 		]
 	}
 ];

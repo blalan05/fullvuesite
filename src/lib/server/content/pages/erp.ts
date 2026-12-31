@@ -65,7 +65,7 @@ export default {
 						FIELD_SERVICE_BUNDLE.keys
 					),
 					priceRow(
-						`**All ${FULL_SUITE_BUNDLE.keys.length}** modules with a listed price`,
+						`**Full Suite**: ${FULL_SUITE_BUNDLE.keys.length} modules, all on the price list but Signage and 3D Printing`,
 						FULL_SUITE_BUNDLE.keys
 					)
 				],

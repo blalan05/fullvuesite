@@ -48,10 +48,10 @@ export const FIELD_SERVICE_BUNDLE: Bundle = {
 	keys: ['core', 'field', 'sales', 'invoicing', 'purchasing']
 };
 
-/** Always the sum of its parts, so the label "every priced module" cannot go stale. */
+/** Every module with a price, except the ones for one kind of shop. Always the sum of its parts. */
 export const FULL_SUITE_BUNDLE: Bundle = {
 	name: 'Full Suite',
-	keys: PRICED_MODULES.map((mod) => mod.key)
+	keys: PRICED_MODULES.filter((mod) => !mod.specialty).map((mod) => mod.key)
 };
 
 const wholeDollars = new Intl.NumberFormat('en-US', {

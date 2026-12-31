@@ -1,4 +1,5 @@
 import type { ModuleContent } from '#lib/content.ts';
+import { annualPrice, BASE_EMPLOYEES, dollars } from '#lib/pricing.ts';
 
 export default {
 	key: 'printing',
@@ -101,7 +102,7 @@ export default {
 		},
 		{
 			q: 'What does it cost?',
-			a: 'There is no list price. [Ask us](/contact) and we will quote it with the rest of your modules.'
+			a: `${dollars(annualPrice(['printing']))} a year for a company of up to ${BASE_EMPLOYEES} employees, on top of Core. It is the same price for one printer or ten.`
 		}
 	]
 } satisfies ModuleContent;

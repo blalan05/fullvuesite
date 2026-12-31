@@ -85,7 +85,7 @@
 		},
 		{
 			name: FULL_SUITE_BUNDLE.name,
-			what: `All ${FULL_SUITE_BUNDLE.keys.length} modules on the price list. Email, texting, AI, 3D Printing, Signage, and Fittings are quoted separately.`,
+			what: `${FULL_SUITE_BUNDLE.keys.length} modules, from jobs to the books. Signage and 3D Printing can be added. Email, texting, AI, and Fittings are quoted separately.`,
 			keys: FULL_SUITE_BUNDLE.keys
 		}
 	];

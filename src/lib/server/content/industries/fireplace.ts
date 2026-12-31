@@ -13,7 +13,7 @@ export default {
 		{
 			heading: 'The showroom',
 			body: [
-				'Ring up pellets, gaskets, and tools at the [Counter](/modules/counter). Quote a stove or an insert with its venting and labor, and get it signed on the spot. With [Signage](/modules/signage), which we quote when you ask, put prices on a TV by the display.'
+				'Ring up pellets, gaskets, and tools at the [Counter](/modules/counter). Quote a stove or an insert with its venting and labor, and get it signed on the spot. Add [Signage](/modules/signage) and put prices on a TV by the display. It is not counted in the price below.'
 			]
 		},
 		{

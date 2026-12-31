@@ -45,8 +45,9 @@ It is not for companies whose work is mostly repeat visits on a route. FullVue h
 
 **Prices**
 - The price is for the company and depends on how many employees it has, not on logins. 10 or fewer pay the same. Above that it goes up in steps of 5, to 50. Above 50 people ask us.
-- Email, SMS, 3D Printing, Signage and Fittings have no list price. The site says "Ask us" and leaves them out of the total. AI is paid for with credits.
+- Email, SMS, AI and Fittings have no list price. The site says "Ask us" and leaves them out of the total. AI is paid for with credits.
 - The Console decides which modules the trial form lists. All but Fittings are on it since December 29, 2026. `inTrial` in `catalog.ts` says which ones the site's buttons bring along.
+- Signage and 3D Printing have a price but are not in the Full Suite, because they are for one kind of shop. Their price goes by employees like the rest, not by TVs or printers.
 - Paying every month costs 12.5% more over a year.
 - When a page names a price for a set of modules, count every module the page's story needs. Machine hours need Assets. A register needs Counter and Invoicing. The comparison pages work their prices out from the price list, so do not type them in.
 
