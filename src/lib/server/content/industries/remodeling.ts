@@ -25,7 +25,7 @@ export default {
 		{
 			heading: 'Carpentry and framing',
 			body: [
-				'Quote by hours, and lumber by the piece or by the foot. Order lumber and hardware on the job, and see how a crew’s hours compare with what you bid. Trim, decks, and framing can each be a template, so the next quote starts half finished.'
+				'Quote by hours, and lumber by the piece. Order lumber and hardware on the job, and see how a crew’s hours compare with what you bid. Trim, decks, and framing can each be a template, so the next quote starts half finished.'
 			]
 		},
 		{

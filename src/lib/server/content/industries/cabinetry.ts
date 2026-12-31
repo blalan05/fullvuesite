@@ -37,7 +37,7 @@ export default {
 		{
 			heading: 'Sheet goods and hardware',
 			body: [
-				'Buy a sheet whole and use it by the square foot. Save a kit for a standard box with its hinges and slides, and add it to a quote in one step. Order what is missing against the job. More on [inventory](/features/inventory).'
+				'Count sheet goods by the sheet, and put the sheets a kitchen used on its job. Save a kit for a standard box with its hinges and slides, and add it to a quote in one step. Order what is missing against the job. More on [inventory](/features/inventory).'
 			]
 		},
 		{

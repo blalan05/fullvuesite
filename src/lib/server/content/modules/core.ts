@@ -32,7 +32,7 @@ export default {
 			heading: 'Customers and vendors',
 			shot: { slug: 'customer', alt: 'A FullVue customer record with contact details and active jobs' },
 			body: [
-				'One record holds a company’s contacts, locations, jobs, quotes, invoices, and files. Load your list from a CSV file, with ready-made column maps for QuickBooks Online and Google Contacts.',
+				'One record holds a company’s people, locations, jobs, quotes, and invoices. Load your list from a CSV file, with ready-made column maps for QuickBooks Online and Google Contacts.',
 				'FullVue points out likely duplicates. You decide whether to merge them, and you can undo it for 30 days. Vendors can sign a W-9 from a link.'
 			]
 		},
@@ -72,7 +72,7 @@ export default {
 		},
 		{
 			q: 'Can I limit what my crew sees?',
-			a: 'Yes. Costs, prices, pay, and customer details each have their own permission.'
+			a: 'Yes. Pay, customer details, and the costs and prices on your lists each have their own permission.'
 		},
 		{
 			q: 'Can I get my data out?',

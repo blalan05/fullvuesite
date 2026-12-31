@@ -21,7 +21,7 @@ export default {
 		{
 			heading: 'Cut lengths without the arithmetic',
 			body: [
-				'Type the center-to-center distance and FullVue works out the cut length from the fittings on each end. Or type the cut length and get the center-to-center. The take-out is shown either way.'
+				'Type the center-to-center distance and FullVue works out the cut length from a standard take-out for the fitting on each end. Or type the cut length and get the center-to-center. The take-out is shown either way, so check it against your own fittings before you cut.'
 			]
 		},
 		{

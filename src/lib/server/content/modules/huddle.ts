@@ -6,7 +6,7 @@ export default {
 	crumb: 'Production Meetings',
 	metaTitle: 'Daily Huddle and Production Meeting Software | FullVue',
 	metaDescription:
-		'Pick a date and FullVue writes the agenda from open jobs, to-dos and time off. Take notes on each line, with last meeting’s notes right beside them.',
+		'Pick a date and FullVue writes the agenda from open jobs, to-dos and time off. Take notes on each line, and see last meeting’s notes beside them.',
 	h1: 'A production meeting that writes its own agenda',
 	lead: 'Pick the date and who is coming. FullVue lists your open jobs by department, what is coming up, what is ready to close out, and who is off. You talk, and the notes stay with the meeting, beside each job.',
 	heroShot: { slug: 'huddle', alt: 'A FullVue production meeting agenda with jobs listed by department' },
@@ -52,7 +52,7 @@ export default {
 		},
 		{
 			q: 'Can I see what we said last time?',
-			a: 'Yes, right beside today’s notes.'
+			a: 'Yes. Add a note to a line, then open that line’s notes. Last meeting’s are right beside today’s.'
 		},
 		{
 			q: 'Is it useful without To-Dos and Attendance?',
