@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
-import { readdirSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
 import { MODULES, moduleByKey } from './catalog.ts';
 import type { ModuleContent, PageContent } from './content.ts';
 import { INDUSTRIES } from './industries.ts';
+import { sharePicture } from './share-picture.ts';
+import { contentPages } from '../../scripts/content-pages.mjs';
 
 const root = new URL('./server/content/', import.meta.url);
 
@@ -37,6 +39,14 @@ test('titles and descriptions are unique and fit in a search result', () => {
 		assert.ok(p.metaTitle.length <= 60, `${p.slug} title is ${p.metaTitle.length}`);
 		const length = p.metaDescription.length;
 		assert.ok(length >= 110 && length <= 158, `${p.slug} description is ${length}`);
+	}
+});
+
+test('every page with a product picture has a share picture', async () => {
+	for (const { path, content, isTool } of await contentPages()) {
+		if (!content.heroShot && !isTool) continue;
+		const file = new URL(`../../static${sharePicture(path)}`, import.meta.url);
+		assert.ok(existsSync(file), `${path} has no picture: run scripts/share-pictures.mjs`);
 	}
 });
 

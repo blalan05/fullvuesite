@@ -8,5 +8,5 @@ export const entries: EntryGenerator = () => [...TOOL_CONTENT.keys()].map((slug)
 export const load: PageServerLoad = ({ params }) => {
 	const content = TOOL_CONTENT.get(params.slug);
 	if (!content) error(404, 'No such page');
-	return pageData(content);
+	return pageData(content, true);
 };

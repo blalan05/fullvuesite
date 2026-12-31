@@ -20,6 +20,8 @@ declare global {
 			crumb?: string;
 			/** Questions shown on the page; also published as structured data. */
 			faq?: Faq[];
+			/** This page has a picture of its own for shared links. */
+			sharePicture?: boolean;
 		}
 		// interface Platform {}
 	}
