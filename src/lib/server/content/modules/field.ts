@@ -8,7 +8,7 @@ export default {
 	metaDescription:
 		'Schedule crews, log time, materials and mileage on one daily record, and close out with photos and a signature. Crews can keep logging with no signal.',
 	h1: 'Field service software for small crews',
-	lead: 'Who goes where, what they did, what they used, and proof that it was finished. Schedule the visit and FullVue makes the day’s record for the crew to fill in, with or without a signal.',
+	lead: 'Who goes where, what they did, what they used, and proof that it was finished. Schedule the visit, and keep the time, parts, and miles for the day on one record.',
 	heroShot: { slug: 'scheduling', alt: 'The FullVue job schedule for the week, with crews on visits' },
 	sections: [
 		{
@@ -21,7 +21,7 @@ export default {
 			heading: 'One record for the whole day',
 			shot: { slug: 'field', alt: 'A job open on a phone, with its tasks and the hours on each', device: 'phone' },
 			bullets: [
-				'Start and end times for each person, for each step: travel, work, clean up.',
+				'Time on each task, with a start and stop button.',
 				'Materials, off the technician’s own truck.',
 				'Mileage and extras.',
 				'It all lands on the job, ready to [cost](/features/job-costing) and [bill](/modules/invoicing).'
@@ -59,11 +59,11 @@ export default {
 	faq: [
 		{
 			q: 'Does it work without a signal?',
-			a: 'Yes. Time, materials, mileage, photos, notes, and signatures save on the phone and send later.'
+			a: 'For time on a task, materials, mileage, notes, and signatures, yes. They save on the phone and send later. Take photos where there is a signal.'
 		},
 		{
 			q: 'Can customers book a visit?',
-			a: 'They can [ask for a day](/features/online-booking), and with [Attendance](/modules/attendance) a two-hour window too. Your office confirms the real time.'
+			a: 'They can [ask for a day](/features/online-booking). Your office confirms the real time.'
 		},
 		{
 			q: 'Does it plan routes?',

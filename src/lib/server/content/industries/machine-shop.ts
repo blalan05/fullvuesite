@@ -13,9 +13,9 @@ export default {
 		{
 			heading: 'One job, from the quote to the invoice',
 			steps: [
-				'**Quote it from costs.** Material, labor, and machine hours are separate lines, so the price is built up and not guessed.',
-				'**Get it signed.** Send a link. The customer signs on a phone, with no login.',
-				'**Create the job from the quote.** Its tasks, materials, and machine hours come with it. The quoted labor hours stay on the quote to compare with. Print a cover sheet to travel with the parts.',
+				'**Quote it from costs.** Material from your stock list, labor, and machine hours are separate lines, so the price is built up and not guessed.',
+				'**Get it signed.** Send a link. The customer types their name to sign, on a phone and with no login.',
+				'**Create the job from the quote.** Pick its materials from your stock list, and they come with it at today’s prices, along with the tasks and machine hours. The quoted labor hours stay on the quote to compare with. Print a cover sheet to travel with the parts.',
 				'**Log the work.** People start and stop time on a task at the machine, and add the extra plate they had to cut.',
 				'**Buy the steel on the job.** Order it, receive it, and enter the bill on one purchase order.',
 				'**Bill it.** Pull the logged time and material into the invoice, adjust it, and send it.'
@@ -87,11 +87,11 @@ export default {
 		},
 		{
 			q: 'How long does it take to get going?',
-			a: 'Load your customers and parts from a spreadsheet, set up departments and rates, and run one real job through it. Start with jobs and quotes, then add the rest.'
+			a: 'Load your customers from a spreadsheet, add the parts you use most, set up your departments, and run one real job through it. Start with jobs and quotes, then add the rest.'
 		},
 		{
 			q: 'Who owns our data if we leave?',
-			a: 'You do. An administrator can download your records as spreadsheets, with your uploaded files, at any time while you subscribe. If you leave, ask within 30 days and we will send you a copy. Serial number and lot lists are not in the download yet.'
+			a: 'You do. Your lists of customers, jobs, quotes, invoices, and parts download as spreadsheets at any time, and so do many reports. If you leave, ask within 30 days and we will send you a copy of your data.'
 		}
 	]
 } satisfies PageContent;

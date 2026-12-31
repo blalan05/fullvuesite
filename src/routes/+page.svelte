@@ -29,7 +29,7 @@
 	const steps: Step[] = [
 		{
 			title: 'Quote it, and get it signed',
-			text: 'Build the quote from your own parts and labor. Your customer opens a link and signs on a phone, with no account to set up.',
+			text: 'Build the quote from your own parts and labor. Your customer opens a link and types their name to sign, with no account to set up.',
 			link: { href: '/modules/sales', label: 'More on quotes' },
 			shot: {
 				slug: 'customer-quote',
@@ -37,8 +37,8 @@
 			}
 		},
 		{
-			title: 'Do the work, with or without a signal',
-			text: 'Everyone sees the same job: tasks, drawings, parts, and notes. Hours and parts go on it from the shop or the truck, and a phone keeps working in a basement with no bars.',
+			title: 'Do the work, and keep it on the job',
+			text: 'Everyone sees the same job: tasks, drawings, parts, and notes. Hours and parts go on it from the shop or the truck, and a phone saves parts and notes even in a basement with no bars.',
 			link: { href: '/features/offline-field-app', label: 'More on working offline' },
 			shot: {
 				slug: 'scheduling',
@@ -178,7 +178,7 @@
 			<div class="fv-card">
 				<h2>Ask it a question</h2>
 				<p>
-					“Which invoices are more than 30 days late?” Ask FullVue answers from your own records, shows
+					“How much are we owed, and how much of it is late?” Ask FullVue answers from your own records, shows
 					where the number came from, and only shows people what they are allowed to see.
 				</p>
 				<a href="/modules/ai">What you can ask</a>

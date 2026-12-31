@@ -15,7 +15,7 @@ export default {
 			steps: [
 				'Look up the customer and the machine. You see its serial number and what you have done to it before.',
 				'Start a job for the repair from a template, such as “screen replacement” or “data recovery.”',
-				'If the part is not on the shelf, request it from the job. The job then shows the purchase order and whether it has arrived.',
+				'If the part is not on the shelf, request it from the job. Open the purchase order to see whether it has arrived.',
 				'Log the bench time and the parts.',
 				'Bill it from the job, and take payment when the customer picks it up.'
 			]
@@ -63,7 +63,7 @@ export default {
 	faq: [
 		{
 			q: 'Can I track a customer’s devices?',
-			a: 'Yes, with the Products module: model, serial number, when you sold or first saw it, and every job since.'
+			a: 'Yes, with the Products module: model, serial number, and when you sold or first saw it. Give each job an address, and the unit’s jobs show there too.'
 		},
 		{
 			q: 'Does it print a claim ticket or a label?',
@@ -71,7 +71,7 @@ export default {
 		},
 		{
 			q: 'Can I bring my data from RepairShopr?',
-			a: 'Customers and parts load from a CSV file. You match the columns yourself. Old tickets and invoices do not come over.'
+			a: 'Customers load from a CSV file, and you match the columns yourself. Add your parts in FullVue, and update their prices from a file later. Old tickets and invoices do not come over.'
 		},
 		{
 			q: 'Is it priced per technician?',

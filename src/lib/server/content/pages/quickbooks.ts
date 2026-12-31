@@ -17,7 +17,7 @@ export default {
 				head: ['What', 'When it goes'],
 				rows: [
 					['Invoices', 'When you send one or mark it sent. You can choose to send them as soon as they are made.'],
-					['Customer payments', 'When a payment is recorded, or when a customer pays online by card.'],
+					['Customer payments', 'When a payment is recorded on an invoice you have already sent, or when a customer pays online by card.'],
 					['Counter sales', 'At checkout, as an invoice and its payment.'],
 					['Returns at the counter', 'When the return is taken, as a credit memo.'],
 					['Vendor bills', 'When the bill is saved.'],
@@ -42,7 +42,7 @@ export default {
 		{
 			heading: 'If something does not go through',
 			body: [
-				'The QuickBooks page in your settings keeps a list of recent errors with the reason for each. Fix the cause, then press one button to send everything again. What FullVue already sent is updated, not doubled. If you typed older invoices or bills into QuickBooks by hand, talk to us before you press it, because it would add those again.'
+				'The QuickBooks page in your settings keeps a list of recent errors with the reason for each. Fix the cause, then press one button to send everything again. What FullVue already sent is updated, not doubled. Press it once and give it time to finish. If you typed older invoices or bills into QuickBooks by hand, talk to us before you press it, because it would add those again.'
 			]
 		},
 		{
@@ -57,14 +57,15 @@ export default {
 		{
 			heading: 'On QuickBooks Desktop, or thinking of leaving',
 			body: [
-				'With the [Accounting](/modules/accounting) module you can export a file that QuickBooks Desktop can import. It is a file you move by hand, not a live link.',
+				'With the [Accounting](/modules/accounting) module you can export your accounts and journal entries in QuickBooks Desktop’s file format (IIF). Your accountant adds the customer and vendor names before importing it. It is a file you move by hand, not a live link.',
 				'Accounting is also a full set of books of its own. If you would rather keep everything in one place, you may not need QuickBooks at all. Ask your accountant first.'
 			]
 		}
 	],
 	limits: [
-		'Every invoice line goes to one sales item, and every bill line to one expense account. Your accountant will see each line and its amount, but not sorted by type of work.',
+		'Every invoice line goes to one sales item, and every bill line to one expense account. Your accountant will see each line that stands by itself and its amount, but not sorted by type of work.',
 		'Sales tax goes across as a plain line, not through QuickBooks’ own sales tax tool.',
+		'**Compare each day’s invoices in QuickBooks with FullVue.** The main lines that show on the invoice are sent, not the lines grouped under a heading. For counter sales, check that each one is there once, with its payment.',
 		'An item that fails is not tried again by itself. Someone needs to look at the error list.',
 		'It is set up with our help, so it may not be connected in a free trial. [Ask us](/contact) if you want to see it first.',
 		'QuickBooks and QuickBooks Online are trademarks of Intuit Inc. FullVue is not affiliated with or endorsed by Intuit.'
@@ -101,7 +102,7 @@ export default {
 		},
 		{
 			q: 'Can I bring my QuickBooks lists into FullVue?',
-			a: 'You can load customers, vendors, and parts from spreadsheets, and QuickBooks can export those. With Accounting you can also load your chart of accounts and your open invoices and bills.'
+			a: 'You can load customers and vendors from spreadsheets, and QuickBooks can export those. With Accounting you can also load your chart of accounts and your open invoices and bills.'
 		}
 	]
 } satisfies PageContent;

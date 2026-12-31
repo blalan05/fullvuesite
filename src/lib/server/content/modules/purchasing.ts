@@ -18,7 +18,7 @@ export default {
 				'**Order.** Open requests sit beside the purchase order you are writing. One click adds each one. Email the vendor a PDF.',
 				'**Receive.** Take full or partial deliveries into the warehouse or onto a truck, with lot or serial numbers where you track them.',
 				'**Bill.** Enter the vendor’s bill against the order. Icons on each line show what is received and what is billed.',
-				'**Pay.** Put the bills on a pay list, pay them your usual way, and record it.'
+				'**Pay.** Pay the bills your usual way, then record the date you paid each one on a pay list.'
 			]
 		},
 		{
@@ -26,7 +26,7 @@ export default {
 			bullets: [
 				'**Job Purchase Gaps:** parts people have requested for open jobs that are not ordered yet, or not all here.',
 				'**PO Lead Time and On-Time:** how long each vendor takes, how often they hit the date, and what is late today.',
-				'**Purchase orders awaiting receipt,** on your home page.'
+				'**Purchase orders you have sent,** on your home page.'
 			],
 		},
 		{
@@ -37,6 +37,7 @@ export default {
 		}
 	],
 	limits: [
+		'**Choose a Ship Via on every order.** FullVue needs it to print or email the purchase order.',
 		'There is no approval step. Permissions decide who can request and who can order.',
 		'It does not reorder by itself or send low-stock alerts.',
 		'It records payments but does not send money. You still write the check or make the transfer.',

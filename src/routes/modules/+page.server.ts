@@ -5,7 +5,7 @@ import type { Faq } from '#lib/structured-data.ts';
 const starts: { title: string; why: string; keys: ModuleKey[] }[] = [
 	{
 		title: 'Crews that go to the customer',
-		why: 'Quote it, schedule it, do the work with or without a signal, and bill it.',
+		why: 'Quote it, schedule it, do the work, and bill it.',
 		keys: FIELD_SERVICE_BUNDLE.keys
 	},
 	{

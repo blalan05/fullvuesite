@@ -14,13 +14,13 @@ export default {
 		{
 			heading: 'One board per opening',
 			body: [
-				'Drag people between Applied, Screening, Interview, and Offer. Drop in a PDF or Word (.docx) resume and FullVue fills in the contact details it finds. It cannot read a scan. Note where they came from, so you learn which sources lead to hires.'
+				'Drag people between Applied, Screening, Interview, and Offer. Drop in a PDF or Word (.docx) resume and FullVue fills in the name and email it finds. It cannot read a scan. Note where they came from, so you learn which sources lead to hires.'
 			]
 		},
 		{
 			heading: 'Interviews that compare like with like',
 			body: [
-				'Each interviewer rates every requirement from one to four, adds notes, and says yes or no. Someone who is only an interviewer sees just their own scores, so the loudest opinion does not win. The hiring manager sees them all.'
+				'Give each interviewer permission to see Hiring, then send them the link to the candidate’s page. They rate every requirement from one to four, add notes, and say yes or no. Someone who is only an interviewer sees just their own scores, so the loudest opinion does not win. The hiring manager sees them all.'
 			]
 		},
 		{
@@ -53,7 +53,7 @@ export default {
 	faq: [
 		{
 			q: 'Can people apply on my website?',
-			a: 'Not yet. You add each applicant, usually from their resume, which fills in most of the form.'
+			a: 'Not yet. You add each applicant, usually from their resume, which fills in the name and email.'
 		},
 		{
 			q: 'Do applicants count toward my price?',
