@@ -19,7 +19,7 @@ export default {
 		{
 			heading: 'Bill a project in stages',
 			body: [
-				'Set a payment schedule on the [quote](/modules/sales): a deposit, a percentage at rough-in, the balance at trim-out. Each invoice shows what came before.'
+				'Set a payment schedule on the [quote](/modules/sales): a deposit, a percentage at rough-in, the balance at trim-out. The last invoice takes off what you billed before.'
 			]
 		},
 		{

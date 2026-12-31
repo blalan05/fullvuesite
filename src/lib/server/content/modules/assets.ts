@@ -8,7 +8,7 @@ export default {
 	metaDescription:
 		'Track trucks, tools, machines and devices in one list. Run vehicle inspections, set service by date or mileage, and charge machine hours to jobs.',
 	h1: 'Track the trucks, tools, and machines your company owns',
-	lead: 'One list of everything you own: who has it, what it cost, when its papers run out, and when it is due for service. Put machine hours on a job, and the job’s cost picks them up.',
+	lead: 'One list of everything you own: who has it, what it cost, and when it is due for service. Put machine hours on a job, and the job’s cost picks them up.',
 	heroShot: { slug: 'assets', alt: 'The FullVue asset list with trucks, machines, and tools' },
 	sections: [
 		{
@@ -18,11 +18,10 @@ export default {
 			]
 		},
 		{
-			heading: 'Service and paperwork',
+			heading: 'Service on time',
 			bullets: [
 				'Set service by days, by miles, or by whichever comes first.',
-				'When service is due, FullVue opens a maintenance job from your template. Finishing the job sets the next date.',
-				'Attach registration, insurance, and inspection papers with an expiry date. A banner lists what runs out in the next 30 days.'
+				'When service is due, FullVue opens a maintenance job from your template. Finishing the job sets the next date.'
 			]
 		},
 		{
@@ -40,8 +39,8 @@ export default {
 		}
 	],
 	limits: [
-		'Expiring papers and overdue service show on the screen. FullVue does not email or text you about them.',
-		'The service check runs when someone opens the asset list, and needs a maintenance job template first.',
+		'Overdue service shows on the screen. FullVue does not email or text you about it. Keep registration and insurance papers in your own files.',
+		'The service check runs when someone opens the asset list. It needs the date of the last service and a maintenance job template.',
 		'Drivers open the inspection form from Field Records, so inspections need the [Field](/modules/field) module too.',
 		'There is no GPS, and no barcode labels for tools.',
 		'Every vehicle uses the same inspection checklist, and a failed line does not open a repair job by itself.',
@@ -61,8 +60,8 @@ export default {
 			a: 'Yes, with the date it went out, the date you expect it back, and the history.'
 		},
 		{
-			q: 'Will it tell me when a truck’s insurance is due?',
-			a: 'It shows a warning on the asset screens from 30 days before the papers run out. It does not email or text.'
+			q: 'Will it tell me when a truck is due for service?',
+			a: 'Yes, on the asset screens, by date or by mileage. It does not email or text.'
 		},
 		{
 			q: 'Does it track vehicles by GPS?',

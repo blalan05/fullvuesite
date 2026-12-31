@@ -34,7 +34,7 @@ export default {
 		{
 			heading: 'A record you control',
 			body: [
-				'Administrators can search every message, bring back a deleted one, and export the history.'
+				'Administrators can search messages by word, chat, and date, and bring back a deleted one.'
 			]
 		}
 	],

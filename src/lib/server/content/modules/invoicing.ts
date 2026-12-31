@@ -15,19 +15,19 @@ export default {
 			heading: 'Build it from the job',
 			shot: { slug: 'invoice', alt: 'A FullVue invoice with labor and materials lines and a part payment' },
 			body: [
-				'Pick the labor, materials, mileage, extras, and packages to bill, or let a template write the lines for you. Hide a line from the customer, or mark it tax exempt. The same package cannot be billed twice.'
+				'Pick the labor, materials, mileage, extras, and packages to bill, or let a template write the lines for you. You can hide a line from the customer. Check that nothing you pick is already on an earlier invoice.'
 			]
 		},
 		{
 			heading: 'Bill in stages',
 			body: [
-				'With the [Sales](/modules/sales) module, bill a deposit, a percentage, or the balance from the payment schedule on the quote. The last invoice takes off the earlier payments on that schedule. If you billed a different amount, change that line before you send it.'
+				'With the [Sales](/modules/sales) module, bill a deposit, a percentage, or the balance from the payment schedule on the quote. The last invoice takes off the earlier payments on that schedule. Before you send it, check that each earlier payment comes off only once.'
 			]
 		},
 		{
-			heading: 'Send it and see that it arrived',
+			heading: 'Send it and see when it went out',
 			body: [
-				'Email the PDF with a link the customer can [pay by card](/features/card-payments). The invoice shows when it was sent and when it was opened.'
+				'Email the PDF with a link the customer can [pay by card](/features/card-payments). The invoice shows when each email was sent and who it went to.'
 			]
 		},
 		{
@@ -62,7 +62,7 @@ export default {
 		},
 		{
 			q: 'Will I know if they opened it?',
-			a: 'Each emailed invoice keeps its sent time and opened time. Some mail programs block that.'
+			a: 'No. Each emailed invoice keeps the time it was sent and the address it went to, but not when the customer opened it.'
 		},
 		{
 			q: 'Will it remind late payers for me?',

@@ -37,7 +37,7 @@ export default {
 		{
 			heading: 'Sheet goods and hardware',
 			body: [
-				'Count sheet goods by the sheet, and put the sheets a kitchen used on its job. Save a kit for a standard box with its hinges and slides, and add it to a quote in one step. Order what is missing against the job. More on [inventory](/features/inventory).'
+				'Count sheet goods by the sheet, and put the sheets a kitchen used on its job. Save a kit for a standard box with its hinges and slides, and add it in one step when you start a quote. Order what is missing against the job. More on [inventory](/features/inventory).'
 			]
 		},
 		{
@@ -49,7 +49,7 @@ export default {
 	],
 	limits: [
 		'It does not design cabinets, make cut lists, or run a CNC. Keep your design program.',
-		'Nothing imports from design programs. Your parts list and prices can come from a spreadsheet, but you enter each kitchen’s materials yourself, or add them from a kit.',
+		'Nothing imports from design programs. You enter each kitchen’s materials yourself, or add them from a kit.',
 		'It does not track offcuts.',
 		'Kits are one level deep.'
 	],

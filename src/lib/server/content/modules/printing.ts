@@ -28,7 +28,7 @@ export default {
 				'Every printer has a card with its state, current print, percent done, time left, temperatures, and the spools that are loaded. Printers you run by hand show time since start against the estimate.'
 			],
 			bullets: [
-				'Reorder, assign, start, pause, resume, cancel, or reprint.',
+				'Reorder, assign, start, pause, resume, or cancel, and reprint one that failed.',
 				'Starting a print asks someone to confirm the bed is clear, and records who did.',
 				'Finishing a print records good parts, scrap, minutes, and grams. A failed print asks for the reason.'
 			]
@@ -71,7 +71,7 @@ export default {
 	],
 	limits: [
 		'It does not slice. Slice in the software you use now and upload the result.',
-		'Bambu Lab printers must be in LAN Only mode with Developer Mode on. Bambu’s cloud and phone app do not work on the printer while it is.',
+		'Bambu Lab printers must be in LAN Only mode with Developer Mode on. Bambu’s cloud and phone app do not work on the printer while it is. Prints started from FullVue feed from the spool holder on the back, not the AMS.',
 		'The connections were built from each maker’s published documents. Check 3D Printing in the module list when you start a trial, and try it with your own printers.',
 		'One filament per print file. No multi-color prints and no resin or powder printers.',
 		'It does not text or email you when a print fails. You see it on the screen.'

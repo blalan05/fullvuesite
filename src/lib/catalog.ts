@@ -172,9 +172,9 @@ export const MODULE_GROUPS: ModuleGroup[] = [
 				'Attendance',
 				200,
 				0.05,
-				'Time clock, staff schedules, time off, and pay-period reports.'
+				'Time clock, time off, and pay-period reports.'
 			),
-			sold('hr', 'Human Resources', 200, 0.1, 'Positions, benefits, employee records, and HR reports.'),
+			sold('hr', 'Human Resources', 200, 0.1, 'Pay, benefits, employee records, and HR reports.'),
 			{
 				...sold(
 					'hiring',
@@ -199,7 +199,7 @@ export const MODULE_GROUPS: ModuleGroup[] = [
 				'One list of the equipment, vehicles, devices, and software you own.'
 			),
 			{
-				...sold('rentals', 'Rentals', 150, 0.04, 'Equipment reservations, checkout, and returns. Needs Assets.'),
+				...sold('rentals', 'Rentals', 150, 0.04, 'Equipment reservations, checkout, and billing. Needs Assets.'),
 				needs: 'assets'
 			},
 			sold('sds', 'SDS', 50, 0.1, 'A searchable library of safety data sheets.')

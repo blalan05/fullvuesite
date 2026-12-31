@@ -29,7 +29,7 @@ export default {
 					['Stock on trucks', 'Yes', 'By store'],
 					['Register', '[Yes](/modules/counter), but it does not charge cards', 'Yes'],
 					['Quote against actual on a job', '[Yes](/features/job-costing)', 'We did not find it'],
-					['Staff shifts, swaps, and time off', '[Yes](/modules/attendance)', 'A time clock. We did not find shifts or time off'],
+					['Time clock and time off', '[Yes](/modules/attendance)', 'A time clock. We did not find time off'],
 					['A full set of books inside', '[Yes](/modules/accounting)', 'No. Works with QuickBooks and Xero'],
 					['QuickBooks Online', '[One way](/integrations/quickbooks): invoices, bills, payments', 'Yes, including products and purchase orders']
 				],
@@ -47,7 +47,7 @@ export default {
 					['Price', yearlyPlan(set, 10), '$164.99'],
 					['Texting', 'We quote it', '200 texts a month included']
 				],
-				note: `Our price leaves out quotes, staff shifts, and the ledger. With those three modules it is ${yearlyPlan(withExtras, 10)}. Regular prices before tax, read on December 24, 2026. RepairShopr also has a Starter plan at $74.99 for one user and 75 tickets a month, and a Big Chain plan at $174.99 for two or more locations.`
+				note: `Our price leaves out quotes, the time clock, and the ledger. With those three modules it is ${yearlyPlan(withExtras, 10)}. Regular prices before tax, read on December 24, 2026. RepairShopr also has a Starter plan at $74.99 for one user and 75 tickets a month, and a Big Chain plan at $174.99 for two or more locations.`
 			}
 		},
 		{
@@ -63,14 +63,14 @@ export default {
 			bullets: [
 				'You also do installs, network jobs, or custom builds, and want to know what each one made.',
 				'You want a signature on a quote. RepairShopr customers can approve an estimate online, but we did not find a signature there.',
-				'You want scheduling, time off, and accounting in the same place.',
+				'You want job scheduling, time off, and accounting in the same place.',
 				'You want to deal with the people who write the software.'
 			]
 		},
 		{
 			heading: 'Moving over',
 			body: [
-				'RepairShopr has a separate export for customers, tickets, assets, invoices, and inventory. Customers and parts load into FullVue from a CSV file, and you match the columns. Old tickets and invoices do not come over, so keep those files.'
+				'RepairShopr has a separate export for customers, tickets, assets, invoices, and inventory. Customers load into FullVue from a CSV file, and you match the columns. Parts are added in FullVue. Old tickets and invoices do not come over, so keep those files.'
 			]
 		}
 	],
@@ -89,7 +89,7 @@ export default {
 	faq: [
 		{
 			q: 'Is FullVue cheaper than RepairShopr?',
-			a: 'No. For a repair shop of up to 10 people, RepairShopr costs about a third less than our set above, and about half as much once you add quotes, shifts, and the ledger. FullVue covers more kinds of work.'
+			a: 'No. For a repair shop of up to 10 people, RepairShopr costs about a third less than our set above, and about half as much once you add quotes, the time clock, and the ledger. FullVue covers more kinds of work.'
 		},
 		{
 			q: 'Does FullVue manage computers remotely?',
@@ -97,7 +97,7 @@ export default {
 		},
 		{
 			q: 'Can I bring my RepairShopr data?',
-			a: 'Customers and parts, from a CSV file. Old tickets and invoices stay in the files you export.'
+			a: 'Customers, from a CSV file. Old tickets and invoices stay in the files you export.'
 		}
 	]
 } satisfies PageContent;

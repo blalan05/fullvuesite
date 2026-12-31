@@ -6,9 +6,9 @@ export default {
 	crumb: 'Rentals',
 	metaTitle: 'Equipment Rental Software for Small Shops | FullVue',
 	metaDescription:
-		'Take reservations without booking a unit twice, check gear out and in, and bill time and damage. Send a link and the customer signs from their phone.',
+		'Take reservations for your trailers, lifts and machines, check gear out, and bill the time. Copy a link, send it, and the customer types their name to sign.',
 	h1: 'Equipment rental software for shops that also do the work',
-	lead: 'Book your trailers, lifts, or machines out to customers without promising the same one twice. Check it out, take it back, and bill the time and any damage. Your own jobs and your rentals share one list of equipment.',
+	lead: 'Book your trailers, lifts, or machines out to customers without promising the same one twice. Check it out, see who has it and when it is due, and bill the time. Your own jobs and your rentals share one list of equipment.',
 	heroShot: { slug: 'rentals', alt: 'The FullVue rentals list with status, customer, and dates' },
 	sections: [
 		{
@@ -20,25 +20,27 @@ export default {
 		{
 			heading: 'The customer confirms on their phone',
 			body: [
-				'Send a private link. The customer sees the equipment, the dates, and an estimate, and signs. No login needed.'
+				'Copy a private link and send it from your own email or phone. The customer sees the equipment, the dates, and an estimate, and types their name to sign. No login needed.'
 			]
 		},
 		{
 			heading: 'Out, back, and billed',
 			steps: [
 				'Check it out. Add the rentals widget to your home page to see what is due for pickup and due back today.',
-				'Take it back. Mark each unit as good, damaged, or lost, with a cost and notes.',
-				'Make the invoice from the same window. Time is billed from actual checkout to actual return, and damage is its own line.'
+				'When a unit comes back, press Invoice. Time is billed from checkout to that moment, and you can add any damage as its own line.',
+				'Then open Edit rental and set its status to Returned.'
 			]
 		},
 		{
 			heading: 'What about cranes and lifting equipment?',
 			body: [
-				'Crane and rigging companies can use Rentals to keep a crane, a lift, or rigging gear from being booked twice, and [Assets](/modules/assets) to keep inspection papers and service dates with each machine. The walk-around inspection form also needs [Field](/modules/field). FullVue does not make lift plans, track operator tickets, or dispatch cranes.'
+				'Crane and rigging companies can use Rentals to keep a crane, a lift, or rigging gear from being booked twice, and [Assets](/modules/assets) to keep service dates with each machine. The walk-around inspection form also needs [Field](/modules/field). FullVue does not make lift plans, track operator tickets, or dispatch cranes.'
 			]
 		}
 	],
 	limits: [
+		'**A late unit is not held back.** Check what is overdue before you promise it to the next customer.',
+		'**Use day, week, and month rates.** A flat fee is charged for each day the unit is out.',
 		'Customers cannot book from your website. You start the booking and send the link.',
 		'It does not add sales tax to rental invoices yet. If you charge tax on rentals, add it by hand.',
 		'There is no screen for deposits or late fees.',
@@ -62,7 +64,7 @@ export default {
 		},
 		{
 			q: 'Does it bill for damage?',
-			a: 'Yes. Enter the cost at return and it goes on the invoice.'
+			a: 'You add it. FullVue bills the time, and you add the damage to the invoice as its own line.'
 		},
 		{
 			q: 'Do I need the Assets module as well?',

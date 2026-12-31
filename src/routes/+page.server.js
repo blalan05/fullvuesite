@@ -21,11 +21,11 @@ const faq = [
 	},
 	{
 		q: 'How do I get my customers and parts in?',
-		a: 'From spreadsheets. You match the columns on screen, and FullVue loads customers, vendors, parts, and employees. Cleaning up the spreadsheet first takes the longest.'
+		a: 'From spreadsheets. You match the columns on screen, and FullVue loads customers, vendors, and employees. Cleaning up the spreadsheet first takes the longest.'
 	},
 	{
 		q: 'What happens to my data if I leave?',
-		a: 'You take it with you. An admin can download your main records as spreadsheets, with your uploaded files, at any time. After you leave, ask within 30 days and we will send you a copy.'
+		a: 'You take it with you. Your lists of customers, jobs, quotes, invoices, and parts download as spreadsheets at any time, and so do many reports. After you leave, ask within 30 days and we will send you a copy.'
 	}
 ];
 

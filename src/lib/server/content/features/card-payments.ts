@@ -37,6 +37,8 @@ export default {
 	limits: [
 		'You need an approved FoundTech Payments account first. You apply from inside FullVue.',
 		'Stripe, Square, and PayPal are not supported, and customers cannot pay by bank transfer online.',
+		'**If a charge or a refund ends in an error, look in your FoundTech Payments account before you try again.** It may have gone through.',
+		'If you have applied a credit or a deposit, tell the customer the balance when you send the link.',
 		'A payment link works for 30 days. After that, send a new one.',
 		'The payment link takes the full balance. Only your staff can charge part of it.',
 		'It does not work with a card reader. At the [Counter](/modules/counter), you run the card on your own terminal.',

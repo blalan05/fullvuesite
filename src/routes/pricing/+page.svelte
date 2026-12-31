@@ -309,7 +309,7 @@
 			<li>A login for everyone, with control over who sees prices and costs.</li>
 			<li>Updates, with nothing to install.</li>
 			<li>Answers by email from the people who build it.</li>
-			<li>A button that lets an admin download your main records and uploaded files.</li>
+			<li>Spreadsheet downloads of your customers, jobs, quotes, invoices, parts, and many reports.</li>
 		</ul>
 		<p>
 			Weighing us against something else? See <a href="/compare">the comparisons</a>, or
