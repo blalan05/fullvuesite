@@ -110,6 +110,7 @@ export default {
 	related: [
 		{ href: '/pricing', label: 'Price calculator', why: 'Your modules and your team size.' },
 		{ href: '/features/job-costing', label: 'Job costing', why: 'How a job’s real cost adds up.' },
+		{ href: '/tools/machine-shop-rate-calculator', label: 'Machine shop rate calculator', why: 'What an hour on each machine costs, and what to charge.' },
 		{ href: '/integrations/quickbooks', label: 'QuickBooks Online', why: 'Keep your books where they are.' },
 		{ href: '/industries', label: 'Industries', why: 'What your trade would use, and what it would not.' },
 		{ href: '/compare', label: 'Comparisons', why: 'FullVue beside the names you know.' }

@@ -62,6 +62,7 @@ export default {
 	],
 	related: [
 		{ href: '/industries/machine-shop', label: 'Machine and fab shops', why: 'If you build to other people’s drawings.' },
+		{ href: '/tools/machine-shop-rate-calculator', label: 'Machine shop rate calculator', why: 'What an hour on each machine costs, and what to charge.' },
 		{ href: '/modules/3d-printing', label: '3D Printing', why: 'If some of your parts come off a printer.' },
 		{ href: '/modules/hiring', label: 'Hiring', why: 'When you need more hands on the floor.' },
 		{ href: '/erp', label: 'What an ERP costs', why: 'A plain answer, with prices.' }

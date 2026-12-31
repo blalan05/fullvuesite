@@ -14,6 +14,8 @@ export interface SiteEvents {
 	cta_click: { cta: string; location: string };
 	/** The price calculator changed. */
 	pricing_change: { change: 'module' | 'employees' | 'bundle' | 'billing'; value: string };
+	/** Someone typed in one of the free calculators. Never what they typed. */
+	tool_use: { tool: string };
 	/** The trial form was touched for the first time on this visit. */
 	trial_form_start: { from: string };
 	/** A module was switched on or off in the trial form. */

@@ -51,6 +51,7 @@ export default {
 		{ href: '/modules/rentals', label: 'Rentals', why: 'Rent out what you own without booking it twice.' },
 		{ href: '/modules/field', label: 'Field', why: 'The crews who drive the trucks.' },
 		{ href: '/features/job-costing', label: 'Job costing', why: 'Where machine hours show up.' },
+		{ href: '/tools/machine-shop-rate-calculator', label: 'Machine shop rate calculator', why: 'What an hour on each machine costs, and what to charge.' },
 		{ href: '/industries/tree-cutting', label: 'Tree service', why: 'Big machines, small crews, thin margins.' },
 		{ href: '/industries/landscaping', label: 'Landscaping', why: 'Machine hours that decide the profit.' },
 		{ href: '/industries/video-production', label: 'Video production', why: 'Cameras and lenses, out and back.' }

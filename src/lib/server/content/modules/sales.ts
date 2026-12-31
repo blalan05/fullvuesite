@@ -56,6 +56,7 @@ export default {
 	related: [
 		{ href: '/modules/invoicing', label: 'Invoicing', why: 'Bill the deposit, the progress, and the balance.' },
 		{ href: '/modules/fittings', label: 'Fittings', why: 'Turn a pipe sketch into quote lines.' },
+		{ href: '/tools/job-price-calculator', label: 'Job price calculator', why: 'Labor, materials, overhead, and profit for one job.' },
 		{ href: '/modules/email', label: 'Email', why: 'Send quotes from your own mailbox.' },
 		{ href: '/industries/cabinetry', label: 'Cabinet shops', why: 'Quote by sheet goods, hardware, and hours.' },
 		{ href: '/industries/window-door-installation', label: 'Window and door installers', why: 'Quote each opening.' },

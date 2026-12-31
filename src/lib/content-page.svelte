@@ -1,4 +1,5 @@
 <script lang="ts">
+	import type { Snippet } from 'svelte';
 	import Breadcrumb from '#lib/breadcrumb.svelte';
 	import { moduleByKey, modulePath, type ModuleKey } from '#lib/catalog.ts';
 	import type { PageContent } from '#lib/content.ts';
@@ -17,9 +18,11 @@
 		location: string;
 		/** Set on a module's own page: shows its price under the opening. */
 		moduleKey?: ModuleKey;
+		/** Something to use, right under the opening. It takes the place of the first trial button. */
+		tool?: Snippet;
 	}
 
-	let { content, location, moduleKey }: Props = $props();
+	let { content, location, moduleKey, tool }: Props = $props();
 
 	const mod = $derived(moduleKey ? moduleByKey(moduleKey) : undefined);
 
@@ -54,7 +57,7 @@
 			<h1>{content.h1}</h1>
 			<p class="lead"><RichText text={content.lead} /></p>
 			{#if priceLine}<p class="price"><RichText text={priceLine} /></p>{/if}
-			<TrialCta {location} modules={picks} />
+			{#if !tool}<TrialCta {location} modules={picks} />{/if}
 		</div>
 		{#if content.heroShot}
 			<ShotFigure
@@ -64,6 +67,8 @@
 			/>
 		{/if}
 	</header>
+
+	{@render tool?.()}
 
 	{#each content.sections as section (section.heading)}
 		<section class={['block', section.shot && 'has-shot']}>
@@ -163,11 +168,19 @@
 	</section>
 
 	<section class="closing fv-card">
-		<h2>Try it with sample data in it</h2>
-		<p>
-			Your trial comes with a made-up company already in it, so you can look around before you add your
-			own work. Would you rather talk it through first? <a href="/contact">Ask us</a>.
-		</p>
+		{#if tool}
+			<h2>Know this for every job</h2>
+			<p>
+				FullVue is software for shops and trades. It keeps the hours, parts, and costs of each job next to
+				what you quoted. The trial has a made-up company in it, so you can look around right away.
+			</p>
+		{:else}
+			<h2>Try it with sample data in it</h2>
+			<p>
+				Your trial comes with a made-up company already in it, so you can look around before you add your
+				own work. Would you rather talk it through first? <a href="/contact">Ask us</a>.
+			</p>
+		{/if}
 		<TrialCta location={`${location}-end`} modules={picks} short />
 	</section>
 </article>

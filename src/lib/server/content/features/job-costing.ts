@@ -77,6 +77,8 @@ export default {
 	related: [
 		{ href: '/modules/jobs', label: 'Core: jobs and customers', why: 'What is in the module everything else builds on.' },
 		{ href: '/modules/sales', label: 'Sales and quotes', why: 'Build the quote you will be measured against.' },
+		{ href: '/tools/job-price-calculator', label: 'Job price calculator', why: 'Labor, materials, overhead, and profit for one job.' },
+		{ href: '/tools/machine-shop-rate-calculator', label: 'Machine shop rate calculator', why: 'What an hour on each machine costs, and what to charge.' },
 		{ href: '/industries/machine-shop', label: 'Machine and fab shops', why: 'Quote by labor, material, and machine hours.' },
 		{ href: '/industries/remodeling', label: 'Remodeling and trade contractors', why: 'Crews, subs, and costs on one job.' }
 	],

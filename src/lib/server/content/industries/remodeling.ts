@@ -63,6 +63,7 @@ export default {
 	related: [
 		{ href: '/modules/jobs', label: 'Core: jobs and customers', why: 'What is in the base module.' },
 		{ href: '/modules/sales', label: 'Sales', why: 'Build and sign quotes.' },
+		{ href: '/tools/job-price-calculator', label: 'Job price calculator', why: 'Labor, materials, overhead, and profit for one job.' },
 		{ href: '/industries/cabinetry', label: 'Cabinet shops', why: 'If you build the boxes too.' },
 		{ href: '/industries/electrical', label: 'Electrical contractors', why: 'Projects billed in stages.' },
 		{ href: '/industries/window-door-installation', label: 'Window and door installers', why: 'Jobs that wait on an order.' }

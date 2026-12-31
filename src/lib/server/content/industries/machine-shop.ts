@@ -70,6 +70,7 @@ export default {
 	],
 	related: [
 		{ href: '/features/job-costing', label: 'Job costing', why: 'What counts, and where each number comes from.' },
+		{ href: '/tools/machine-shop-rate-calculator', label: 'Machine shop rate calculator', why: 'What an hour on each machine costs, and what to charge.' },
 		{ href: '/modules/forecasting', label: 'Forecasting', why: 'See which jobs will be late.' },
 		{ href: '/modules/sds', label: 'SDS', why: 'Coolants, solvents, and gases.' },
 		{ href: '/modules/3d-printing', label: '3D Printing', why: 'If you print fixtures or parts as well.' },

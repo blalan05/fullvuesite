@@ -15,7 +15,7 @@ async function load(folder: string): Promise<PageContent[]> {
 }
 
 const [modules, industries, ...others] = await Promise.all(
-	['modules', 'industries', 'features', 'compare', 'pages'].map(load)
+	['modules', 'industries', 'features', 'compare', 'pages', 'tools'].map(load)
 );
 const all = [modules!, industries!, ...others].flat();
 

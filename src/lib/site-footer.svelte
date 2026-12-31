@@ -13,6 +13,8 @@
 		{ label: 'Online requests', href: '/features/online-booking' },
 		{ label: 'QuickBooks Online', href: '/integrations/quickbooks' },
 		{ label: 'What is ERP?', href: '/erp' },
+		{ label: 'Job price calculator', href: '/tools/job-price-calculator' },
+		{ label: 'Machine rate calculator', href: '/tools/machine-shop-rate-calculator' },
 		{ label: 'Log in', href: LOGIN_URL }
 	];
 
