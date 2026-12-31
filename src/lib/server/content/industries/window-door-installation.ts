@@ -13,7 +13,7 @@ export default {
 		{
 			heading: 'Quote opening by opening',
 			body: [
-				'Give each opening its own line, with the unit, the trim, and the hours. Choose which lines and prices the customer sees. They sign from a link, and you bill the deposit.'
+				'Give each opening its own line, with the unit, the trim, and the hours. Choose which lines and prices print on the quote. The customer signs from a link, and you bill the deposit.'
 			]
 		},
 		{

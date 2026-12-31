@@ -7,7 +7,7 @@ export default {
 	metaDescription:
 		'Quote removals, schedule crews, charge bucket truck and chipper hours to the job, and keep inspections and service dates current. Logs work with no signal.',
 	h1: 'Tree service software that counts the chipper',
-	lead: 'A bucket truck, a chipper, and a grinder can cost more per hour than the crew. FullVue puts machine hours on the job next to labor, and keeps the paperwork on each truck current.',
+	lead: 'A bucket truck, a chipper, and a grinder can cost more per hour than the crew. FullVue puts machine hours on the job next to labor, and shows when each truck’s papers run out.',
 	heroShot: { slug: 'assets', alt: 'The FullVue equipment list with trucks and machines' },
 	sections: [
 		{

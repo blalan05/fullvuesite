@@ -34,7 +34,7 @@ export default {
 		{
 			heading: 'Your data stays yours',
 			body: [
-				'An admin can download your main records at any time: customers, jobs, invoices, stock, and time in spreadsheets, plus the files you uploaded. While you are a customer, you do not have to ask us. If you leave, ask within 30 days and we will send you a copy. Hiring records, pay history, and stock serial numbers are not in the download yet.',
+				'An admin can download your main records at any time: customers, jobs, invoices, stock, and time in spreadsheets, plus the files you uploaded. While you are a customer, you do not have to ask us. If you leave, ask within 30 days and we will send you a copy. Hiring records, pay rates, employee reviews and write-ups, stock serial and lot numbers, and safety data sheet files are not in the download yet.',
 				'That is also our answer to a fair question about any small company: what if you are gone one day? Keep a copy. It takes one button.'
 			]
 		}

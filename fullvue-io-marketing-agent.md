@@ -1,6 +1,6 @@
 # Writing for fullvue.io
 
-Read this before you change words on the site. It says who the site is for, what is true about FullVue, and where each fact lives. Last checked against FullVue v1.24.4 on December 30, 2026.
+Read this before you change words on the site. It says who the site is for, what is true about FullVue, and where each fact lives. Last checked on December 31, 2026, against the FullVue release that follows v1.24.4.
 
 ## Where the facts live
 
@@ -52,9 +52,9 @@ It is not for companies whose work is mostly repeat visits on a route. FullVue h
 
 **Stock and booking**
 - Parts, locations, serial numbers and lots are in Core. Counting stock, moving it and receiving it take Purchasing.
-- Customers who ask for a visit pick a day. The office sets the time.
-- Customers, vendors and employees load from a file. `/features/moving-your-data` says what each file needs, and its starter files are in `static/start/`. Their headings must be the ones FullVue's import looks for.
-- Rentals needs Assets, and Hiring needs Human Resources. `needs` in `catalog.ts` adds them to the price and the trial.
+- Customers who ask for a visit pick a day, and a two-hour window if company hours are set in Attendance. The office confirms the time.
+- Customers, vendors, parts and employees load from a file. `/features/moving-your-data` says what each file needs, and its starter files are in `static/start/`. Their headings must be the ones FullVue's import looks for.
+- Rentals needs Assets, and Hiring is sold together with Human Resources. `needs` in `catalog.ts` adds them to the price and the trial.
 
 **The trial**
 - 14 days, no card, and it never becomes a paid plan by itself. After that it is read-only, and it is kept for 30 days.
@@ -63,10 +63,11 @@ It is not for companies whose work is mostly repeat visits on a route. FullVue h
 
 **Leaving**
 - The lists of customers, jobs, quotes, invoices and parts each have a download button, and so do many reports.
-- After a paid plan ends, people ask us for their data within 30 days. The agreement says "upon request", so do not promise a button.
+- While they subscribe, an administrator can download the main records and the uploaded files as one ZIP: Settings, Take your data, Download all data.
+- After a paid plan ends, people ask us for their data within 30 days. The agreement says "upon request", so do not promise a button for that.
 
 **QuickBooks Online**
-- One way: invoices, returns taken at the counter, vendor bills, customer payments and bills paid from a Purchasing pay list go by themselves. Nothing comes back. Jobs, purchase orders and stock are not sent. In the Accounting module, credit memos and customer deposits never go, and bills paid there go only when someone presses the send button.
+- One way: invoices, returns taken at the counter, vendor bills, customer payments and bill payments go by themselves. Nothing comes back. Jobs, purchase orders and stock are not sent. In the Accounting module, credit memos, vendor credits and customer deposits never go. The QuickBooks page lists them, so someone can enter them there.
 - It works with QuickBooks Online. For QuickBooks Desktop there is a file to import.
 
 **AI**

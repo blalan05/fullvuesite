@@ -26,7 +26,7 @@ export default {
 			bullets: [
 				'**Job Purchase Gaps:** parts people have requested for open jobs that are not ordered yet, or not all here.',
 				'**PO Lead Time and On-Time:** how long each vendor takes, how often they hit the date, and what is late today.',
-				'**Purchase orders awaiting receipt,** on your home page.'
+				'**Purchase orders you have sent,** on your home page until you archive them.'
 			],
 		},
 		{

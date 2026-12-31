@@ -20,7 +20,7 @@ export default {
 		{
 			heading: 'Interviews that compare like with like',
 			body: [
-				'Each interviewer rates every requirement from one to four, adds notes, and says yes or no. Someone who is only an interviewer sees just their own scores, so the loudest opinion does not win. The hiring manager sees them all.'
+				'Give each interviewer permission to see Hiring. They rate every requirement from one to four, add notes, and say yes or no. Someone who is only an interviewer sees just their own scores, so the loudest opinion does not win. The hiring manager sees them all.'
 			]
 		},
 		{
@@ -41,8 +41,8 @@ export default {
 		'It does not post to Indeed or any other job board.',
 		'The W-4 and I-9 answers are collected and signed, but you still complete the official forms. FullVue does not show the full Social Security number afterwards, so your payroll person has to ask for it.',
 		'It does not send calendar invites, run background checks, or email rejections.',
-		'It needs the [HR](/modules/hr) module, which holds your list of positions. The onboarding checklist needs [To-Dos](/modules/to-dos), which is free.',
-		'In a trial, the hiring board starts empty. Pick HR too, then add a position and a made-up candidate to try it.'
+		'It is sold together with the [HR](/modules/hr) module, which holds benefits and reviews. The onboarding checklist needs [To-Dos](/modules/to-dos), which is free.',
+		'In a trial, the hiring board starts empty. Add a position and a made-up candidate to try it.'
 	],
 	related: [
 		{ href: '/modules/hr', label: 'HR', why: 'The employee record a new hire lands in.' },

@@ -33,7 +33,7 @@ export default {
 	limits: [
 		'A to-do cannot be tied to a job, customer, or quote. For work on a job, use the job’s own tasks.',
 		'There are no attachments, no repeating to-dos, and no priority levels.',
-		'Delete a to-do when it is done. Marking it complete changes the label but does not stop the reminders.'
+		'When a to-do is done, choose Complete To-Do in its menu. It leaves the list and the reminders stop. Changing only its status does not stop them.'
 	],
 	video: { id: 'nyDg2QXozTw', title: 'To-Dos in FullVue' },
 	related: [

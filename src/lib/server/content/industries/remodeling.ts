@@ -71,7 +71,7 @@ export default {
 	faq: [
 		{
 			q: 'Can my subs see the job?',
-			a: 'You can invite a vendor to a small portal where they see the jobs you assign to them, with the due date and photos. Talk about changes the way you do now, because nobody is alerted when they answer there.'
+			a: 'You can invite a vendor to a small portal where they see the jobs you assign to them, with the due date and photos. They can approve the job or ask for changes there, and the office staff who handle it get a notice.'
 		},
 		{
 			q: 'Can the homeowner see progress?',

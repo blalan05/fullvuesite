@@ -19,7 +19,7 @@ export default {
 		{
 			heading: 'Sketch the run, get the parts',
 			body: [
-				'With [Fittings](/modules/fittings), draw a PEX, copper, drain, or gas run on a tablet and read off the cut lengths. It flags a missing vent or a pipe that looks too small, and puts the fittings and pipe on your quote for you to price. Fittings is not in the total below. We quote it when you ask.'
+				'With [Fittings](/modules/fittings), draw a PEX, drain, or gas run on a tablet and read off the cut lengths. It flags a missing vent or a pipe that looks too small, and puts the fittings and pipe on your quote for you to price. Fittings is not in the total below. We quote it when you ask.'
 			]
 		},
 		{

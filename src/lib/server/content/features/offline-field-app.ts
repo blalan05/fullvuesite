@@ -16,7 +16,7 @@ export default {
 				'**On the job:** time, tasks, materials, mileage, extras, equipment, notes, and photos.',
 				'**Closing out:** mark the visit complete, take close-out photos, and get the customer’s signature.',
 				'**Time clock:** clock in and out, with the time they tapped it, and ask for time off.',
-				'**Selling:** site surveys with photos, and quotes, if you have Sales.',
+				'**Selling:** add to a site survey that is already on the phone, or write a quote, if you have Sales.',
 				'**Vehicles:** an inspection that was opened while there was signal, if you have Assets and Field.'
 			]
 		},

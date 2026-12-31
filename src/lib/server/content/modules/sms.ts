@@ -26,7 +26,7 @@ export default {
 		{
 			heading: 'Permission, handled',
 			body: [
-				'Ask the customer first, using the words FullVue shows you. Then the first text asks them to confirm, and your latest message waits until they reply YES. STOP ends it, and nobody on your staff can override that. If they opted out, the message goes by email when you have their address.'
+				'Ask the customer first, using the words FullVue shows you. Then the first text asks them to confirm, and your messages wait until they reply YES. STOP ends it, and nobody on your staff can override that. If they opted out, the message goes by email when you have their address.'
 			]
 		},
 		{
@@ -41,7 +41,7 @@ export default {
 		'The text that asks for permission names FullVue, not your company.',
 		'The ready-made messages and the review requests are set up in the [Field](/modules/field) module.',
 		'It does not send bulk or marketing texts, pictures, or automatic appointment reminders.',
-		'A text from someone with no open job is not saved, unless you use the after-hours assistant, which also needs the AI module.'
+		'A text that fits no job waits in “Texts without a job,” where the office can put it on one. The after-hours assistant, which also needs the AI module, can answer it and start a service request.'
 	],
 	related: [
 		{ href: '/modules/field', label: 'Field', why: 'Where the one-tap messages live.' },

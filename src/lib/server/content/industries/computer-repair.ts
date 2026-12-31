@@ -13,9 +13,9 @@ export default {
 		{
 			heading: 'A repair, from drop-off to pickup',
 			steps: [
-				'Look up the customer and the machine. You see its serial number and what you have done to it before.',
+				'Look up the customer and the machine. You see its serial number and notes, and its past jobs, if you picked the machine and an address on each one.',
 				'Start a job for the repair from a template, such as “screen replacement” or “data recovery.”',
-				'If the part is not on the shelf, request it from the job. The job then shows the purchase order and whether it has arrived.',
+				'If the part is not on the shelf, request it from the job. Open the purchase order to see whether it has arrived.',
 				'Log the bench time and the parts.',
 				'Bill it from the job, and take payment when the customer picks it up.'
 			]
@@ -63,7 +63,7 @@ export default {
 	faq: [
 		{
 			q: 'Can I track a customer’s devices?',
-			a: 'Yes, with the Products module: model, serial number, when you sold or first saw it, and every job since.'
+			a: 'Yes, with the Products module: model, serial number, and when you sold or first saw it. Pick the unit and an address on each job, and its jobs show there too.'
 		},
 		{
 			q: 'Does it print a claim ticket or a label?',

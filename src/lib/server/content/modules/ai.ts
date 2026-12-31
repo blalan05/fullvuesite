@@ -6,21 +6,21 @@ export default {
 	crumb: 'Ask FullVue',
 	metaTitle: 'AI Assistant for Contractors and Shops | Ask FullVue',
 	metaDescription:
-		'Ask in plain words who owes you, what is low in stock or what you owe, and get an answer from your own records. It can read a vendor bill from a photo.',
+		'Ask in plain words how much you are owed, what you owe or what is on order, and get an answer from your own records. It can read a vendor bill from a photo.',
 	h1: 'Ask your business a question in plain words',
-	lead: 'Who owes me money? What is low? Which purchase orders are still open? Ask FullVue looks it up in your own records, shows where the answer came from, and never shows anyone more than their login allows.',
+	lead: 'How much are we owed? What do we owe? Which purchase orders are still open? Ask FullVue looks it up in your own records, shows where the answer came from, and never shows anyone more than their login allows.',
 	heroShot: { slug: 'assistant', alt: 'The Ask FullVue window open over the invoice list, with a question typed in' },
 	sections: [
 		{
 			heading: 'What you can ask about',
 			bullets: [
-				'Money: revenue and expenses, top customers, who owes you and how late, what you owe, and vendor spend.',
-				'Stock: what it is worth and what is low.',
+				'Money: revenue and expenses, top customers, how much you are owed and how late it is, what you owe, and vendor spend.',
+				'Stock: what it is worth, and which parts have fewer than five left.',
 				'Open purchase orders, support tickets, and service requests.',
 				'A photo: attach it and ask about it. You can keep any answer as a PDF.',
 				'Any table or report on your screen: press the button with the magic wand and ask about the rows you see.'
 			],
-			body: ['Try “Which invoices are more than 60 days late?” or “Who are my ten biggest customers this year?”']
+			body: ['Try “How much are we owed, and how much of it is over 60 days late?” or “Who were my ten biggest customers from January to June?”']
 		},
 		{
 			heading: 'Turn a photo into a record',

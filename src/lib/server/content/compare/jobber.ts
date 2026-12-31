@@ -30,7 +30,7 @@ export default {
 					['Purchase orders and vendor bills', '[Yes](/modules/purchasing)', 'Through partner apps'],
 					['Counter register', '[Yes](/modules/counter), but it does not charge cards', 'We did not find one. It takes cards by phone and card reader'],
 					['Renting out equipment', '[Yes](/modules/rentals)', 'We did not find it'],
-					['Time clock', 'Yes, with shifts, swaps, and time off', 'Yes, on Connect and up'],
+					['Time clock', 'Yes, with shifts and time off', 'Yes, on Connect and up'],
 					['QuickBooks Online', '[One way](/integrations/quickbooks): invoices, bills, payments', 'Invoices and payments one way, clients both ways. Connect and up'],
 					['Job costing', '[Yes](/features/job-costing)', 'On the Grow and Plus plans'],
 					['A full set of books inside', '[Yes](/modules/accounting)', 'A bookkeeping add-on']

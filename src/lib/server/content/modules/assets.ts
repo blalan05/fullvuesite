@@ -41,7 +41,7 @@ export default {
 	],
 	limits: [
 		'Expiring papers and overdue service show on the screen. FullVue does not email or text you about them.',
-		'The service check runs when someone opens the asset list, and needs a maintenance job template first.',
+		'The service check runs when someone opens the asset list or an asset. If you have no maintenance job template, FullVue makes a simple one.',
 		'Drivers open the inspection form from Field Records, so inspections need the [Field](/modules/field) module too.',
 		'There is no GPS, and no barcode labels for tools.',
 		'Every vehicle uses the same inspection checklist, and a failed line does not open a repair job by itself.',

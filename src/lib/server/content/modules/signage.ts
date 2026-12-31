@@ -17,7 +17,7 @@ export default {
 				'Pick items or a whole category from your [inventory](/features/inventory). Name, price, and category come from the stock list. Change a price once and every board that lists it follows.'
 			],
 			bullets: [
-				'“Sold out” shows by itself when the count reaches zero. Turn it off for made-to-order items.',
+				'“Sold out” shows by itself when an item runs out. Count your stock first, and turn it off for made-to-order items.',
 				'Feature an item, set the order, and add a photo, a description, and tags.',
 				'Up to 80 items on a slide.'
 			]
@@ -32,7 +32,7 @@ export default {
 		{
 			heading: 'Promotions, notices, cameras, and today’s jobs',
 			body: [
-				'There are eight kinds of slide: menu, picture or video, promo, company announcements, clock, live board, today’s jobs, and shop cameras. Today’s jobs hides customer names unless you turn them on.'
+				'There are eight kinds of slide: menu, picture or video, promo, company announcements, clock, live board, today’s jobs, and cameras that have a web picture address. Today’s jobs hides customer names unless you turn them on.'
 			]
 		},
 		{

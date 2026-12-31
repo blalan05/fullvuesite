@@ -6,7 +6,7 @@ export default {
 	crumb: 'Attendance',
 	metaTitle: 'Employee Time Clock and Scheduling | FullVue Attendance',
 	metaDescription:
-		'Clock staff in and out, plan shifts, track time off, flag punches made away from the job site, and hand your payroll provider a clean pay-period report.',
+		'Clock staff in and out, plan shifts, track time off, flag punches away from your work locations, and hand your payroll provider a clean pay-period report.',
 	h1: 'A time clock, a staff schedule, and hours you can approve',
 	lead: 'People clock in on their phone or on a shared tablet. You fix the odd missed punch, approve the pay period, and send clean hours to whoever runs your payroll.',
 	heroShot: { slug: 'attendance', alt: 'The FullVue week roster, with each employee’s shifts by day' },
@@ -17,7 +17,7 @@ export default {
 				'An In and Out button on every page, on a phone or a computer.',
 				'One tablet for the whole shop, with a PIN for each person. You turn it on in settings.',
 				'No signal on your phone? The tap is saved with the right time and [sent later](/features/offline-field-app). The shared tablet needs a connection.',
-				'A punch away from the work site can be flagged for a manager. It is never blocked.'
+				'A punch away from your work locations can be flagged for a manager. It is never blocked.'
 			]
 		},
 		{
@@ -29,7 +29,7 @@ export default {
 		{
 			heading: 'Shifts and time off',
 			body: [
-				'Fill the week from each person’s usual shifts, or edit one day at a time. People are told when their shifts change, and they can offer to swap one with a coworker. Time-off requests are checked against the hours they have left.'
+				'Fill the week from each person’s usual shifts, or edit one day at a time. People are told when their shifts change. Time-off requests are checked against the hours they have left.'
 			]
 		},
 		{
@@ -47,7 +47,7 @@ export default {
 		'There is no direct link to ADP, Gusto, Paychex, or QuickBooks payroll. You upload the file.',
 		'While someone is clocked in with FullVue open, and their phone allows it, FullVue saves their location every few minutes. Tell your staff.',
 		'Pay rates live in the [HR](/modules/hr) module. Without it, you get hours but not dollars.',
-		'The weekly roster, shift swaps, and flags for punches away from the site are off until you turn them on in settings.',
+		'The weekly roster and flags for punches away from your work locations are off until you turn them on in settings.',
 		'The shared tablet signs in with a register login, which is made in the [Counter](/modules/counter) settings. If you do not use Counter, [ask us](/contact) before you plan on a tablet.',
 		'Clocking in does not charge time to a job. People do that on the job itself, and a report shows the gap between the two.'
 	],

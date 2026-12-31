@@ -14,7 +14,7 @@ export default {
 		{
 			heading: 'No double bookings',
 			body: [
-				'FullVue refuses a booking if the unit is already rented for those dates, signed out to an employee until then, or named on a job’s time entry in that window. It checks when you book a rental, not when you hand a unit to an employee. Set day, week, and month rates, and the shortest and longest rental you allow.'
+				'FullVue refuses a booking if the unit is already rented for those dates, signed out to an employee until then, or named on a job’s time entry in that window. It also refuses to hand a unit to an employee while it is out on a rental, but there it does not look at rentals booked for later. Set day, week, and month rates, and the shortest and longest rental you allow.'
 			]
 		},
 		{
@@ -41,7 +41,7 @@ export default {
 	limits: [
 		'Customers cannot book from your website. You start the booking and send the link.',
 		'It does not add sales tax to rental invoices yet. If you charge tax on rentals, add it by hand.',
-		'There is no screen for deposits or late fees.',
+		'You set the deposit on the rental, and the customer can pay it by card from the link once your payment account is approved. Late fees are set for each type of equipment.',
 		'Every unit is its own record, so it does not suit counting out 200 identical chairs.',
 		'It needs the [Assets](/modules/assets) module, where your equipment is listed. To bill rentals you also need [Invoicing](/modules/invoicing).'
 	],

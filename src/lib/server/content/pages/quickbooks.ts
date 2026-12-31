@@ -17,11 +17,11 @@ export default {
 				head: ['What', 'When it goes'],
 				rows: [
 					['Invoices', 'When you send one or mark it sent. You can choose to send them as soon as they are made.'],
-					['Customer payments', 'When a payment is recorded, or when a customer pays online by card.'],
+					['Customer payments', 'When a payment is recorded on an invoice you have already sent, or when a customer pays online by card.'],
 					['Counter sales', 'At checkout, as an invoice and its payment.'],
 					['Returns at the counter', 'When the return is taken, as a credit memo.'],
 					['Vendor bills', 'When the bill is saved.'],
-					['Bill payments', 'When a bill on a Purchasing pay list is marked paid. Bills paid in the Accounting module go when you press the send button.'],
+					['Bill payments', 'When the bill is marked paid, on a Purchasing pay list or in the Accounting module.'],
 					['Customers and vendors', 'Only when a document needs one. If the same name is already in QuickBooks, FullVue uses that one.']
 				]
 			}
@@ -29,14 +29,14 @@ export default {
 		{
 			heading: 'What stays in FullVue',
 			body: [
-				'Jobs, quotes, purchase orders, stock, time, expenses, checks, bank deposits, and journal entries are not sent. With the Accounting module, credit memos and customer deposits you enter there stay in FullVue too. QuickBooks gets the bills and invoices your accountant needs. The detail behind them stays with the job, where you use it.'
+				'Jobs, quotes, purchase orders, stock, time, expenses, bank deposits, and journal entries are not sent. A check goes only when it pays a bill. With the Accounting module, credit memos and customer deposits you enter there stay in FullVue too. QuickBooks gets the bills and invoices your accountant needs. The detail behind them stays with the job, where you use it.'
 			]
 		},
 		{
 			heading: 'Why it only goes one way',
 			body: [
 				'Two-way links look good in a demo. Then someone fixes a customer in one place and the other place changes it back. We send documents out and never pull anything in, so QuickBooks cannot change your jobs or your stock.',
-				'That also means a change made in QuickBooks does not come back. Make corrections in FullVue, not in QuickBooks. If someone edits an invoice there, QuickBooks can refuse the next update FullVue sends for it.'
+				'That also means a change made in QuickBooks does not come back. Make corrections in FullVue, not in QuickBooks. If someone edits an invoice there and you later change its amount in FullVue, FullVue’s version replaces theirs. The QuickBooks page in your settings tells you when that happens.'
 			]
 		},
 		{
@@ -50,7 +50,7 @@ export default {
 			steps: [
 				'Write to us and we switch the connection on for your workspace.',
 				'You sign in to QuickBooks Online and approve it.',
-				'You choose one sales item for invoices, and three accounts: one for expenses, one for deposits, and one for paying bills.',
+				'You check what FullVue filled in, and choose what is still empty: a sales item for invoices, an item for sales tax if you charge it, and the accounts for expenses, deposits, paying bills, and bills paid by credit card.',
 				'Send one invoice and check it with your accountant before you rely on it.'
 			]
 		},
@@ -63,7 +63,7 @@ export default {
 		}
 	],
 	limits: [
-		'Every invoice line goes to one sales item, and every bill line to one expense account. Your accountant will see each line and its amount, but not sorted by type of work.',
+		'Every invoice line goes to one sales item, and every bill line to one expense account. Your accountant will see each line that stands by itself and its amount, but not sorted by type of work.',
 		'Sales tax goes across as a plain line, not through QuickBooks’ own sales tax tool.',
 		'An item that fails is not tried again by itself. Someone needs to look at the error list.',
 		'It is set up with our help, so it may not be connected in a free trial. [Ask us](/contact) if you want to see it first.',

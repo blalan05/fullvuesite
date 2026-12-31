@@ -181,7 +181,7 @@ export const MODULE_GROUPS: ModuleGroup[] = [
 					'Hiring',
 					150,
 					0.05,
-					'Job openings, candidates, interviews, and offers signed by link. Needs Human Resources.'
+					'Job openings, candidates, interviews, and offers signed by link. Sold together with Human Resources.'
 				),
 				needs: 'hr'
 			}

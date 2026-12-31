@@ -23,7 +23,7 @@ export default {
 		{
 			heading: 'Decide what the customer sees',
 			body: [
-				'Choose which lines show and which prices show. Add saved terms and a payment schedule: a deposit, a percentage, and the balance.'
+				'Choose which lines and prices print on the quote. Add saved terms and a payment schedule: a deposit, a percentage, and the balance.'
 			]
 		},
 		{
@@ -47,7 +47,7 @@ export default {
 		}
 	],
 	limits: [
-		'A signature can start a job by itself if you switch that on, but that job starts out empty. To bring over the tasks and materials, a person creates the job from the quote.',
+		'A signature can start the job by itself if you switch that on and pick a job template. The tasks, materials, and prices from the quote come with it. If you leave it off, a person creates the job from the quote.',
 		'There are no good, better, best options for the customer to pick from.',
 		'There is no change order document, and no sales tax line on a quote.',
 		'Follow-up emails are off until you turn them on.'

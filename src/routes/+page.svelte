@@ -178,7 +178,7 @@
 			<div class="fv-card">
 				<h2>Ask it a question</h2>
 				<p>
-					“Which invoices are more than 30 days late?” Ask FullVue answers from your own records, shows
+					“How much are we owed, and how much of it is late?” Ask FullVue answers from your own records, shows
 					where the number came from, and only shows people what they are allowed to see.
 				</p>
 				<a href="/modules/ai">What you can ask</a>

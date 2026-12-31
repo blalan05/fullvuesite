@@ -28,7 +28,7 @@ export default {
 				'Every printer has a card with its state, current print, percent done, time left, temperatures, and the spools that are loaded. Printers you run by hand show time since start against the estimate.'
 			],
 			bullets: [
-				'Reorder, assign, start, pause, resume, cancel, or reprint.',
+				'Reorder, assign, start, pause, resume, or cancel, and reprint one that failed.',
 				'Starting a print asks someone to confirm the bed is clear, and records who did.',
 				'Finishing a print records good parts, scrap, minutes, and grams. A failed print asks for the reason.'
 			]

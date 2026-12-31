@@ -33,7 +33,7 @@ export default {
 			shot: { slug: 'customer', alt: 'A FullVue customer record with contact details and active jobs' },
 			body: [
 				'One record holds a company’s people, locations, jobs, quotes, and invoices. Load your list from a CSV file, with ready-made column maps for QuickBooks Online and Google Contacts.',
-				'FullVue points out likely duplicates. You decide whether to merge them, and you can undo it for 30 days. Vendors can sign a W-9 from a link.'
+				'FullVue points out likely duplicates. You decide whether to merge them, and you can undo it for 30 days, as long as nothing that moved has been billed, paid, or turned into a job since. Vendors can sign a W-9 from a link.'
 			]
 		},
 		{
@@ -42,7 +42,7 @@ export default {
 				'An [inventory](/features/inventory) of parts by warehouse and truck, with serial numbers and lots. Counting and moving stock takes [Purchasing](/modules/purchasing).',
 				'Seven ready-made roles, permissions for each person, and “View as” to check what someone sees.',
 				'One search box for jobs, customers, parts, invoices, and more.',
-				'123 reports. You see the ones your modules and permissions allow.',
+				'122 reports. You see the ones your modules and permissions allow.',
 				'A contact book you can download for Google, Apple, or Outlook, to load into your phone.',
 				'A home page each person sets up, with 42 widgets to choose from.',
 				'An [online request page](/features/online-booking), and a portal where customers see their jobs and quotes.',

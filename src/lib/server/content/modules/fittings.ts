@@ -6,7 +6,7 @@ export default {
 	crumb: 'Fittings',
 	metaTitle: 'Pipe Layout, Cut Lengths and Parts Lists | FullVue Fittings',
 	metaDescription:
-		'Sketch a PEX, copper, drain or gas run, get cut lengths and the fittings it needs, check water pressure at the fixtures, and send the parts to a quote.',
+		'Sketch a PEX, drain or gas run, get cut lengths and the fittings it needs, check water pressure at the fixtures, and send the parts to a quote.',
 	h1: 'Sketch the pipe run, get the cut lengths and the parts list',
 	lead: 'A drawing board for small plumbing and gas runs. Place the fixtures, join the pipe, and read off the cut length of each piece. When it looks right, put the parts list on a quote.',
 	heroShot: { slug: 'fittings', alt: 'A water line layout with fixtures, a parts list, and warnings about pipe size' },
@@ -14,7 +14,7 @@ export default {
 		{
 			heading: 'Draw it the way you would on a scrap of cardboard',
 			body: [
-				'Start from the water service, gas meter, well tank, or building drain. Drag in a lavatory, kitchen sink, washer box, water closet, range, furnace, or water heater. Press the plus sign on an open end and pick from the fittings that fit it.',
+				'Start from the water service, gas meter, well tank, or building drain. Click a lavatory, kitchen sink, washer box, water closet, range, furnace, or water heater to add it, then drag it into place. Press the plus sign on an open end and pick from the fittings that fit it.',
 				'Cold, hot, waste, vent, and gas each have their own color. It works with a finger on a phone as well as a mouse.'
 			]
 		},
@@ -30,7 +30,7 @@ export default {
 			bullets: [
 				'Pressure left at each fixture, from street pressure, rise, and pipe friction.',
 				'Water moving faster than 8 feet a second cold, or 5 hot.',
-				'A drain with no vent, a trap arm that is too long, or a washer on too small a drain.',
+				'A drain with no vent, or a washer on too small a drain.',
 				'Gas pipe that looks too small for its load, or a missing sediment trap.',
 				'A closed system with a tank heater and no expansion tank.'
 			]
@@ -67,7 +67,7 @@ export default {
 		},
 		{
 			q: 'Will it tell me if my layout meets code?',
-			a: 'It flags common problems such as a missing vent, a long trap arm, or a missing sediment trap. It is a second pair of eyes, not an approval.'
+			a: 'It flags common problems such as a missing vent or a missing sediment trap. It is a second pair of eyes, not an approval.'
 		},
 		{
 			q: 'Can I use it for a whole house?',

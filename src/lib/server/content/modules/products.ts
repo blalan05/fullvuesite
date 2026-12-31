@@ -14,7 +14,7 @@ export default {
 		{
 			heading: 'Look up any unit',
 			body: [
-				'Search by name or serial number from any screen, or open the customer and see everything they own.'
+				'Search by name or serial number from any screen, or look in the Products list.'
 			]
 		},
 		{

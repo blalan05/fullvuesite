@@ -8,7 +8,7 @@ export default {
 	metaDescription:
 		'Keep positions, benefits, reviews and employee records in one place with the right people able to see them. Pairs with Attendance and Hiring in FullVue.',
 	h1: 'Employee records and HR for a company with no HR department',
-	lead: 'One private record for each person: what they are paid and since when, their benefits, their reviews, and the good and bad days worth writing down. You decide who can see each part.',
+	lead: 'One private record for each person: what they are paid and since when, their benefits, and the good and bad days worth writing down. Reviews have a page of their own. You decide who can see each part.',
 	sections: [
 		{
 			heading: 'What is on the record',

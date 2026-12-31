@@ -15,7 +15,7 @@ export default {
 			heading: 'Build it from the job',
 			shot: { slug: 'invoice', alt: 'A FullVue invoice with labor and materials lines and a part payment' },
 			body: [
-				'Pick the labor, materials, mileage, extras, and packages to bill, or let a template write the lines for you. Hide a line from the customer, or mark it tax exempt. The same package cannot be billed twice.'
+				'Pick the labor, materials, mileage, extras, and packages to bill, or let a template write the lines for you. Hide a line on the printed invoice, or mark it tax exempt. The same package cannot be billed twice.'
 			]
 		},
 		{
@@ -27,7 +27,7 @@ export default {
 		{
 			heading: 'Send it and see that it arrived',
 			body: [
-				'Email the PDF with a link the customer can [pay by card](/features/card-payments). The invoice shows when it was sent and when it was opened.'
+				'Email the PDF with a link the customer can [pay by card](/features/card-payments). The invoice shows when it was sent, and when the customer opened its link.'
 			]
 		},
 		{

@@ -29,7 +29,7 @@ export default {
 					['Stock on trucks', 'Yes', 'By store'],
 					['Register', '[Yes](/modules/counter), but it does not charge cards', 'Yes'],
 					['Quote against actual on a job', '[Yes](/features/job-costing)', 'We did not find it'],
-					['Staff shifts, swaps, and time off', '[Yes](/modules/attendance)', 'A time clock. We did not find shifts or time off'],
+					['Staff shifts and time off', '[Yes](/modules/attendance)', 'A time clock. We did not find shifts or time off'],
 					['A full set of books inside', '[Yes](/modules/accounting)', 'No. Works with QuickBooks and Xero'],
 					['QuickBooks Online', '[One way](/integrations/quickbooks): invoices, bills, payments', 'Yes, including products and purchase orders']
 				],
