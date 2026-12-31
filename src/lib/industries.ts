@@ -45,7 +45,7 @@ export const INDUSTRY_GROUPS: IndustryGroup[] = [
 			{
 				slug: 'plumbing',
 				name: 'Plumbing',
-				why: 'Truck stock, pipe sketches with cut lengths, and parts lists.'
+				why: 'Truck stock, pipe sketches with cut lengths, and work with no signal.'
 			},
 			{
 				slug: 'electrical',

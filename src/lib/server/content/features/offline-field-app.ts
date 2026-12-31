@@ -5,7 +5,7 @@ export default {
 	crumb: 'Working offline',
 	metaTitle: 'Offline Field Service App for Crews | FullVue',
 	metaDescription:
-		'Log time, materials, mileage, notes and closeouts with no signal. FullVue saves them on the phone and sends them when you are back in range.',
+		'Log time, materials, photos, notes, mileage and closeouts with no signal. FullVue saves them on the phone and sends them when you are back in range.',
 	h1: 'A field service app that keeps working with no signal',
 	lead: 'Basements, back roads, and steel buildings eat phone signal. FullVue saves the crew’s work on the phone and sends it when the phone is back in range. It runs in the browser on any phone, and saving without a signal comes with Core.',
 	heroShot: { slug: 'field', alt: 'A FullVue job open on a phone, with its tasks and hours', device: 'phone' },
@@ -13,10 +13,10 @@ export default {
 		{
 			heading: 'What a crew can do with no signal',
 			bullets: [
-				'**On the job:** time on a task, materials, mileage, extras, and notes.',
-				'**Closing out:** mark the visit complete and get the customer’s signature.',
-				'**Time clock:** clock in and out. Keep FullVue open until it is sent, so the punch keeps the time it was tapped.',
-				'**Selling:** add to a site survey that is already on the phone, or write a quote, if you have Sales.',
+				'**On the job:** time, tasks, materials, mileage, extras, equipment, notes, and photos.',
+				'**Closing out:** mark the visit complete, take close-out photos, and get the customer’s signature.',
+				'**Time clock:** clock in and out, with the time they tapped it, and ask for time off.',
+				'**Selling:** site surveys with photos, and quotes, if you have Sales.',
 				'**Vehicles:** an inspection that was opened while there was signal, if you have Assets and Field.'
 			]
 		},
@@ -35,7 +35,6 @@ export default {
 		}
 	],
 	limits: [
-		'**Send photos on a good signal.** A large photo can stop on a weak one, and what comes after it waits.',
 		'There is no iPhone app. iPhone users open FullVue in Safari and can add it to the home screen, where it opens full screen.',
 		'On an iPhone, waiting changes go out when FullVue is opened with signal. On Android they can also go out in the background.',
 		'Open FullVue once with signal first, so the phone has the app and the week’s work.',
@@ -44,7 +43,7 @@ export default {
 		'Invoices, payments, purchasing, stock counts, the counter register, and reports need a connection.'
 	],
 	modules: [
-		{ key: 'core', why: 'Jobs, time, materials, and notes, on or offline.' },
+		{ key: 'core', why: 'Jobs, time, materials, notes, and photos, on or offline.' },
 		{ key: 'field', why: 'The schedule, daily field records, mileage, and closeout.' },
 		{ key: 'attendance', why: 'The time clock, if you want punches too.' }
 	],
@@ -65,11 +64,11 @@ export default {
 		},
 		{
 			q: 'Can someone fake their hours by clocking in offline?',
-			a: 'An offline punch is marked as offline, and it keeps the time it was tapped if FullVue is open when the signal returns. One that arrives late waits for a manager to approve it.'
+			a: 'An offline punch keeps the time it was tapped and is marked as offline. One that arrives late waits for a manager to approve it.'
 		},
 		{
 			q: 'Does the whole system work offline?',
-			a: 'No. Time on a task, parts, miles, and notes do. Photos wait on the phone until you have a good signal. Billing, buying, stock counts, and reports need a connection.'
+			a: 'No. The crew’s work does. Billing, buying, stock counts, and reports need a connection.'
 		}
 	]
 } satisfies PageContent;

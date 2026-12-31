@@ -13,7 +13,7 @@ export default {
 	sections: [
 		{
 			heading: 'Ring up a sale',
-			body: ['Scan or type a part number, search the parts list, or tap a quick pick. For more than one of the same item, set the quantity.'],
+			body: ['Scan or type a part number, search the parts list, or tap a quick pick.'],
 			bullets: [
 				'Change quantity, price, or discount on a line, or add a note.',
 				'Add labor to the ticket: the task, who did it, and the minutes.',
@@ -39,7 +39,7 @@ export default {
 		{
 			heading: 'Returns and the end of the day',
 			body: [
-				'Start a return at the register, and ring up what is coming back. FullVue only takes back what was sold, at the price paid, and puts it back in stock.',
+				'Start a return from the original invoice. FullVue only takes back what was sold, at the price paid, and puts it back in stock.',
 				'The daily close-out shows sales, discounts, returns, tax, and money taken for each cashier. You count the drawer.'
 			]
 		}

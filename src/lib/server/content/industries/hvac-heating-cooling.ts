@@ -28,7 +28,7 @@ export default {
 		{
 			heading: 'Crews, trucks, and the schedule',
 			body: [
-				'Plan the week by person or by job. If you add [Attendance](/modules/attendance), approved time off shows on the same calendar. Technicians log time, parts, notes, and photos, and parts and notes save even with [no signal](/features/offline-field-app). The customer signs before the crew leaves.'
+				'Plan the week by person or by job. If you add [Attendance](/modules/attendance), approved time off shows on the same calendar. Technicians log time, parts, notes, and photos, even with no signal. The customer signs before the crew leaves.'
 			]
 		},
 		{
@@ -66,7 +66,7 @@ export default {
 		},
 		{
 			q: 'Can I find a unit by its serial number?',
-			a: 'Yes. Units in stock have their own list, and units you have sold are in the Products list, with the customer and history.'
+			a: 'Yes. Units in stock have their own list, and units you have sold come up in search with the customer and history.'
 		},
 		{
 			q: 'Can technicians see our cost on equipment?',

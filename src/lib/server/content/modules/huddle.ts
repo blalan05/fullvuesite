@@ -22,7 +22,7 @@ export default {
 		{
 			heading: 'Notes with a memory',
 			body: [
-				'Write a note on any line. Next time, add a note to the same line and open its notes. Last meeting’s are right beside it, so “we said we would call them” does not get lost.'
+				'Write a note on any line. Next time, last meeting’s note sits beside it, so “we said we would call them” does not get lost.'
 			]
 		},
 		{

@@ -14,7 +14,7 @@ export default {
 		{
 			heading: 'Look up any unit',
 			body: [
-				'Search by name from any screen, find a serial number on the Products page, or open the customer and see everything they own.'
+				'Search by name or serial number from any screen, or open the customer and see everything they own.'
 			]
 		},
 		{
@@ -26,7 +26,7 @@ export default {
 		{
 			heading: 'Keep the history when something changes',
 			body: [
-				'When you swap a part, FullVue keeps the old value with its date and the job that changed it. Add notes to the record as you go.'
+				'When you swap a part, FullVue keeps the old value with its date and the job that changed it. Attach drawings, photos, and notes.'
 			]
 		},
 		{
@@ -37,7 +37,6 @@ export default {
 		}
 	],
 	limits: [
-		'**Use Make Changes, not Edit, to update how a unit was built.** Pick the date of the change before you save.',
 		'It does not track warranties or remind you when service is due. You can add a field for the date, but nothing watches it.',
 		'It only holds units you have sold or installed, not ones still in stock.',
 		'You set up types and fields first. Plan an hour for that.',

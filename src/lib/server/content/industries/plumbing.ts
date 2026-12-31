@@ -7,7 +7,7 @@ export default {
 	metaDescription:
 		'Know what is on each truck, buy to the job, sketch the pipe run for cut lengths and a parts list, and bill the time and materials that were really used.',
 	h1: 'Plumbing software for shops that live out of their trucks',
-	lead: 'The parts that leave the van and never reach the bill are your profit. FullVue counts stock on every truck, puts what was used on the job, and saves parts and notes in the basement where there is no signal.',
+	lead: 'The parts that leave the van and never reach the bill are your profit. FullVue counts stock on every truck, puts what was used on the job, and keeps working in the basement where there is no signal.',
 	heroShot: { slug: 'field', alt: 'A FullVue job open on a phone, with its tasks and hours', device: 'phone', caption: 'The job on a phone: tasks, hours, and notes.' },
 	sections: [
 		{
@@ -19,7 +19,7 @@ export default {
 		{
 			heading: 'Sketch the run, get the parts',
 			body: [
-				'With [Fittings](/modules/fittings), draw a PEX, drain, or gas run on a tablet and read off the cut lengths. It lists the fittings and pipe, ready for you to add to your quote and price. Fittings is not in the total below. We quote it when you ask.'
+				'With [Fittings](/modules/fittings), draw a PEX, copper, drain, or gas run on a tablet and read off the cut lengths. It flags a missing vent or a pipe that looks too small, and puts the fittings and pipe on your quote for you to price. Fittings is not in the total below. We quote it when you ask.'
 			]
 		},
 		{
@@ -27,8 +27,8 @@ export default {
 			steps: [
 				'Quote the heater, the fittings, and the hours. The customer signs on a phone.',
 				'Order the heater on the job if it is not in the shop.',
-				'Schedule the visit. The crew gets a record for the job.',
-				'Log time, parts, and miles. Take a photo and get a signature.',
+				'Schedule the visit. The crew gets a record for the day.',
+				'Log time, parts, and miles, even with no signal. Take a photo and get a signature.',
 				'Pull it into the invoice and send a payment link.'
 			]
 		},
@@ -43,7 +43,7 @@ export default {
 		'There is no flat-rate price book. You can build your own packages.',
 		'There are no service agreements or repeat visits.',
 		'It does not plan routes or show trucks on a map.',
-		'Fittings suits small residential runs. It is a drawing and parts tool, not a code approval.'
+		'Fittings suits small residential runs. It is a second pair of eyes, not a code approval.'
 	],
 	modules: [
 		{ key: 'core', why: 'Jobs, customers, and stock on each van.' },
@@ -70,7 +70,7 @@ export default {
 		},
 		{
 			q: 'Does it work in a basement with no signal?',
-			a: 'For parts, notes, and signatures, yes. They save on the phone and send later. Take photos where there is a signal.'
+			a: 'Yes. Time, parts, photos, and signatures save on the phone and send later.'
 		}
 	]
 } satisfies PageContent;

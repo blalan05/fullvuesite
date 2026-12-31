@@ -4,9 +4,9 @@ export default {
 	key: 'email',
 	slug: 'email',
 	crumb: 'Email',
-	metaTitle: 'Connect Gmail or Outlook Mail | FullVue Email',
+	metaTitle: 'Connect Gmail, Outlook or IMAP Mail | FullVue Email',
 	metaDescription:
-		'Read and send from your own Google or Microsoft mailbox inside FullVue, next to the jobs, quotes and invoices the mail is about. Contact us for pricing.',
+		'Read and send from your own Google, Microsoft or IMAP mailbox inside FullVue, next to the customers and jobs the mail is about. Contact us for pricing.',
 	h1: 'Keep the email about a job with the job',
 	lead: 'Connect your own mailbox. Quotes and invoices go out from your address, the customer replies to you, and the whole conversation shows on the record. Coworkers see those threads without seeing your inbox.',
 	sections: [
@@ -36,7 +36,7 @@ export default {
 		}
 	],
 	limits: [
-		'Keep using Gmail or Outlook for daily mail. FullVue shows your newest messages, and is for messages that belong to a job.',
+		'Keep using Gmail or Outlook for daily mail. FullVue shows the last 30 days, and is for messages that belong to a job.',
 		'New messages go to one address in plain text. To attach a document, send it from the quote or invoice.',
 		'There is no shared team inbox, and it does not send newsletters.',
 		'You do not need this module to email a quote or an invoice. Without it, they go out from a FullVue address.'
@@ -54,7 +54,7 @@ export default {
 		},
 		{
 			q: 'Which providers work?',
-			a: 'Google and Microsoft.'
+			a: 'Google, Microsoft, and most others through IMAP.'
 		},
 		{
 			q: 'What does it cost?',

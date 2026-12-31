@@ -13,7 +13,7 @@ export default {
 		{
 			heading: 'Quote opening by opening',
 			body: [
-				'Give each opening its own line, with the unit, the trim, and the hours. Choose which lines the customer sees. They sign from a link, and you bill the deposit.'
+				'Give each opening its own line, with the unit, the trim, and the hours. Choose which lines and prices the customer sees. They sign from a link, and you bill the deposit.'
 			]
 		},
 		{
@@ -37,7 +37,7 @@ export default {
 	],
 	limits: [
 		'It does not configure windows or price them from a manufacturer’s catalog.',
-		'It does not send orders to the factory electronically. Fill in Ship Via on the purchase order, and email it from FullVue.',
+		'It does not send orders to the factory electronically. You email the purchase order.',
 		'It does not draw openings or elevations.',
 		'It does not track warranty dates.'
 	],

@@ -70,7 +70,7 @@ export default {
 		},
 		{
 			q: 'Does it price doors from a catalog?',
-			a: 'No. You enter the door and its price. A price file from your supplier can update your prices later.'
+			a: 'No. You enter the door and its price, or load a price file from your supplier.'
 		}
 	]
 } satisfies PageContent;

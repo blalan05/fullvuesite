@@ -19,7 +19,7 @@ export default {
 		{
 			heading: 'Rent it out between shoots',
 			body: [
-				'With [Rentals](/modules/rentals), FullVue refuses a booking if the gear is already rented or signed out to your crew. It does not stop someone signing out gear that is already booked, so check the bookings first. The client signs from a link.'
+				'With [Rentals](/modules/rentals), FullVue refuses a booking if the gear is already rented or signed out to your crew. It does not stop someone signing out gear that is already booked, so check the bookings first. The client signs from a link, and damage goes on the invoice.'
 			]
 		},
 		{

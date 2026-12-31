@@ -35,7 +35,7 @@ export default {
 		{
 			heading: 'Out of signal, still on the record',
 			body: [
-				'Crews log hours, material, and photos on the phone. Material and notes save even with [no signal](/features/offline-field-app). When it rains, the office can move the whole day in one step.'
+				'Crews log hours, material, and photos on the phone with [no signal](/features/offline-field-app). When it rains, the office can move the whole day in one step.'
 			]
 		},
 		{

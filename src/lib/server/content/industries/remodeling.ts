@@ -13,7 +13,7 @@ export default {
 		{
 			heading: 'Your crews and your subs on one job',
 			body: [
-				'Get bids from subcontractors, accept one, and enter their invoices on the job. Your own crew logs hours and material. Keep each sub’s signed W-9 on their vendor record, and give them a small portal with the jobs you assign them.'
+				'Get bids from subcontractors, accept one, and enter their invoices on the job. Your own crew logs hours and material. Subs can sign a W-9 from a link, and get a small portal with the jobs you assign them.'
 			]
 		},
 		{
@@ -75,11 +75,11 @@ export default {
 		},
 		{
 			q: 'Can the homeowner see progress?',
-			a: 'A little. With a portal login they see the job and its due date. They do not see photos or the schedule there.'
+			a: 'A little. With a portal login they see the job, its due date, and which tasks are done. They do not see photos or the schedule there.'
 		},
 		{
 			q: 'How do I handle a change in the middle of a job?',
-			a: 'Send another quote for the added work, with the materials picked from your parts list, and get it signed. Then make a second job from it under the first one. Each job keeps its own cost and price.'
+			a: 'Send another quote for the added work and get it signed. Then make a second job from it under the first one. Each job keeps its own cost and price.'
 		}
 	]
 } satisfies PageContent;

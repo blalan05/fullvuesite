@@ -33,7 +33,7 @@ export default {
 		{
 			heading: 'Fill the day',
 			body: [
-				'Customers can [ask for a visit online](/features/online-booking) and pick a day. You confirm the time and put it on the schedule.'
+				'Customers can [ask for a visit online](/features/online-booking) and pick a day. With [Attendance](/modules/attendance) they can pick a two-hour window too. You confirm the time and put it on the schedule.'
 			]
 		}
 	],
@@ -64,11 +64,11 @@ export default {
 		},
 		{
 			q: 'Does it file warranty claims?',
-			a: 'No. You can keep warranty work in its own category, and each job shows what it cost you.'
+			a: 'No. You can keep warranty work in its own category and see what it costs you.'
 		},
 		{
 			q: 'Can customers book their own appointment?',
-			a: 'They can ask for a day. Your office confirms the time.'
+			a: 'They can ask for a day, and a two-hour window if you have Attendance. Your office confirms the time.'
 		}
 	]
 } satisfies PageContent;

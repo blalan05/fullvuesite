@@ -78,7 +78,7 @@ export default {
 				'The subscription is the easy part to plan. The real cost of any new system is your own time.'
 			],
 			bullets: [
-				'**Getting your lists in.** Customers, vendors, and employees load from spreadsheets. You match the columns on screen. Cleaning up the spreadsheets first takes longer than loading them.',
+				'**Getting your lists in.** Customers, vendors, parts, and employees load from spreadsheets. You match the columns on screen. Cleaning up the spreadsheets first takes longer than loading them.',
 				'**Agreeing on how you work.** Decide which steps a job goes through and who may see prices.',
 				'**A few weeks of habits.** Pick one crew or one kind of job and start there.',
 				'**Card fees**, if you take cards. Online payments run on FoundTech Payments, our card service, which charges a fee on each one.'
@@ -99,7 +99,7 @@ export default {
 		'It does not run payroll or file payroll taxes. It gives you the hours for whoever does.',
 		'It is not built for repeat visits, such as weekly cleaning routes.',
 		'There is no iPhone app. FullVue runs in the browser on any phone, and you can add it to the home screen.',
-		'You load your own customers, vendors, and employees from spreadsheets. If you want us to do it, we quote that first. Old jobs, quotes, and paid invoices cannot be moved.'
+		'You load your own customers, vendors, parts, and employees from spreadsheets. If you want us to do it, we quote that first. Old jobs, quotes, and paid invoices cannot be moved.'
 	],
 	modules: [
 		{ key: 'core', why: 'Jobs, customers, vendors, parts, and permissions.' },
@@ -131,7 +131,7 @@ export default {
 		},
 		{
 			q: 'What if it does not work out?',
-			a: 'Your lists of customers, jobs, quotes, invoices, and parts download as spreadsheets at any time, and so do many reports. If you leave, ask within 30 days and we will send you a copy.'
+			a: 'An admin can download your main records as spreadsheets, with your uploaded files, at any time. If you leave, ask within 30 days and we will send you a copy.'
 		}
 	]
 } satisfies PageContent;

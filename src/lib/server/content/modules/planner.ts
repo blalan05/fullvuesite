@@ -14,7 +14,7 @@ export default {
 		{
 			heading: 'Block time for real work',
 			body: [
-				'Click an empty slot and give it a title, or tie the block to a job, a task, a quote, or a to-do. Jobs and to-dos open from the block with one click.'
+				'Click an empty slot and give it a title. Tie the block to a job, a task, a quote, or a to-do. Jobs and to-dos open from the block with one click.'
 			]
 		},
 		{
@@ -37,7 +37,7 @@ export default {
 	related: [
 		{ href: '/modules/to-dos', label: 'To-Dos', why: 'Due dates that show on your planner.' },
 		{ href: '/modules/forecasting', label: 'Forecasting', why: 'The schedule for whole jobs.' },
-		{ href: '/modules/attendance', label: 'Attendance', why: 'Time clock and time off.' },
+		{ href: '/modules/attendance', label: 'Attendance', why: 'Shifts and time off.' },
 		{ href: '/modules/field', label: 'Field', why: 'The crew schedule.' }
 	],
 	faq: [

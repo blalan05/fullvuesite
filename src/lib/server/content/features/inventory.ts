@@ -79,7 +79,7 @@ export default {
 		},
 		{
 			q: 'Can I load my parts list?',
-			a: 'Add your parts in FullVue first. After that, vendor prices load from a CSV file, and so do stock counts if you have Purchasing. You match the columns on screen.'
+			a: 'Yes. Parts and vendor prices load from a CSV file, and so do stock counts if you have Purchasing. You match the columns on screen.'
 		},
 		{
 			q: 'Does it warn me when I am low?',

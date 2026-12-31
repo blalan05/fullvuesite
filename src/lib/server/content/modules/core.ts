@@ -32,8 +32,8 @@ export default {
 			heading: 'Customers and vendors',
 			shot: { slug: 'customer', alt: 'A FullVue customer record with contact details and active jobs' },
 			body: [
-				'One record holds a company’s people, locations, jobs, quotes, and invoices. Load your list from a CSV file, with a ready-made column map for QuickBooks Online.',
-				'FullVue points out likely duplicates. You decide whether to merge them, and you can undo it right after. Keep each vendor’s signed W-9 on their record.'
+				'One record holds a company’s people, locations, jobs, quotes, and invoices. Load your list from a CSV file, with ready-made column maps for QuickBooks Online and Google Contacts.',
+				'FullVue points out likely duplicates. You decide whether to merge them, and you can undo it for 30 days. Vendors can sign a W-9 from a link.'
 			]
 		},
 		{
@@ -41,19 +41,19 @@ export default {
 			bullets: [
 				'An [inventory](/features/inventory) of parts by warehouse and truck, with serial numbers and lots. Counting and moving stock takes [Purchasing](/modules/purchasing).',
 				'Seven ready-made roles, permissions for each person, and “View as” to check what someone sees.',
-				'One search box for jobs, customers, parts, invoices, and more. Type a company name, a last name, or a word.',
+				'One search box for jobs, customers, parts, invoices, and more.',
 				'123 reports. You see the ones your modules and permissions allow.',
 				'A contact book you can download for Google, Apple, or Outlook, to load into your phone.',
 				'A home page each person sets up, with 42 widgets to choose from.',
-				'An [online request page](/features/online-booking), and a portal where customers can open their quotes and a list of their jobs.',
-				'Your lists of customers, jobs, quotes, invoices, and parts download as spreadsheets at any time, and so do many reports.'
+				'An [online request page](/features/online-booking), and a portal where customers see their jobs and quotes.',
+				'“Take your data”: one ZIP of spreadsheets and uploaded files, any time you want it.'
 			]
 		}
 	],
 	limits: [
 		'Quotes, invoices, and the crew schedule are separate modules: [Sales](/modules/sales), [Invoicing](/modules/invoicing), and [Field](/modules/field).',
 		'Jobs do not repeat by themselves. If most of your work is the same stop every week, FullVue is not the best fit.',
-		'Old jobs, quotes, and paid invoices cannot be imported. Customers and vendors can. So can stock counts with [Purchasing](/modules/purchasing), and open invoices with [Accounting](/modules/accounting).',
+		'Old jobs, quotes, and paid invoices cannot be imported. Customers, vendors, and parts can. So can stock counts with [Purchasing](/modules/purchasing), and open invoices with [Accounting](/modules/accounting).',
 		'You can filter and save report views, but not design your own report.',
 		'There is no two-step sign-in or single sign-on yet.'
 	],
@@ -77,7 +77,7 @@ export default {
 		},
 		{
 			q: 'Can I get my data out?',
-			a: 'Yes. Your lists of customers, jobs, quotes, invoices, and parts download as spreadsheets at any time, and so do many reports. If you leave, ask within 30 days and we will send you a copy of your data.'
+			a: 'Yes. An administrator can download one ZIP of spreadsheets and uploaded files at any time while you subscribe. If you leave, ask within 30 days and we will send you a copy. A few lists, such as hiring records and stock serial numbers, are not in it yet.'
 		},
 		{
 			q: 'Is there a phone app?',
