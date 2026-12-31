@@ -12,15 +12,18 @@ export function employeeBand(employees: number): number {
 	return Math.max(BASE_EMPLOYEES, Math.ceil(employees / 5) * 5);
 }
 
+// Rounded for each module, as the Console does, so both show the same total to the cent.
+const toCents = (amount: number): number => Math.round((amount + Number.EPSILON) * 100) / 100;
+
 /** Yearly price for a set of modules, billed annually. Modules without a price add nothing. */
 export function annualPrice(keys: Iterable<ModuleKey>, employees: number = BASE_EMPLOYEES): number {
 	const extra = employeeBand(employees) - BASE_EMPLOYEES;
 	let total = 0;
 	for (const key of keys) {
 		const price = moduleByKey(key).price;
-		if (price) total += price.perYear * (1 + price.step * extra);
+		if (price) total += toCents(price.perYear * (1 + price.step * extra));
 	}
-	return total;
+	return toCents(total);
 }
 
 export const perMonthBilledAnnually = (annual: number): number => annual / 12;

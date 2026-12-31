@@ -66,6 +66,9 @@
 	let problem = $state('');
 	let created = $state<Created | null>(null);
 
+	/** No box had room. The Console builds these by itself, oldest first, as room comes free. */
+	const waitsForRoom = $derived(created?.provisioning === 'no-capacity');
+
 	let started = false;
 	let form: HTMLFormElement | undefined = $state();
 	let successHeading: HTMLHeadingElement | undefined = $state();
@@ -307,6 +310,12 @@
 			<ol>
 				{#if created.provisioning === 'queued'}
 					<li>We are setting it up now. The address will not open until that is done.</li>
+				{:else if waitsForRoom}
+					<li>
+						Every place is taken at the moment, so you are in line. Yours is built when one opens. <a
+							href="/contact">Ask us</a
+						> if you need it by a certain time.
+					</li>
 				{:else}
 					<li>
 						Someone here has to finish the setup by hand, so it will not open right away. <a
@@ -319,6 +328,11 @@
 						We will email <strong>{created.email}</strong> with your username and a temporary password. Look
 						in spam if you do not see it.
 					</li>
+				{:else if waitsForRoom}
+					<li>
+						Your username and a temporary password come by email once it is built. If nothing has come by
+						tomorrow, <a href="/contact">send us a note</a> with this address.
+					</li>
 				{:else}
 					<li>
 						Your sign-in details did not go out by themselves. <a href="/contact">Send us a note</a> with
@@ -326,7 +340,9 @@
 					</li>
 				{/if}
 				<li>
-					{lastDay ? `You can use everything until ${lastDay}.` : 'You can use everything for 14 days.'}
+					{lastDay && !waitsForRoom
+						? `You can use everything until ${lastDay}.`
+						: 'You can use everything for 14 days.'}
 					After that it is read-only, and you are not charged.
 				</li>
 			</ol>

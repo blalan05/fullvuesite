@@ -53,7 +53,7 @@ export interface CatalogModule {
 	price: ModulePrice | null;
 	/** What to say in the price column when there is no price. */
 	priceNote?: string;
-	/** False = described on the site but not offered in the trial picker. */
+	/** False = described on the site but not on the Console's sign-up list. */
 	inTrial: boolean;
 	/** A module this one does not work without. Core is always there. */
 	needs?: ModuleKey;
@@ -85,16 +85,9 @@ const unpriced = (
 	key: ModuleKey,
 	name: string,
 	summary: string,
-	slug: string = key
-): CatalogModule => ({
-	key,
-	slug,
-	name,
-	summary,
-	price: null,
-	priceNote: 'Ask us',
-	inTrial: false
-});
+	slug: string = key,
+	inTrial = true
+): CatalogModule => ({ key, slug, name, summary, price: null, priceNote: 'Ask us', inTrial });
 
 export const MODULE_GROUPS: ModuleGroup[] = [
 	{
@@ -252,7 +245,13 @@ export const MODULE_GROUPS: ModuleGroup[] = [
 				'3d-printing'
 			),
 			unpriced('signage', 'Signage', 'Menu boards, promo loops, and live data on the TVs you own.'),
-			unpriced('fittings', 'Fittings', 'Pipe and fitting layouts, cut lengths, and parts lists.')
+			unpriced(
+				'fittings',
+				'Fittings',
+				'Pipe and fitting layouts, cut lengths, and parts lists.',
+				'fittings',
+				false
+			)
 		]
 	}
 ];

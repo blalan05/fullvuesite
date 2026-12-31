@@ -49,7 +49,7 @@ export default {
 	limits: [
 		'You supply the TV and something with a modern web browser. We do not sell screens or players.',
 		'Live figures come from the modules you have. Revenue, cash, and jobs completed need [Accounting](/modules/accounting). Visits and today’s jobs need [Field](/modules/field). Counter sales and top sellers need [Counter](/modules/counter). Support tickets need [Customer Support](/modules/support).',
-		'It is not on the trial form yet. Start a trial, then [ask us](/contact) to switch it on.',
+		'You can try it in the free trial: check Signage in the module list on the form.',
 		'A TV checks for changes about once a minute, and every 15 seconds at the fastest.',
 		'Boards show your list price. [Counter](/modules/counter) sale prices do not appear on them.',
 		'Videos play without sound, and there is no split screen, web page, or slideshow import.',

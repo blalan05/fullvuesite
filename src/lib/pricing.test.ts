@@ -35,8 +35,18 @@ test('prices match the published examples at ten employees', () => {
 test('employees round up to the next five, and ten or fewer pay the listed price', () => {
 	assert.deepEqual([1, 10, 11, 15, 16, 50].map(employeeBand), [10, 10, 15, 15, 20, 50]);
 	assert.equal(annualPrice(['core'], 1), 1500);
-	assert.equal(annualPrice(['core'], 12), 1500 * 1.15);
-	assert.equal(annualPrice(['core', 'sds'], 20), 1500 * 1.3 + 50 * 2);
+	assert.equal(annualPrice(['core'], 12), 1725);
+	assert.equal(annualPrice(['core', 'sds'], 20), 2050);
+});
+
+test('totals are whole cents, the same as on the Console', () => {
+	for (let team = 1; team <= 50; team++) {
+		for (const mod of MODULES) {
+			const total = annualPrice(['core', mod.key], team);
+			assert.equal(total, cents(total), `${mod.key} for ${team}`);
+		}
+	}
+	assert.equal(annualPrice(['core', 'sds'], 45), 3300);
 });
 
 test('a module without a price never adds to a total', () => {
