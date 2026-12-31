@@ -76,7 +76,7 @@ export default {
 		{
 			heading: 'Moving from Jobber',
 			body: [
-				'Export your clients from Jobber as a CSV file and load it into FullVue. You match the columns on screen. Past jobs, quotes, and invoices do not come over, so download those reports before you close the account.'
+				'Export your clients from Jobber as a CSV file and [load it into FullVue](/features/moving-your-data). You match the columns on screen. Past jobs, quotes, and invoices do not come over, so download those reports before you close the account.'
 			]
 		}
 	],

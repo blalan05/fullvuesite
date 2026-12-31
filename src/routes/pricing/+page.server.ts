@@ -19,7 +19,7 @@ const faq: Faq[] = [
 	},
 	{
 		q: 'Is moving my data included?',
-		a: 'You can load your own spreadsheets at no charge. If you want us to do it for you, that is separate work and we will quote it first.'
+		a: 'You can [load your own spreadsheets](/features/moving-your-data) at no charge. If you want us to do it for you, that is separate work and we will quote it first.'
 	},
 	{
 		q: 'What happens after the trial?',

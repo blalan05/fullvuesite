@@ -100,7 +100,7 @@ export default {
 		},
 		{
 			q: 'Can I bring my QuickBooks lists into FullVue?',
-			a: 'You can load customers, vendors, and parts from spreadsheets, and QuickBooks can export those. With Accounting you can also load your chart of accounts and your open invoices and bills.'
+			a: 'You can load customers, vendors, and parts from spreadsheets, and QuickBooks can export those. With Accounting you can also load your chart of accounts and your open invoices and bills. [What each file needs](/features/moving-your-data).'
 		}
 	]
 } satisfies PageContent;

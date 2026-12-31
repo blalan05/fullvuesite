@@ -78,7 +78,7 @@ export default {
 				'The subscription is the easy part to plan. The real cost of any new system is your own time.'
 			],
 			bullets: [
-				'**Getting your lists in.** Customers, vendors, parts, and employees load from spreadsheets. You match the columns on screen. Cleaning up the spreadsheets first takes longer than loading them.',
+				'**Getting your lists in.** Customers, vendors, parts, and employees [load from spreadsheets](/features/moving-your-data). You match the columns on screen. Cleaning up the spreadsheets first takes longer than loading them.',
 				'**Agreeing on how you work.** Decide which steps a job goes through and who may see prices.',
 				'**A few weeks of habits.** Pick one crew or one kind of job and start there.',
 				'**Card fees**, if you take cards. Online payments run on FoundTech Payments, our card service, which charges a fee on each one.'

@@ -70,7 +70,7 @@ export default {
 		{
 			heading: 'Moving over',
 			body: [
-				'RepairShopr has a separate export for customers, tickets, assets, invoices, and inventory. Customers and parts load into FullVue from a CSV file, and you match the columns. Old tickets and invoices do not come over, so keep those files.'
+				'RepairShopr has a separate export for customers, tickets, assets, invoices, and inventory. Customers and parts [load into FullVue from a CSV file](/features/moving-your-data), and you match the columns. Old tickets and invoices do not come over, so keep those files.'
 			]
 		}
 	],
