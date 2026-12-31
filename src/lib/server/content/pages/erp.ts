@@ -78,7 +78,7 @@ export default {
 				'The subscription is the easy part to plan. The real cost of any new system is your own time.'
 			],
 			bullets: [
-				'**Getting your lists in.** Customers, vendors, parts, and employees [load from spreadsheets](/features/moving-your-data). You match the columns on screen. Cleaning up the spreadsheets first takes longer than loading them.',
+				'**Getting your lists in.** Customers, vendors, parts, and employees load from spreadsheets. You match the columns on screen. Cleaning up the spreadsheets first takes longer than loading them.',
 				'**Agreeing on how you work.** Decide which steps a job goes through and who may see prices.',
 				'**A few weeks of habits.** Pick one crew or one kind of job and start there.',
 				'**Card fees**, if you take cards. Online payments run on FoundTech Payments, our card service, which charges a fee on each one.'
@@ -112,6 +112,7 @@ export default {
 		{ href: '/features/job-costing', label: 'Job costing', why: 'How a job’s real cost adds up.' },
 		{ href: '/tools/machine-shop-rate-calculator', label: 'Machine shop rate calculator', why: 'What an hour on each machine costs, and what to charge.' },
 		{ href: '/integrations/quickbooks', label: 'QuickBooks Online', why: 'Keep your books where they are.' },
+		{ href: '/features/moving-your-data', label: 'Moving your data', why: 'What loads from a file, and what stays behind.' },
 		{ href: '/industries', label: 'Industries', why: 'What your trade would use, and what it would not.' },
 		{ href: '/compare', label: 'Comparisons', why: 'FullVue beside the names you know.' }
 	],

@@ -79,6 +79,7 @@ export default {
 		{ href: '/modules/purchasing', label: 'Purchasing', why: 'Orders, receiving, and vendor bills.' },
 		{ href: '/modules/accounting', label: 'Accounting', why: 'If you would rather keep the books here.' },
 		{ href: '/features/card-payments', label: 'Card payments', why: 'What lands on the invoice when a customer pays.' },
+		{ href: '/features/moving-your-data', label: 'Moving your data', why: 'What loads from a file, and what stays behind.' },
 		{ href: '/compare/jobber', label: 'FullVue and Jobber', why: 'Side by side, with prices.' }
 	],
 	faq: [
@@ -100,7 +101,7 @@ export default {
 		},
 		{
 			q: 'Can I bring my QuickBooks lists into FullVue?',
-			a: 'You can load customers, vendors, and parts from spreadsheets, and QuickBooks can export those. With Accounting you can also load your chart of accounts and your open invoices and bills. [What each file needs](/features/moving-your-data).'
+			a: 'You can load customers, vendors, and parts from spreadsheets, and QuickBooks can export those. With Accounting you can also load your chart of accounts and your open invoices and bills.'
 		}
 	]
 } satisfies PageContent;

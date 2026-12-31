@@ -17,6 +17,7 @@ export default {
 				'Money: revenue and expenses, top customers, who owes you and how late, what you owe, and vendor spend.',
 				'Stock: what it is worth and what is low.',
 				'Open purchase orders, support tickets, and service requests.',
+				'A photo: attach it and ask about it. You can keep any answer as a PDF.',
 				'Any table or report on your screen: press the button with the magic wand and ask about the rows you see.'
 			],
 			body: ['Try “Which invoices are more than 60 days late?” or “Who are my ten biggest customers this year?”']

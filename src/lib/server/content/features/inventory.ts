@@ -38,7 +38,7 @@ export default {
 		{
 			heading: 'Vendor price files without the retyping',
 			body: [
-				'Load a vendor’s CSV or Excel price file. FullVue matches part numbers, remembers that vendor’s columns, and shows what will change before you accept it. Your old costs stay on record.'
+				'Load a vendor’s CSV or Excel price file. FullVue matches part numbers, remembers that vendor’s columns, and shows what will change before you accept it. List prices can come from the file, or from the new cost and your markup. Your old costs stay on record.'
 			]
 		},
 		{

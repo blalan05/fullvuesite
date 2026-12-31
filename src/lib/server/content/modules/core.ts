@@ -43,6 +43,7 @@ export default {
 				'Seven ready-made roles, permissions for each person, and “View as” to check what someone sees.',
 				'One search box for jobs, customers, parts, invoices, and more.',
 				'123 reports. You see the ones your modules and permissions allow.',
+				'A contact book you can download for Google, Apple, or Outlook, to load into your phone.',
 				'A home page each person sets up, with 42 widgets to choose from.',
 				'An [online request page](/features/online-booking), and a portal where customers see their jobs and quotes.',
 				'“Take your data”: one ZIP of spreadsheets and uploaded files, any time you want it.'

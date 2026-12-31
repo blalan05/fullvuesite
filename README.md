@@ -24,3 +24,5 @@ Before you change words, read [fullvue-io-marketing-agent.md](fullvue-io-marketi
 ## Pictures of the product
 
 See the notes at the top of `scripts/capture-shots.mjs`. They need a FullVue on your own computer with only the sample company in it.
+
+Each page also has a picture for links that people text or post. After new product pictures, a new page or a new name, make them again with `scripts/share-pictures.mjs`.

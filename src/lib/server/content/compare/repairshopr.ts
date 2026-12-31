@@ -70,7 +70,7 @@ export default {
 		{
 			heading: 'Moving over',
 			body: [
-				'RepairShopr has a separate export for customers, tickets, assets, invoices, and inventory. Customers and parts [load into FullVue from a CSV file](/features/moving-your-data), and you match the columns. Old tickets and invoices do not come over, so keep those files.'
+				'RepairShopr has a separate export for customers, tickets, assets, invoices, and inventory. Customers and parts load into FullVue from a CSV file, and you match the columns. Old tickets and invoices do not come over, so keep those files.'
 			]
 		}
 	],
@@ -84,6 +84,7 @@ export default {
 		{ href: '/industries/computer-repair', label: 'Computer repair', why: 'A repair from drop-off to pickup in FullVue.' },
 		{ href: '/modules/counter', label: 'Counter', why: 'What the register does and does not do.' },
 		{ href: '/modules/support', label: 'Customer Support', why: 'How tickets work.' },
+		{ href: '/features/moving-your-data', label: 'Moving your data', why: 'What loads from a file, and what stays behind.' },
 		{ href: '/features/inventory', label: 'Inventory', why: 'Serial numbers, warehouses, and trucks.' }
 	],
 	faq: [
