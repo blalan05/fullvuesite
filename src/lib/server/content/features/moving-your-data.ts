@@ -3,16 +3,16 @@ import type { PageContent } from '#lib/content.ts';
 export default {
 	slug: 'moving-your-data',
 	crumb: 'Moving your data',
-	metaTitle: 'Moving to FullVue: Import Your Customers and Parts',
+	metaTitle: 'Moving to FullVue: Import Customers and Vendors',
 	metaDescription:
-		'Load customers, vendors, parts and employees into FullVue from spreadsheets. What each file needs, what stays behind, and four files to start from.',
+		'Load customers, vendors and employees into FullVue from spreadsheets. What each file needs, what stays behind, and three files to start from.',
 	h1: 'Moving to FullVue: what comes along, and what stays behind',
-	lead: 'Your customers, vendors, parts, and people load from spreadsheets. Finished jobs stay in the old system. Here is what each file needs, and an order that works.',
+	lead: 'Your customers, vendors, and people load from spreadsheets. Finished jobs stay in the old system. Here is what each file needs, and an order that works.',
 	sections: [
 		{
 			heading: 'What you can load',
 			body: [
-				'Save each list as a CSV file. You choose the file, match its columns to FullVue’s, look at a preview, and load it. For customers there are ready-made matches for QuickBooks Online, Google Contacts, and NetSuite.'
+				'Save each list as a CSV file. You choose the file, match its columns to FullVue’s, look at a preview, and load it. For customers there is a ready-made match for QuickBooks Online.'
 			],
 			table: {
 				caption: 'What loads from a file, and what each row needs',
@@ -20,9 +20,8 @@ export default {
 				rows: [
 					['Customers and vendors', 'A name', 'Email, phone, and one address', '[Core](/modules/jobs)'],
 					['People at a company', 'First name, last name, and the company', 'Email and phone', '[Core](/modules/jobs)'],
-					['More addresses, such as job sites', 'The customer, a name for the place, street, and zip code', 'City and state', '[Core](/modules/jobs)'],
-					['Parts', 'Part number, description, group, and type', 'Cost, list price, and unit', '[Core](/modules/jobs)'],
-					['A vendor’s price list', 'Part number and cost', 'List price. This one can also be an Excel file.', '[Core](/modules/jobs)'],
+					['More addresses, such as job sites', 'The customer, a name for the place, street, city, and zip code', 'State', '[Core](/modules/jobs)'],
+					['New prices for your parts', 'Part number and cost', 'List price. A vendor’s Excel file works too.', '[Core](/modules/jobs)'],
 					['Employees', 'First name, last name, and a username or email', 'Job title, department, and hire date', '[Core](/modules/jobs)'],
 					['Trucks, tools, and equipment', 'A name and a type', 'Serial number, plate, cost, and purchase date', '[Assets](/modules/assets)'],
 					['Stock counts', 'Part number and quantity', 'Unit cost and which warehouse or truck', '[Purchasing](/modules/purchasing)'],
@@ -32,22 +31,21 @@ export default {
 			}
 		},
 		{
-			heading: 'Four files to start from',
+			heading: 'Three files to start from',
 			body: ['The headings are already the ones FullVue looks for, so the columns match by themselves.'],
 			bullets: [
 				'[Customers](/start/customers.csv)',
 				'[Vendors](/start/vendors.csv)',
-				'[Parts](/start/parts.csv)',
 				'[Employees](/start/employees.csv)'
 			]
 		},
 		{
 			heading: 'An order that works',
 			steps: [
-				'**Clean the lists first.** Delete the customers you have not heard from in years and the parts you no longer buy. This takes longer than the loading.',
-				'**Name your part groups in FullVue.** Each part belongs to a group and a type, and the names in your file have to match.',
+				'**Clean the lists first.** Delete the customers you have not heard from in years and the vendors you no longer use. This takes longer than the loading.',
+				'**Add the parts you use every week.** You type these into FullVue. After that, a vendor’s price file keeps their costs up to date.',
 				'**Load ten rows of each list.** Open a few of them and look: is the phone number where you expect it?',
-				'**Load the rest,** a few hundred rows at a time. A row that cannot be loaded is listed with the reason.',
+				'**Load the rest,** a few hundred rows at a time. A row that cannot be loaded is listed with the reason. Look for that name in FullVue before you try the row again.',
 				'**Pick a day to start.** From that day, new jobs go into FullVue. Finish the old ones where they are.',
 				'**Count the shelves last,** the evening before. Then the numbers are right on the first morning.'
 			]
@@ -58,15 +56,15 @@ export default {
 				'**Zip codes.** Set that column to text, or Excel turns 01001 into 1001. Use the first five digits.',
 				'**Addresses.** Fill in the city and state as well as the zip code. Many zip codes cover more than one town.',
 				'**Accents and symbols.** In Excel, choose “CSV UTF-8” when you save, so é and ½ stay as they are.',
-				'**Logins.** Write usernames in small letters, and give each person a first password of at least 8 characters. FullVue asks them to choose their own when they sign in.',
-				'**Units.** For parts you buy by length or volume, write the unit the way FullVue does: Feet, Inches, or Gallons.'
+				'**Part numbers.** In a count or a price file, write them exactly as they are in FullVue, capitals too.',
+				'**Logins.** Write usernames in small letters, and give each person a first password of at least 8 characters. FullVue asks them to choose their own when they sign in.'
 			]
 		}
 	],
 	limitsHeading: 'What stays behind',
 	limits: [
 		'Old jobs, quotes, and paid invoices cannot be loaded. Keep your old system readable for a year, or save its reports as PDFs.',
-		'Photos and files stay in your old system. Attach the ones you need to a customer or a job.',
+		'Photos and files stay in your old system. Attach the ones you need to a job.',
 		'Nothing moves by itself from Jobber, Housecall Pro, or another program. If it can save your list as a CSV file, you can load that.',
 		'The trial has a made-up company in it. Before you load everything, [ask us](/contact) about the best way to begin.'
 	],
@@ -87,11 +85,11 @@ export default {
 		},
 		{
 			q: 'Do I have to move everything at once?',
-			a: 'No. Customers and parts are enough to run the first job. Add equipment, counts, and open invoices when you get to them.'
+			a: 'No. Your customers and the parts you use most are enough to run the first job. Add equipment, counts, and open invoices when you get to them.'
 		},
 		{
 			q: 'Can I get my data out again?',
-			a: 'Yes. An administrator can download one ZIP of spreadsheets and uploaded files at any time while you subscribe.'
+			a: 'Yes. Your lists of customers, jobs, quotes, invoices, and parts download as spreadsheets at any time, and so do many reports. If you leave, ask within 30 days and we will send you a copy.'
 		}
 	]
 } satisfies PageContent;
