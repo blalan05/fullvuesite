@@ -1,6 +1,6 @@
 # Writing for fullvue.io
 
-Read this before you change words on the site. It says who the site is for, what is true about FullVue, and where each fact lives. Last checked against FullVue commit `d7578cdc` on December 24, 2026.
+Read this before you change words on the site. It says who the site is for, what is true about FullVue, and where each fact lives. Last checked against FullVue v1.24.4 on December 30, 2026.
 
 ## Where the facts live
 
@@ -10,7 +10,7 @@ Change a fact in one place and every page follows.
 |---|---|
 | Module names, order, one-line summaries, prices | `src/lib/catalog.ts` |
 | Employee steps, monthly price, bundles | `src/lib/pricing.ts` |
-| What each module, trade, feature and comparison page says | `src/lib/server/content/` |
+| What each module, trade, feature, comparison and calculator page says | `src/lib/server/content/` |
 | Which trades have a page | `src/lib/industries.ts` |
 | Trial form rules and messages | `src/lib/trial.ts` |
 | Versions of the legal documents | `src/lib/legal.js` |
@@ -52,7 +52,8 @@ It is not for companies whose work is mostly repeat visits on a route. FullVue h
 
 **Stock and booking**
 - Parts, locations, serial numbers and lots are in Core. Counting stock, moving it and receiving it take Purchasing.
-- Customers who ask for a visit pick a day. The two-hour window needs Attendance.
+- Customers who ask for a visit pick a day. The office sets the time.
+- Customers, vendors and employees load from a file. `/features/moving-your-data` says what each file needs, and its starter files are in `static/start/`. Their headings must be the ones FullVue's import looks for.
 - Rentals needs Assets, and Hiring needs Human Resources. `needs` in `catalog.ts` adds them to the price and the trial.
 
 **The trial**
@@ -61,7 +62,7 @@ It is not for companies whose work is mostly repeat visits on a route. FullVue h
 - The customer cannot switch modules on. We do it when they ask.
 
 **Leaving**
-- An admin can download the main records at any time. Hiring, pay history, and serial and lot lists are not in that download.
+- The lists of customers, jobs, quotes, invoices and parts each have a download button, and so do many reports.
 - After a paid plan ends, people ask us for their data within 30 days. The agreement says "upon request", so do not promise a button.
 
 **QuickBooks Online**
@@ -82,6 +83,10 @@ It is not for companies whose work is mostly repeat visits on a route. FullVue h
 - FullVue runs in the browser and can be put on the home screen. There is no iPhone app. Do not mention an Android app until its Google Play page is public. It was not on December 24, 2026.
 - Field work can be saved with no signal and is sent later. Not everything works offline: see `/features/offline-field-app`.
 
+**Calculators**
+- They run in the visitor's browser. What someone types stays there, and the pages say so.
+- The wage and tax figures link to where they come from. Check them once a year.
+
 **Names**
 - **Assets** took the place of Equipment and IT Database.
 - **Human Resources** is the name. FullVue does not run payroll. Attendance gives checked hours to export for whoever does.
@@ -89,7 +94,7 @@ It is not for companies whose work is mostly repeat visits on a route. FullVue h
 
 ## Pictures
 
-Every product picture comes from the sample company on a developer's own computer. `scripts/shots.mjs` lists them, `scripts/capture-shots.mjs` takes them, and `scripts/export-shots.py` makes the web sizes. Never photograph a customer's workspace, and never edit a screen.
+Every product picture comes from the sample company on a developer's own computer. `scripts/shots.mjs` lists them, `scripts/capture-shots.mjs` takes them, and `scripts/export-shots.py` makes the web sizes. Never photograph a customer's workspace, and never edit a screen. `scripts/share-pictures.mjs` makes the picture that shows when someone shares a link.
 
 ## What the site counts
 
