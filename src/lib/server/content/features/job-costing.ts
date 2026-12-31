@@ -93,7 +93,7 @@ export default {
 		},
 		{
 			q: 'Can my crew see what the job makes?',
-			a: 'Only if you let them. Costs, prices, and pay rates each have their own permission.'
+			a: 'That is up to you. Costs, prices, and pay rates each have their own permission. The page of a single part shows its cost to anyone who may open parts.'
 		},
 		{
 			q: 'Does this work if my books are in QuickBooks?',

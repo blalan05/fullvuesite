@@ -30,7 +30,7 @@ export default {
 			heading: 'Signed on a phone, no login',
 			shot: { slug: 'customer-quote', alt: 'The page a customer sees to review and sign a FullVue quote' },
 			body: [
-				'The customer opens your link, reads the quote under your logo, and signs. FullVue records who signed and when, and locks the quote so it cannot be changed or deleted. If they go quiet, it can follow up by email after 3, 7, and 14 days.'
+				'The customer opens your link, reads the quote under your logo, and signs. FullVue records who signed and when, and locks the quote so it cannot be changed or deleted. If they go quiet, it can follow up by email: after 3 days, again 7 days later, and a last time 14 days after that.'
 			]
 		},
 		{

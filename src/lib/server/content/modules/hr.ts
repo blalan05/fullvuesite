@@ -15,7 +15,7 @@ export default {
 			bullets: [
 				'Position, employment type, hire date, and time with you.',
 				'Every pay rate they have had, hourly or salary, with dates.',
-				'An emergency contact, files, and even shirt size for the next uniform order.',
+				'An emergency contact, and even shirt size for the next uniform order.',
 				'A list of employees loads from a CSV file.'
 			]
 		},
@@ -39,8 +39,7 @@ export default {
 	limits: [
 		'It does not run payroll or take benefit costs out of a paycheck.',
 		'There is no open enrollment, and no link to your insurance company.',
-		'It does not track licenses, certifications, or training dates.',
-		'Files on an employee are general attachments. Think about who has access before you add something sensitive.'
+		'It does not track licenses, certifications, or training dates.'
 	],
 	related: [
 		{ href: '/modules/hiring', label: 'Hiring', why: 'Turn a signed offer into an employee record.' },

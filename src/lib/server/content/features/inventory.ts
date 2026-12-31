@@ -75,7 +75,7 @@ export default {
 		},
 		{
 			q: 'Can my technicians see what a part cost us?',
-			a: 'Only if you let them. Quantity, cost, and list price each have their own permission.'
+			a: 'That is up to you. On the parts list, quantity, cost, and list price each have their own permission. The page of a single part shows its cost to anyone who may open parts.'
 		},
 		{
 			q: 'Can I load my parts list?',

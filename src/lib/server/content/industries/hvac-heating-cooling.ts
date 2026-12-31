@@ -70,7 +70,7 @@ export default {
 		},
 		{
 			q: 'Can technicians see our cost on equipment?',
-			a: 'Only if you let them. Cost and price have their own permissions.'
+			a: 'That is up to you. Cost and price have their own permissions. The page of a single part shows its cost to anyone who may open parts.'
 		}
 	]
 } satisfies PageContent;

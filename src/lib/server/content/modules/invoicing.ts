@@ -33,7 +33,7 @@ export default {
 		{
 			heading: 'Know who owes you',
 			body: [
-				'Totals at the top show what is current and what is 30, 60, and 90 days late. Record a check across several invoices, then mark a batch as deposited.'
+				'Totals at the top show what is current and what is 30, 60, and 90 days late. Record a check across several invoices. With [Accounting](/modules/accounting), you can also mark a batch as deposited.'
 			]
 		}
 	],

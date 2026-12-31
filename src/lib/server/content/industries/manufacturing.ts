@@ -13,14 +13,14 @@ export default {
 		{
 			heading: 'Build for stock, or build to order',
 			body: [
-				'Keep a parts list for each thing you make. A stock job uses up those parts and puts the finished unit on the shelf. A customer’s order runs as a job with its own quote, tasks, and cost.'
+				'Keep a parts list for each thing you make, under the same name as the finished part. A stock job uses up those parts and puts the finished unit on the shelf. A customer’s order runs as a job with its own quote, tasks, and cost.'
 			]
 		},
 		{
 			heading: 'Follow each unit by its serial number',
 			bullets: [
 				'See what a unit was built from, and what it was used in.',
-				'When you sell it, FullVue makes a [record](/modules/products) with the customer, the date, and the serial number.',
+				'When a unit with a serial number leaves your stock on a customer’s job or a counter sale, FullVue makes a [record](/modules/products) with the customer, the date, and the serial number.',
 				'Record how each one was built: your own fields for options, sizes, and versions.',
 				'Later, look up any unit and see every change and every job.'
 			]

@@ -20,7 +20,7 @@ export default {
 		{
 			heading: 'Replies go to the right people',
 			body: [
-				'A customer’s reply lands on their active job, and the people on that job are told. Texts and emails sit in one thread.'
+				'A customer’s reply lands on their active job, and the people on that job are told. The texts, and the emails you send from the job, sit in one thread.'
 			]
 		},
 		{
